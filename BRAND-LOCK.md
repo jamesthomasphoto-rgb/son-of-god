@@ -25,7 +25,7 @@ Rules
 James: "the Son of God in the cursive... needs to be redone so that... it flows together as one print. Like one thing. The cursive Son of God, it looks good, it just needs they need to connect." And: "obviously if we're making changes to that, then we would make changes to all of them."
 
 - **One source:** `brand/make-sog-script.py` builds the mark from the real font (`brand/ImperialScript-Regular.ttf`, SIL Open Font License, text beside it). It writes `assets/logo/sz/sog-script.svg` (the master, large sizes) and `assets/logo/sz/sog-script-small.svg` (same drawing, heavier hairlines, for small sizes and for cloth). **Never edit those two files by hand and never trace, redraw or regenerate the lettering.** To change the mark, change a number in the script and run it.
-- **How it is joined:** no word space between "Son" and "of", so the n runs into the o by the font's own joining stroke; the exit stroke of the f is carried further right until it runs into the bowl of the G; everything is merged into one outline. Same typeface, same stretch (1.4) and lean (55.8 degrees), same gold (#C9A56A) as before.
+- **How it is joined:** the three words keep a small space so each still reads at footer size (v4.18 had none and read as one word). The exit stroke of the n is carried across the space into the o, and the exit stroke of the f into the bowl of the G, each by a smooth shear of that one stroke; everything is merged into one outline. Same typeface, same stretch (1.4) and lean (55.8 degrees), same gold (#C9A56A) as before.
 - **Every use comes from the master and changes with it in the same release:** first page, opening, footer (`store.css`), share picture (`assets/og.jpg` and its copies in `assets/share/`), and the cursive "Son of God" on any garment picture. A release that changes the master re-runs all of them.
 - **Where it stands:** large. The top bar does not carry it (see below).
 
@@ -33,7 +33,7 @@ James: "the Son of God in the cursive... needs to be redone so that... it flows 
 
 James: "the logo in the top middle should be like the original Son of God logo. But, like, in gold."
 
-- `assets/logo/sz/sog-original-gold.webp` is `assets/logo/own/gothic.png` (his block Son of God logo) with the colour changed to the house gold and nothing else: same pixels of shape, 1600 wide, lossless. The locked crown stands small to its left.
+- `assets/logo/sz/sog-original-gold.webp` is `assets/logo/own/gothic.png` (his block Son of God logo) with the colour changed to the house gold and nothing else: same pixels of shape, 1600 wide, lossless. Since v4.19 it stands alone in the top bar, centred (James: "You should remove the crown in the top middle."); the crown stays on the first page, in the footer, in the icons and everywhere else.
 - Before the Silenzio look (December 27) the top bar carried the gold Son of God crest with his own handwritten signature beside it; those files are still in `assets/logo/` (`crest-sog-gold*.webp`, `own/sig-sog.png`).
 
 # The first page picture (v4.18)
@@ -51,3 +51,10 @@ James: "it needs to look really clean, like, really not AI. Like, very smooth, l
 - A mark ships as SVG, or as a picture at three times or more of its largest size on a page.
 - Before a release, look at each changed mark at 400% and at its real size on a phone. Joins read as one pen stroke: no kinks, bumps, doubled thick spots or broken hairlines. If it is not clean it stays a draft.
 - Known limit: the locked crown file is 240 pixels wide, so it is sharp up to 80 points wide on a phone. Do not show it larger from this file; for a larger crown take the largest Silenzio crown file and scale it down, never up.
+
+# One piece, one picture, everywhere (standing, December 28, 2026)
+
+James: "Any of these clothing updates we're doing, we need to bring it over up to the main Silencio store."
+
+- A clothing piece looks the same wherever it lives: this store, the Silenzio site store and the Silenzio full store page. A change to a shared piece is made once and lands in all three in the same pass.
+- The shared final pictures are kept by item number in the project folder `silenzio/products/`. Take a shared piece's picture from there; when a shared piece is changed here, save the final file there too and tell the Silenzio side.
