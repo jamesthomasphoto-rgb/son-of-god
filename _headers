@@ -1,0 +1,12 @@
+# Sent by the host (Netlify) with every page and file once the store is published.
+# Nothing here changes how the store looks or works.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# Pictures keep their names when they are replaced, so a browser asks again after an hour.
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
