@@ -1183,7 +1183,7 @@ body.t-store .rbar{background:var(--bg)}
 body.t-store .sheet{background:#0e0b0b;background-image:radial-gradient(90% 56% at 50% 4%,#32090f 0%,transparent 70%)}
 body.t-store .sheet .sh-t{order:0}body.t-store .sheet .sh-l{order:2}body.t-store .sheet .sh-c{order:3}
 body.t-store .sheet .sh-t .bm{display:none}body.t-store .sheet .sh-t{justify-content:flex-end}
-body.t-store .sheet:before{content:"";order:1;flex:none;width:170px;height:108px;margin:0 auto 22px;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat}
+body.t-store .sheet:before{content:"";order:1;flex:none;width:64px;height:49px;margin:0 auto 18px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat}
 body.t-store .sheet .x{font:400 11px/1 var(--szm);letter-spacing:.26em}
 body.t-store .sheet .big{border-radius:14px}body.t-store .sheet .big>small{font:400 10px/1 var(--szm)}
 body.t-store .sh-c b{font:400 11px/1.6 var(--szm);letter-spacing:.3em}
@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/170px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.3"}
+body.t-store .legal.note:after{content:" · v4.4"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(250px,62vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
