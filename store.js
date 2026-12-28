@@ -330,19 +330,22 @@ function playFilm(b){var s=b.closest('.film');if(!s)return;var k=s.getAttribute(
  v.src=url;s.appendChild(v);s.classList.add('on');var q=v.play();if(q&&q.catch)q.catch(function(){});v.focus({preventScroll:true})}
 var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-crest-hoodie-p','sog-dress-blues-varsity-p','sog-official-tee-cream-p','sog-outlaw-leather-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
 // 12/28 v4.15, his word on Rich Fit Sick: snow jackets, white camo, athletic wear, balaclavas and camo, and the house pattern lead; the pieces he did not want up front stay on the page under "Earlier pieces". Nothing is taken off.
+// 12/28 v4.16, his word: "all the stuff that's on the club issue obviously is in the store". The thirteen pieces of the Silenzio site's Club Issue (v5.45), in its own order; they open the Silenzio line here.
+var CLUB_ISSUE=['sz-club-full-zip','rfs-sz-balaclava','rfs-sz-ski-gloves','sz-driving-gloves','sz-lace-evening-gloves','sz-club-jacket','sz-club-hoodie','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-warm-up-tracksuit','sz-script-sweat-set','sz-w-block-letter-set','sz-cargo-pant','sz-beanie'];
 var RFS_LEAD=['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-balaclava','rfs-w-ridge-jacket','rfs-shell','rfs-sz-balaclava-woodland','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-training-long-sleeve','rfs-sz-gym-tank','rfs-compression-ls','rfs-w-bra','rfs-w-legging'];
 function linePage(k,catSlug){
- var ln=LINES[k],c=COPY[k],list=PRODUCTS.filter(function(p){return p.line===k});
+ var ln=LINES[k],c=COPY[k],list=PRODUCTS.filter(function(p){return p.line===k||(k==='sz'&&CLUB_ISSUE.indexOf(p.id)>=0)}); // the Silenzio line also shows the Club Issue pieces that are filed under RFS (balaclava, ski gloves, the two tracksuits)
  var cats=CATS.filter(function(x){return list.some(function(p){return p.cat===x})});
  var cur=cats.filter(function(x){return slug(x)===catSlug})[0]||'';
  var shown=cur?list.filter(function(p){return p.cat===cur}):list;
  
  var items=[{label:'All',n:list.length,href:'#/'+ln.route,on:!cur}].concat(cats.map(function(x){return{label:x,n:list.filter(function(p){return p.cat===x}).length,href:'#/'+ln.route+'/'+slug(x),on:x===cur}}));
- var sep=null;if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
+ var sep=null;if(k==='sz'&&!cur){var cl=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),other=list.filter(function(p){return cl.indexOf(p)<0});shown=cl.concat(other);sep={at:cl.length,label:'More from Silenzio'}}
+ if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
  var res=results(shown,false,cur?'':k,0,sep),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
   '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
-  '<section class="sec tight" id="pieces">'+shead(cur||'The pieces')+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
+  '<section class="sec tight" id="pieces">'+shead(cur||(k==='sz'?'Club Issue':'The pieces'))+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
   '<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>'+
   join(k)};
 }
