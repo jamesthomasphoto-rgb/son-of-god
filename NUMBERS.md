@@ -157,3 +157,12 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 | SG32 | Wilderness Cargo | Woodland camo | Son of God | SOG-PT-005 | `sog-wilderness-cargo` |
 | SG33 | Wilderness Hoodie | Woodland camo | Son of God | SOG-HD-005 | `sog-wilderness-hoodie` |
 | SG34 | Wilderness Long Short | Woodland camo | Son of God | SOG-SH-002 | `sog-wilderness-short` |
+
+## December 28, 2026, v4.27: one brand, and Rich Fit Sick off the store
+
+- The store is one brand, Son of God. It is shopped by the kind of clothes. Silenzio, Angel and Pistola are designs on its pieces.
+- **RF01 to RF26 are off the store** (his word: "we just kinda remove Rich Fit Sick altogether"). Out of view, not deleted: the list is `off` in catalog.js, and the pictures stay in the repo. These numbers are not used again.
+- The ten Silenzio sport pieces that were filed with RFS keep their numbers and stay: W27, W24, W29, W30, W32, W12, W15, S10, S14, U03. They are under Sports.
+- Doors on the first page: L09 Sports, L10 Streetwear, L11 Women's, L12 Accessories. Designs row: L05 Silenzio, L08 Angel, L06 Son of God, L04 Pistola. L07 was the Rich Fit Sick door: not used again.
+- A number now also stands in set rows, on the Sets page, in the list and on the close-ups, so every piece shows its number wherever it is shown.
+

@@ -17,14 +17,14 @@
 <meta name="sog-live-hosts" content="">
 <meta property="og:title" content="Gift cards · Son of God®">
 <meta property="og:description" content="Three cards, one for each house line. They open with the drop.">
-<meta property="og:image" content="../assets/og.jpg?v=66">
+<meta property="og:image" content="../assets/og.jpg?v=67">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="sog-pages" content="1">
 <meta property="og:site_name" content="Son of God®">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="../assets/og.jpg?v=66">
+<meta name="twitter:image" content="../assets/og.jpg?v=67">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,8 +35,8 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&family=Unbounded:wght@500;700;900&display=swap"></noscript>
 <link rel="preload" as="font" type="font/woff2" href="assets/font/son-of-god-script.woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="store.css?v=66">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Son of God","foundingDate":"2015","founder":{"@type":"Person","name":"James Thomas"},"brand":[{"@type":"Brand","name":"Son of God"},{"@type":"Brand","name":"Angel"},{"@type":"Brand","name":"RFS"},{"@type":"Brand","name":"Silenzio"}]}</script>
+<link rel="stylesheet" href="store.css?v=67">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Son of God","foundingDate":"2015","founder":{"@type":"Person","name":"James Thomas"},"brand":[{"@type":"Brand","name":"Son of God"}]}</script>
 <script>/* the opening pictures: only on the first page, once in a visit, and never where less movement is asked for. The timer lifts the cover should the store's own code not arrive. */
 (function(d){try{if(!window.SOG_AT&&!location.hash.replace(/^#\/?/,'')&&!sessionStorage.getItem('sog-open')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sessionStorage.setItem('sog-open','1');d.classList.add('op-wait');setTimeout(function(){d.classList.remove('op-wait')},4500)}}catch(e){}})(document.documentElement)</script>
 </head>
@@ -54,19 +54,18 @@
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
 
 <header class="nav" id="nav">
-  <nav class="l" aria-label="New in and the lines">
+  <nav class="l" aria-label="New in and the kinds of clothes">
     <button class="burger" type="button" aria-label="Menu" aria-controls="sheet" aria-expanded="false" data-act="menu"><i></i></button>
     <a class="ic sm" href="#/search" data-k="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></a>
     <a href="#/new" data-k="new">New in</a>
-    <a href="#/son-of-god" data-k="son-of-god">Son of God</a>
-    <a href="#/angel" data-k="angel">Angel</a>
-    <a href="#/rfs" data-k="rfs">RFS</a>
-    <a href="#/silenzio" data-k="silenzio">Silenzio</a>
+    <a href="#/scene/sports" data-k="sports">Sports</a>
+    <a href="#/scene/streetwear" data-k="streetwear">Streetwear</a>
+    <a href="#/scene/womens" data-k="womens">Women's</a>
+    <a href="#/shop/all/accessories" data-k="accessories">Accessories</a>
   </nav>
   <a class="mark" href="#/" aria-label="Son of God, home">
     <span class="bm sog"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt=""><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></span>
     <span class="bm angel"><img src="assets/logo/crest-angel-cherry-s.webp" width="323" height="300" alt="" loading="lazy"><svg class="cv angel" aria-hidden="true" focusable="false"><use href="#cv-angel"/></svg></span>
-    <span class="bm rfs"><img src="assets/logo/crest-rfs-silver-s.webp" width="312" height="300" alt="" loading="lazy"><span class="rm">RFS</span></span>
   </a>
   <nav class="r" aria-label="Store">
     <a href="#/shop" data-k="shop">Shop all</a>
@@ -78,7 +77,7 @@
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   <div class="sh-t"><span class="bm sog"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt="" loading="lazy"><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></span><button class="x" type="button" data-act="menu-close">Close</button></div>
-  <nav class="sh-l" id="sh-lines" aria-label="The four lines"></nav><!-- filled by store.js the first time the menu opens -->
+  <nav class="sh-l" id="sh-lines" aria-label="Shop by kind"></nav><!-- filled by store.js the first time the menu opens -->
   <nav class="sh-c" aria-label="All of the store">
     <div><b>Shop</b><a href="#/new">New in</a><a href="#/shop">Shop all</a><a href="#/collections">Collections</a><a href="#/sets">Sets</a><a href="#/gift">Gift cards</a><a href="#/search">Search</a></div>
     <div><b>Look</b><a href="#/cloth">Up close</a><a href="#/crest">The crest</a><a href="#/box">Labels and box</a></div>
@@ -101,7 +100,7 @@
   <span class="vh" id="vsay" role="status" aria-live="polite"></span>
 </div>
 
-<main id="app" tabindex="-1" data-pre="gift:2568"><section class="sec tight"><div class="head rv"><i class="hc" aria-hidden="true"></i><span class="kicker">For somebody else</span><h1 class="title sm">Gift cards</h1><p class="lede">Three cards, one for each house line. They open with the drop.</p></div><div class="gifts"><div class="gc rv t-sog"><div class="gcx"><img class="cr" src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt="" loading="lazy" decoding="async"><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg><small>Gift card</small></div><p>Son of God</p></div><div class="gc rv t-angel"><div class="gcx"><img class="cr" src="assets/logo/crest-angel-pearl-s.webp" width="323" height="300" alt="" loading="lazy" decoding="async"><svg class="cv angel" aria-hidden="true" focusable="false"><use href="#cv-angel"/></svg><small>Gift card</small></div><p>Angel</p></div><div class="gc rv t-rfs"><div class="gcx"><img class="cr" src="assets/logo/crest-rfs-silver-s.webp" width="312" height="300" alt="" loading="lazy" decoding="async"><svg class="cv rfs" aria-hidden="true" focusable="false"><use href="#cv-rfs"/></svg><small>Gift card</small></div><p>RFS</p></div></div><div class="prose rv"><p>A gift card is sent by email and can be spent on any line. Nothing is on sale yet, so there is nothing to pay today.</p><p>Leave your email below and you will hear when the drop opens.</p></div></section><section class="join plain" id="join"><div class="in rv"><i class="hc" aria-hidden="true"></i><span class="kicker">First access</span><h2 class="title sm">Hear first</h2><p>One email when Drop 01 opens. Tell us which lines you want.</p><form data-form="join" novalidate><label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@email.com"></label><div class="picks" role="group" aria-label="Lines"><label><input type="checkbox" name="line" value="Son of God" checked><span>Son of God</span></label><label><input type="checkbox" name="line" value="Angel" checked><span>Angel</span></label><label><input type="checkbox" name="line" value="RFS" checked><span>RFS</span></label><label><input type="checkbox" name="line" value="Silenzio" checked><span>Silenzio</span></label></div><input class="hp" type="text" name="hp_ref" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn solid wide" type="submit">Put me on the list</button></form><p class="msg" role="status" aria-live="polite"></p><p class="fine">No other emails. <a href="#/privacy">Privacy</a></p></div></section></main>
+<main id="app" tabindex="-1"></main>
 <p class="vh" id="live" role="status" aria-live="polite"></p>
 <noscript><style>img.lz,.rv,.slide.on .in>*{opacity:1!important;transform:none!important}</style></noscript>
 
@@ -109,12 +108,11 @@
   <div class="ft-top">
     <a class="ft-mark sog" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt="" loading="lazy"><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></a>
     <a class="ft-mark angel" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-angel-cherry-s.webp" width="323" height="300" alt="" loading="lazy"><svg class="cv angel" aria-hidden="true" focusable="false"><use href="#cv-angel"/></svg></a>
-    <a class="ft-mark rfs" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-rfs-silver-s.webp" width="312" height="300" alt="" loading="lazy"><svg class="cv rfs" aria-hidden="true" focusable="false"><use href="#cv-rfs"/></svg></a>
-    <p class="ft-line">Four lines, one house</p>
+    <p class="ft-line"></p>
   </div>
   <div class="cols">
     <div><b>Shop</b><a href="#/new">New in</a><a href="#/shop">Shop all</a><a href="#/collections">Collections</a><a href="#/sets">Sets</a><a href="#/gift">Gift cards</a></div>
-    <div><b>The lines</b><a href="#/son-of-god">Son of God · Men's</a><a href="#/angel">Angel · Women's</a><a href="#/rfs">RFS · Sport</a><a href="#/silenzio">Silenzio · Members club</a></div>
+    <div><b>Shop by</b><a href="#/scene/sports">Sports</a><a href="#/scene/streetwear">Streetwear</a><a href="#/scene/womens">Women's</a><a href="#/shop/all/accessories">Accessories</a><a href="#/silenzio">Silenzio</a><a href="#/angel">Angel</a></div>
     <div><b>The house</b><a href="#/about">The house</a><a href="#/crest">The crest</a><a href="#/drops">Drops</a><a href="#/box">Labels and box</a><a href="#/cloth">Up close</a><a href="#/notify" data-open="Next drop">First access</a></div>
     <div><b>Help</b><a href="#/size">Size guide</a><a href="#/care">Care</a><a href="#/delivery">Delivery and returns</a><a href="#/order" data-open="Order help">How the list works</a><a href="#/faq">Questions</a><a href="#/contact">Contact</a></div>
     <div class="ft-form"><b data-open="Next drop">First access</b><p data-open="One email when the next drop opens. Nothing else.">One email when Drop 01 opens. Nothing else.</p>
@@ -148,11 +146,11 @@
   <input name="form-name" value="contact"><input name="topic"><input name="first_name"><input name="email"><textarea name="message"></textarea><input name="page"><input name="hp_ref">
 </form>
 
-<script src="catalog.js?v=66"></script>
+<script src="catalog.js?v=67"></script>
 <!-- shop.js says whether the store is open for buying. Shipped as "not open": first access, no prices. -->
 <script src="shop.js"></script>
 <!-- pages.js draws every page beside the shop itself; store.js draws the shop and runs the whole -->
-<script src="pages.js?v=66"></script>
-<script src="store.js?v=66"></script>
+<script src="pages.js?v=67"></script>
+<script src="store.js?v=67"></script>
 </body>
 </html>

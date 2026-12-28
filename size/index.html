@@ -17,14 +17,14 @@
 <meta name="sog-live-hosts" content="">
 <meta property="og:title" content="Size guide · Son of God®">
 <meta property="og:description" content="Body measurements. The garment chart for each piece is published with the drop.">
-<meta property="og:image" content="../assets/og.jpg?v=66">
+<meta property="og:image" content="../assets/og.jpg?v=67">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="sog-pages" content="1">
 <meta property="og:site_name" content="Son of God®">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="../assets/og.jpg?v=66">
+<meta name="twitter:image" content="../assets/og.jpg?v=67">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,8 +35,8 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&family=Unbounded:wght@500;700;900&display=swap"></noscript>
 <link rel="preload" as="font" type="font/woff2" href="assets/font/son-of-god-script.woff2" crossorigin>
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="store.css?v=66">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Son of God","foundingDate":"2015","founder":{"@type":"Person","name":"James Thomas"},"brand":[{"@type":"Brand","name":"Son of God"},{"@type":"Brand","name":"Angel"},{"@type":"Brand","name":"RFS"},{"@type":"Brand","name":"Silenzio"}]}</script>
+<link rel="stylesheet" href="store.css?v=67">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Son of God","foundingDate":"2015","founder":{"@type":"Person","name":"James Thomas"},"brand":[{"@type":"Brand","name":"Son of God"}]}</script>
 <script>/* the opening pictures: only on the first page, once in a visit, and never where less movement is asked for. The timer lifts the cover should the store's own code not arrive. */
 (function(d){try{if(!window.SOG_AT&&!location.hash.replace(/^#\/?/,'')&&!sessionStorage.getItem('sog-open')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sessionStorage.setItem('sog-open','1');d.classList.add('op-wait');setTimeout(function(){d.classList.remove('op-wait')},4500)}}catch(e){}})(document.documentElement)</script>
 </head>
@@ -54,19 +54,18 @@
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
 
 <header class="nav" id="nav">
-  <nav class="l" aria-label="New in and the lines">
+  <nav class="l" aria-label="New in and the kinds of clothes">
     <button class="burger" type="button" aria-label="Menu" aria-controls="sheet" aria-expanded="false" data-act="menu"><i></i></button>
     <a class="ic sm" href="#/search" data-k="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></a>
     <a href="#/new" data-k="new">New in</a>
-    <a href="#/son-of-god" data-k="son-of-god">Son of God</a>
-    <a href="#/angel" data-k="angel">Angel</a>
-    <a href="#/rfs" data-k="rfs">RFS</a>
-    <a href="#/silenzio" data-k="silenzio">Silenzio</a>
+    <a href="#/scene/sports" data-k="sports">Sports</a>
+    <a href="#/scene/streetwear" data-k="streetwear">Streetwear</a>
+    <a href="#/scene/womens" data-k="womens">Women's</a>
+    <a href="#/shop/all/accessories" data-k="accessories">Accessories</a>
   </nav>
   <a class="mark" href="#/" aria-label="Son of God, home">
     <span class="bm sog"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt=""><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></span>
     <span class="bm angel"><img src="assets/logo/crest-angel-cherry-s.webp" width="323" height="300" alt="" loading="lazy"><svg class="cv angel" aria-hidden="true" focusable="false"><use href="#cv-angel"/></svg></span>
-    <span class="bm rfs"><img src="assets/logo/crest-rfs-silver-s.webp" width="312" height="300" alt="" loading="lazy"><span class="rm">RFS</span></span>
   </a>
   <nav class="r" aria-label="Store">
     <a href="#/shop" data-k="shop">Shop all</a>
@@ -78,7 +77,7 @@
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   <div class="sh-t"><span class="bm sog"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt="" loading="lazy"><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></span><button class="x" type="button" data-act="menu-close">Close</button></div>
-  <nav class="sh-l" id="sh-lines" aria-label="The four lines"></nav><!-- filled by store.js the first time the menu opens -->
+  <nav class="sh-l" id="sh-lines" aria-label="Shop by kind"></nav><!-- filled by store.js the first time the menu opens -->
   <nav class="sh-c" aria-label="All of the store">
     <div><b>Shop</b><a href="#/new">New in</a><a href="#/shop">Shop all</a><a href="#/collections">Collections</a><a href="#/sets">Sets</a><a href="#/gift">Gift cards</a><a href="#/search">Search</a></div>
     <div><b>Look</b><a href="#/cloth">Up close</a><a href="#/crest">The crest</a><a href="#/box">Labels and box</a></div>
@@ -101,7 +100,7 @@
   <span class="vh" id="vsay" role="status" aria-live="polite"></span>
 </div>
 
-<main id="app" tabindex="-1" data-pre="size:8523"><section class="sec tight"><div class="head rv"><i class="hc" aria-hidden="true"></i><span class="kicker">Help</span><h1 class="title sm">Size guide</h1><p class="lede">Body measurements. The garment chart for each piece is published with the drop.</p></div><nav class="helpnav" aria-label="Help pages"><a href="#/size" class="on" aria-current="page">Size guide</a><a href="#/care">Care</a><a href="#/delivery">Delivery and returns</a><a href="#/faq">Questions</a><a href="#/order">How the list works</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/accessibility">Accessibility</a></nav><div class="tablewrap rv"><table><caption>Men&#39;s, RFS men&#39;s and Silenzio men&#39;s, S to XXL: tops and sweats</caption><thead><tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Waist</th><th scope="col">Hip</th></tr></thead><tbody><tr><th scope="row">S</th><td>36–38 in <span class="cm">91–97 cm</span></td><td>29–31 in <span class="cm">74–79 cm</span></td><td>36–38 in <span class="cm">91–97 cm</span></td></tr><tr><th scope="row">M</th><td>38–40 in <span class="cm">97–102 cm</span></td><td>31–33 in <span class="cm">79–84 cm</span></td><td>38–40 in <span class="cm">97–102 cm</span></td></tr><tr><th scope="row">L</th><td>40–42 in <span class="cm">102–107 cm</span></td><td>33–35 in <span class="cm">84–89 cm</span></td><td>40–42 in <span class="cm">102–107 cm</span></td></tr><tr><th scope="row">XL</th><td>42–45 in <span class="cm">107–114 cm</span></td><td>35–38 in <span class="cm">89–97 cm</span></td><td>42–45 in <span class="cm">107–114 cm</span></td></tr><tr><th scope="row">XXL</th><td>45–48 in <span class="cm">114–122 cm</span></td><td>38–41 in <span class="cm">97–104 cm</span></td><td>45–48 in <span class="cm">114–122 cm</span></td></tr></tbody></table></div><div class="tablewrap rv"><table><caption>Men&#39;s work pants and trousers, by waist</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist</th><th scope="col">Hip</th></tr></thead><tbody><tr><th scope="row">28</th><td>28 in <span class="cm">71 cm</span></td><td>35 in <span class="cm">89 cm</span></td></tr><tr><th scope="row">30</th><td>30 in <span class="cm">76 cm</span></td><td>37 in <span class="cm">94 cm</span></td></tr><tr><th scope="row">32</th><td>32 in <span class="cm">81 cm</span></td><td>39 in <span class="cm">99 cm</span></td></tr><tr><th scope="row">34</th><td>34 in <span class="cm">86 cm</span></td><td>41 in <span class="cm">104 cm</span></td></tr><tr><th scope="row">36</th><td>36 in <span class="cm">91 cm</span></td><td>43 in <span class="cm">109 cm</span></td></tr><tr><th scope="row">38</th><td>38 in <span class="cm">97 cm</span></td><td>45 in <span class="cm">114 cm</span></td></tr></tbody></table></div><div class="tablewrap rv"><table><caption>Women&#39;s, RFS women&#39;s and Silenzio women&#39;s, XS to XL: tops, sweats and velour</caption><thead><tr><th scope="col">Size</th><th scope="col">Bust</th><th scope="col">Waist</th><th scope="col">Hip</th></tr></thead><tbody><tr><th scope="row">XS</th><td>31–32 in <span class="cm">79–81 cm</span></td><td>24–25 in <span class="cm">61–64 cm</span></td><td>34–35 in <span class="cm">86–89 cm</span></td></tr><tr><th scope="row">S</th><td>33–34 in <span class="cm">84–86 cm</span></td><td>26–27 in <span class="cm">66–69 cm</span></td><td>36–37 in <span class="cm">91–94 cm</span></td></tr><tr><th scope="row">M</th><td>35–36 in <span class="cm">89–91 cm</span></td><td>28–29 in <span class="cm">71–74 cm</span></td><td>38–39 in <span class="cm">97–99 cm</span></td></tr><tr><th scope="row">L</th><td>37–39 in <span class="cm">94–99 cm</span></td><td>30–32 in <span class="cm">76–81 cm</span></td><td>40–42 in <span class="cm">102–107 cm</span></td></tr><tr><th scope="row">XL</th><td>40–42 in <span class="cm">102–107 cm</span></td><td>33–35 in <span class="cm">84–89 cm</span></td><td>43–45 in <span class="cm">109–114 cm</span></td></tr></tbody></table></div><div class="tablewrap rv"><table><caption>Women&#39;s denim, by waist</caption><thead><tr><th scope="col">Size</th><th scope="col">Waist</th><th scope="col">Hip</th></tr></thead><tbody><tr><th scope="row">24</th><td>24 in <span class="cm">61 cm</span></td><td>34 in <span class="cm">86 cm</span></td></tr><tr><th scope="row">25</th><td>25 in <span class="cm">64 cm</span></td><td>35 in <span class="cm">89 cm</span></td></tr><tr><th scope="row">26</th><td>26 in <span class="cm">66 cm</span></td><td>36 in <span class="cm">91 cm</span></td></tr><tr><th scope="row">27</th><td>27 in <span class="cm">69 cm</span></td><td>37 in <span class="cm">94 cm</span></td></tr><tr><th scope="row">28</th><td>28 in <span class="cm">71 cm</span></td><td>38 in <span class="cm">97 cm</span></td></tr><tr><th scope="row">30</th><td>30 in <span class="cm">76 cm</span></td><td>40 in <span class="cm">102 cm</span></td></tr></tbody></table></div><div class="tablewrap rv"><table><caption>Rings, US sizes</caption><thead><tr><th scope="col">Size</th><th scope="col">Inside, across</th><th scope="col">Around the finger</th></tr></thead><tbody><tr><th scope="row">7</th><td>17.3 mm</td><td>54.4 mm</td></tr><tr><th scope="row">8</th><td>18.1 mm</td><td>57.0 mm</td></tr><tr><th scope="row">9</th><td>19.0 mm</td><td>59.5 mm</td></tr><tr><th scope="row">10</th><td>19.8 mm</td><td>62.1 mm</td></tr><tr><th scope="row">11</th><td>20.6 mm</td><td>64.6 mm</td></tr><tr><th scope="row">12</th><td>21.4 mm</td><td>67.2 mm</td></tr></tbody></table></div><p class="fine mid">For a ring, wrap a strip of paper around the finger, mark where it meets and measure its length. Between two sizes, take the larger.</p><p class="fine mid">Still between sizes? <a href="#/contact">Write to us</a>.</p></section><section class="sec alt" id="measure"><div class="head rv"><i class="orn" aria-hidden="true"></i><span class="kicker">A soft tape and two minutes</span><h2 class="title sm">How to measure</h2><p class="lede">Measure yourself, not your clothes, and keep the tape level.</p></div><div class="meas"><div class="rv"><svg viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="b" d="M48 5c1 7 23 7 24 0l15 6c5 2 7 5 8 10l7 34-9 2-8-28c0 12-1 22-1 34 1 9 4 16 4 27l-2 36H64l-4-32-4 32H34l-2-36c0-11 3-18 4-27 0-12-1-22-1-34l-8 28-9-2 7-34c1-5 3-8 8-10z"/><g class="t"><path d="M36 41h48"/></g></svg><h3>Chest or bust</h3><p>Around the fullest part, under the arms.</p></div><div class="rv"><svg viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="b" d="M48 5c1 7 23 7 24 0l15 6c5 2 7 5 8 10l7 34-9 2-8-28c0 12-1 22-1 34 1 9 4 16 4 27l-2 36H64l-4-32-4 32H34l-2-36c0-11 3-18 4-27 0-12-1-22-1-34l-8 28-9-2 7-34c1-5 3-8 8-10z"/><g class="t"><path d="M36 65h48"/></g></svg><h3>Waist</h3><p>Around the narrowest part, one finger under the tape.</p></div><div class="rv"><svg viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="b" d="M48 5c1 7 23 7 24 0l15 6c5 2 7 5 8 10l7 34-9 2-8-28c0 12-1 22-1 34 1 9 4 16 4 27l-2 36H64l-4-32-4 32H34l-2-36c0-11 3-18 4-27 0-12-1-22-1-34l-8 28-9-2 7-34c1-5 3-8 8-10z"/><g class="t"><path d="M33 88h54"/></g></svg><h3>Hip</h3><p>Around the fullest part, feet together.</p></div></div><p class="fine mid">Between two sizes? Take the larger one for a loose fit and the smaller one for a close fit.</p></section><section class="join plain" id="join"><div class="in rv"><i class="hc" aria-hidden="true"></i><span class="kicker">First access</span><h2 class="title sm">Hear first</h2><p>One email when Drop 01 opens. Tell us which lines you want.</p><form data-form="join" novalidate><label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@email.com"></label><div class="picks" role="group" aria-label="Lines"><label><input type="checkbox" name="line" value="Son of God" checked><span>Son of God</span></label><label><input type="checkbox" name="line" value="Angel" checked><span>Angel</span></label><label><input type="checkbox" name="line" value="RFS" checked><span>RFS</span></label><label><input type="checkbox" name="line" value="Silenzio" checked><span>Silenzio</span></label></div><input class="hp" type="text" name="hp_ref" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn solid wide" type="submit">Put me on the list</button></form><p class="msg" role="status" aria-live="polite"></p><p class="fine">No other emails. <a href="#/privacy">Privacy</a></p></div></section></main>
+<main id="app" tabindex="-1"></main>
 <p class="vh" id="live" role="status" aria-live="polite"></p>
 <noscript><style>img.lz,.rv,.slide.on .in>*{opacity:1!important;transform:none!important}</style></noscript>
 
@@ -109,12 +108,11 @@
   <div class="ft-top">
     <a class="ft-mark sog" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-sog-gold-s.webp" width="291" height="300" alt="" loading="lazy"><svg class="cv sog" aria-hidden="true" focusable="false"><use href="#cv-sog"/></svg></a>
     <a class="ft-mark angel" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-angel-cherry-s.webp" width="323" height="300" alt="" loading="lazy"><svg class="cv angel" aria-hidden="true" focusable="false"><use href="#cv-angel"/></svg></a>
-    <a class="ft-mark rfs" href="#/" aria-label="Son of God, home"><img src="assets/logo/crest-rfs-silver-s.webp" width="312" height="300" alt="" loading="lazy"><svg class="cv rfs" aria-hidden="true" focusable="false"><use href="#cv-rfs"/></svg></a>
-    <p class="ft-line">Four lines, one house</p>
+    <p class="ft-line"></p>
   </div>
   <div class="cols">
     <div><b>Shop</b><a href="#/new">New in</a><a href="#/shop">Shop all</a><a href="#/collections">Collections</a><a href="#/sets">Sets</a><a href="#/gift">Gift cards</a></div>
-    <div><b>The lines</b><a href="#/son-of-god">Son of God · Men's</a><a href="#/angel">Angel · Women's</a><a href="#/rfs">RFS · Sport</a><a href="#/silenzio">Silenzio · Members club</a></div>
+    <div><b>Shop by</b><a href="#/scene/sports">Sports</a><a href="#/scene/streetwear">Streetwear</a><a href="#/scene/womens">Women's</a><a href="#/shop/all/accessories">Accessories</a><a href="#/silenzio">Silenzio</a><a href="#/angel">Angel</a></div>
     <div><b>The house</b><a href="#/about">The house</a><a href="#/crest">The crest</a><a href="#/drops">Drops</a><a href="#/box">Labels and box</a><a href="#/cloth">Up close</a><a href="#/notify" data-open="Next drop">First access</a></div>
     <div><b>Help</b><a href="#/size">Size guide</a><a href="#/care">Care</a><a href="#/delivery">Delivery and returns</a><a href="#/order" data-open="Order help">How the list works</a><a href="#/faq">Questions</a><a href="#/contact">Contact</a></div>
     <div class="ft-form"><b data-open="Next drop">First access</b><p data-open="One email when the next drop opens. Nothing else.">One email when Drop 01 opens. Nothing else.</p>
@@ -148,11 +146,11 @@
   <input name="form-name" value="contact"><input name="topic"><input name="first_name"><input name="email"><textarea name="message"></textarea><input name="page"><input name="hp_ref">
 </form>
 
-<script src="catalog.js?v=66"></script>
+<script src="catalog.js?v=67"></script>
 <!-- shop.js says whether the store is open for buying. Shipped as "not open": first access, no prices. -->
 <script src="shop.js"></script>
 <!-- pages.js draws every page beside the shop itself; store.js draws the shop and runs the whole -->
-<script src="pages.js?v=66"></script>
-<script src="store.js?v=66"></script>
+<script src="pages.js?v=67"></script>
+<script src="store.js?v=67"></script>
 </body>
 </html>

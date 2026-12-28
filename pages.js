@@ -6,7 +6,7 @@
 window.SOG_PAGES=function(S){
 'use strict';
 var C=S.C,LINES=S.LINES,PRODUCTS=S.PRODUCTS,BY=S.BY,ORDER=S.ORDER,OPEN=S.OPEN,esc=S.esc,head=S.head,pic=S.pic,card=S.card,join=S.join;
-var COLLS=C.collections||[],ART={};(C.art||[]).forEach(function(i){ART[i]=1});
+var COLLS=(C.collections||[]).filter(function(c){return ORDER.indexOf(c.line)>-1}),ART={};(C.art||[]).forEach(function(i){ART[i]=1});
 
 /* ---------- small parts ---------- */
 function a(href,text,cls){return '<a'+(cls?' class="'+cls+'"':'')+' href="'+href+'">'+esc(text)+'</a>'}
@@ -28,9 +28,9 @@ var NEWIN=['sog-dress-blues-varsity','ang-racing-jacket','rfs-track-jacket','sog
 function fresh(seg){
  var all=(C.fresh||[]).map(function(i){return BY[i]}).filter(Boolean),few=all.length<4;if(few)all=NEWIN.map(function(i){return BY[i]}).filter(Boolean); // until the new pieces have their pictures: four from each line
  var k=S.ROUTE[seg[1]]||'',list=k?all.filter(function(x){return x.line===k}):all;
- var items=[{label:'All lines',n:all.length,href:'#/new',on:!k}].concat(ORDER.map(function(x){var n=all.filter(function(q){return q.line===x}).length;return{label:LINES[x].name,n:n,href:'#/new/'+LINES[x].route,on:x===k,off:!n}}));
- return {key:'new',theme:'sog',title:'New in'+(k?' · '+LINES[k].name:''),html:'<section class="sec tight">'+head('Drop 01','New in',few?'A few pieces from each line.':'The latest pieces to join the drop.','h1')+
-  '<div id="chipwrap">'+S.chips(items,'Filter by line')+'</div>'+S.closeRow(S.results(list,true,'',1),list.length,'')+'</section>'+join('')};
+ var items=[{label:'All designs',n:all.length,href:'#/new',on:!k}].concat(ORDER.map(function(x){var n=all.filter(function(q){return q.line===x}).length;return{label:LINES[x].name,n:n,href:'#/new/'+LINES[x].route,on:x===k,off:!n}}));
+ return {key:'new',theme:'sog',title:'New in'+(k?' · '+LINES[k].name:''),html:'<section class="sec tight">'+head('Drop 01','New in',few?'A few of the newest pieces.':'The latest pieces to join the drop.','h1')+
+  '<div id="chipwrap">'+S.chips(items,'Filter by design')+'</div>'+S.closeRow(S.results(list,true,'',1),list.length,'')+'</section>'+join('')};
 }
 
 /* ---------- collections ---------- */
@@ -42,8 +42,8 @@ var ROWS={1:[6],2:[3,3],3:[2,2,2],4:[4,2,2,4],5:[4,2,2,2,2],6:[4,2,2,4,3,3],7:[4
 function cwall(list,even){var r=!even&&ROWS[list.length]||null,small=r?r.filter(function(w){return w<4}).length:list.length; // on a phone the small ones stand in pairs
  return '<div class="cgrid">'+list.map(function(c,n){return collCard(c,r?r[n]:2,small%2)}).join('')+'</div>'}
 function collections(){
- return {key:'collections',theme:'sog',title:'Collections',html:'<section class="sec tight">'+head('Drop 01','Collections','Smaller stories inside each line. Start with one and stay in it.','h1')+'</section>'+
-  ORDER.map(function(k){var L=ofLine(k);return L.length?'<section class="sec paper t-'+k+'" id="of-'+LINES[k].route+'"><div class="chead rv">'+S.lockup(k,'m','',k==='angel')+'</div><h2 class="vh">'+esc(LINES[k].name)+' collections</h2>'+cwall(L)+'</section>':''}).join('')+join('')};
+ return {key:'collections',theme:'sog',title:'Collections',html:'<section class="sec tight">'+head('Drop 01','Collections','Smaller stories inside the drop. Start with one and stay in it.','h1')+'</section>'+
+  '<section class="sec paper t-sog"><h2 class="vh">Collections</h2>'+cwall(COLLS,true)+'</section>'+join('')};
 }
 function collection(seg){
  var c=COLLS.filter(function(x){return x.id===seg[1]})[0];if(!c)return S.missing();
@@ -67,14 +67,14 @@ function sets(seg){
  var gs=groups(),k=S.ROUTE[seg[1]]||'';
  gs.forEach(function(g){g.forEach(function(q){if(!S.sel[q.id]&&q.sizes.length===1)S.sel[q.id]=q.sizes[0]})}); // the one size there is, is chosen
  var list=gs.filter(function(g){return !k||g[0].line===k});
- var items=[{label:'All lines',n:gs.length,href:'#/sets',on:!k}].concat(ORDER.map(function(x){var n=gs.filter(function(g){return g[0].line===x}).length;return{label:LINES[x].name,n:n,href:'#/sets/'+LINES[x].route,on:x===k,off:!n}}));
+ var items=[{label:'All designs',n:gs.length,href:'#/sets',on:!k}].concat(ORDER.map(function(x){var n=gs.filter(function(g){return g[0].line===x}).length;return{label:LINES[x].name,n:n,href:'#/sets/'+LINES[x].route,on:x===k,off:!n}}));
  return {key:'sets',theme:'sog',title:'Sets'+(k?' · '+LINES[k].name:''),html:'<section class="sec tight">'+head('Top to bottom','Sets','Pieces made to be worn together. Pick a size for each and add them all at once. <a href="#/size">Size guide</a>','h1')+
-  '<div id="chipwrap">'+S.chips(items,'Filter by line')+'</div><div id="results"><h2 class="vh">Sets</h2><p class="count">'+list.length+(list.length===1?' set':' sets')+'</p><div class="sets">'+
+  '<div id="chipwrap">'+S.chips(items,'Filter by design')+'</div><div id="results"><h2 class="vh">Sets</h2><p class="count">'+list.length+(list.length===1?' set':' sets')+'</p><div class="sets">'+
   list.map(function(g){var ln=LINES[g[0].line],sp=S.firstHave(g.reduce(function(a,q){return a.concat(SETPIC[q.id]||[])},[])),
     // v4.26: a set that has no picture of its own shows its pieces side by side, each as its card shows it (up to four)
     duo=sp?'':g.slice(0,4).map(function(q){return (S.C.cut||[]).indexOf(q.id)>-1?'<img class="lz ct" src="assets/cut/'+q.id+'.webp" width="900" height="1125" alt="" loading="lazy" decoding="async">':pic(q.photo&&S.HAVE[q.photo]?q.photo:'',{sizes:'(max-width:760px) 46vw,20vw',alt:''})||S.flat(q,{small:1,alt:''})}).join('');
    return '<article class="set rv t-'+g[0].line+(duo?' duo':'')+'"><a class="im'+(duo?' n'+Math.min(g.length,4):'')+'" href="#/p/'+g[0].id+'" tabindex="-1" aria-hidden="true">'+(duo||pic(sp||g[0].img[0],{sizes:'(max-width:760px) 92vw,40vw',alt:''}))+'</a><div class="tx"><span class="kicker">'+esc(ln.name)+'</span><h3>'+esc(setName(g))+' set</h3>'+
-    g.map(function(q){return '<div class="sp"><a class="th" href="#/p/'+q.id+'" tabindex="-1" aria-hidden="true">'+(pic(q.photo&&S.HAVE[q.photo]?q.photo:q===g[0]?'':q.img[0],{small:1,alt:''})||S.flat(q,{small:1,alt:''})||pic(q.img[0],{small:1,alt:''}))+'</a><div><h4><a href="#/p/'+q.id+'">'+esc(q.name)+'</a></h4><p>'+esc(q.colour[0])+(OPEN?' · <span data-price="'+q.id+'">'+esc(S.priceLine(q,S.sel[q.id]))+'</span>':'')+'</p>'+
+    g.map(function(q){return '<div class="sp"><a class="th" href="#/p/'+q.id+'" tabindex="-1" aria-hidden="true">'+(pic(q.photo&&S.HAVE[q.photo]?q.photo:q===g[0]?'':q.img[0],{small:1,alt:''})||S.flat(q,{small:1,alt:''})||pic(q.img[0],{small:1,alt:''}))+'</a><div><h4><a href="#/p/'+q.id+'">'+S.ni(q)+esc(q.name)+'</a></h4><p>'+esc(q.colour[0])+(OPEN?' · <span data-price="'+q.id+'">'+esc(S.priceLine(q,S.sel[q.id]))+'</span>':'')+'</p>'+
      '<div class="sizes'+(q.sizes.length>5?' many':'')+'" role="group" aria-label="Size, '+esc(q.name)+'">'+q.sizes.map(function(s){return S.sizeBtn(q,s,1)}).join('')+'</div></div></div>'}).join('')+
     '<button class="btn solid wide" type="button" data-addset="'+esc(g.map(function(q){return q.id}).join('|'))+'">'+(OPEN?'Add the set to bag':'Add the set to my list')+'</button><p class="msg" role="status" aria-live="polite"></p></div></article>'}).join('')+'</div></div></section>'+join('')};
 }
@@ -99,7 +99,7 @@ function found(q){
  var list=find(q),t=String(q).trim();
  if(!t)return '<p class="count">Try one of these</p><div class="tags">'+['Hoodies','Tracksuit','Leather','Baby tee','Velour','Camo','Ski','Gym','Gloves','Beanie'].filter(function(w){return find(w).length}).map(function(w){return a('#/search/'+encodeURIComponent(w.toLowerCase()),w)}).join('')+'</div>'+
   cwall(ORDER.map(function(k){return ofLine(k)[0]}).filter(Boolean));
- if(!list.length)return '<p class="count">Nothing by that name</p><div class="empty"><p>No piece matches “'+esc(t)+'”. Try a type, a color or a line.</p>'+btns([btn('#/shop','Shop all',1),btn('#/collections','Collections')])+'</div>';
+ if(!list.length)return '<p class="count">Nothing by that name</p><div class="empty"><p>No piece matches “'+esc(t)+'”. Try a type or a color.</p>'+btns([btn('#/shop','Shop all',1),btn('#/collections','Collections')])+'</div>';
  return '<p class="count">'+list.length+(list.length===1?' piece':' pieces')+'</p><h2 class="vh">Pieces</h2><div class="grid">'+list.map(function(x,n){return card(x,true,'',n<4)}).join('')+'</div>';
 }
 function search(seg){var q=(seg[1]||'').slice(0,60);
@@ -123,7 +123,7 @@ function marks(k,first){
   (w?'<div class="wall up rv">'+w+'</div>':'')+'</section>';
 }
 function crestPage(seg){var k=S.ROUTE[seg[1]]||'';
- return {key:'crest',theme:'sog',title:'The crest',anchor:k?'crest-'+k:'',html:'<section class="sec tight">'+head('The house','The crest','Every line carries its own arms. This is what they mean.','h1')+
+ return {key:'crest',theme:'sog',title:'The crest',anchor:k?'crest-'+k:'',html:'<section class="sec tight">'+head('The house','The crest','The arms on the clothes, and what they mean.','h1')+
   '<nav class="tags" aria-label="The three crests">'+houses().map(function(x){return a('#/crest/'+LINES[x].route,LINES[x].name)}).join('')+'</nav></section>'+houses().map(function(x,n){return marks(x,!n)}).join('')+join('')};
 }
 
@@ -131,7 +131,7 @@ function crestPage(seg){var k=S.ROUTE[seg[1]]||'';
 function drops(){
  var n=function(k){return PRODUCTS.filter(function(x){return x.line===k}).length};
  return {key:'drops',theme:'sog',title:'Drops',html:'<section class="sec tight">'+head('The calendar','Drops','We make a drop, we open it, we close it. Then the next one.','h1')+
-  '<article class="drop rv"><div class="im">'+pic(S.wideOf('drop'),{sizes:'(max-width:980px) 100vw,60vw',alt:'Son of God campaign'})+'</div><div class="tx"><span class="kicker">'+(OPEN?'Open now':'First access')+'</span><h2 class="title sm">Drop 01</h2><p>The first drop of the house. '+PRODUCTS.length+' pieces across four lines.</p>'+
+  '<article class="drop rv"><div class="im">'+pic(S.wideOf('drop'),{sizes:'(max-width:980px) 100vw,60vw',alt:'Son of God campaign'})+'</div><div class="tx"><span class="kicker">'+(OPEN?'Open now':'First access')+'</span><h2 class="title sm">Drop 01</h2><p>The first drop. '+PRODUCTS.length+' pieces.</p>'+
    '<dl>'+ORDER.map(function(k){return '<div><dt>'+esc(LINES[k].name)+'</dt><dd>'+n(k)+' pieces</dd></div>'}).join('')+'<div><dt>Opens</dt><dd>'+(OPEN?'Now':'No date yet')+'</dd></div></dl>'+
    '<div class="btns">'+btn('#/shop','See the pieces',1)+btn('#/cloth','Up close')+'</div></div></article></section>'+
   join('')};
@@ -167,9 +167,9 @@ function cloth(){
 
 /* ---------- gift cards ---------- */
 function gift(){
- return {key:'gift',theme:'sog',title:'Gift cards',html:'<section class="sec tight">'+head('For somebody else','Gift cards',OPEN?'Three cards, one for each house line. They are not on sale yet.':'Three cards, one for each house line. They open with the drop.','h1')+
+ return {key:'gift',theme:'sog',title:'Gift cards',html:'<section class="sec tight">'+head('For somebody else','Gift cards',OPEN?'Gift cards for the store. They are not on sale yet.':'Gift cards for the store. They open with the drop.','h1')+
   '<div class="gifts">'+houses().map(function(k){return '<div class="gc rv t-'+k+'"><div class="gcx">'+S.crest(k,{lazy:1})+S.cv(k)+'<small>Gift card</small></div><p>'+esc(LINES[k].name)+'</p></div>'}).join('')+'</div>'+
-  text(OPEN?['A gift card is sent by email and can be spent on any line. When they go on sale they are sold at our checkout, like any piece.']:['A gift card is sent by email and can be spent on any line. Nothing is on sale yet, so there is nothing to pay today.','Leave your email below and you will hear when the drop opens.'])+'</section>'+join('')};
+  text(OPEN?['A gift card is sent by email and can be spent on anything in the store. When they go on sale they are sold at our checkout, like any piece.']:['A gift card is sent by email and can be spent on anything in the store. Nothing is on sale yet, so there is nothing to pay today.','Leave your email below and you will hear when the drop opens.'])+'</section>'+join('')};
 }
 
 /* ---------- help ---------- */
@@ -241,7 +241,7 @@ function faq(){
   :[['Can I buy something today?',p('Not yet. Drop 01 is in first access: you can look at every piece, pick sizes and send us your list. Nothing is charged.')],['When does Drop 01 open?',p('No date yet. The list gets one email when it opens.')],['What will it cost?',p('Prices are announced when the drop opens.')],
    ['What is the list?',p('The pieces and sizes you want, kept in your own browser. We get a copy when you send it. '+list+'How the list works</a>.')],['Does my list reserve a piece?',p('No. It tells us what people want, and you get the email when the drop opens.')],['Can I change my list after I send it?',p('Yes. Open My list, change it and send it again with the same email. We go by the last one.')],
    ['Are the pictures photographs?',p('They are design previews of Drop 01. Final fabric, color and measurements are confirmed before the drop opens.')],['Which size should I take?',p('Start with the '+a('#/size','size guide')+'. Every piece\'s page says how it is meant to fit.')],['Where will you ship?',p('Not set yet. It is published before the first order. '+a('#/contact','Ask about your country')+'.')]];
- Q=Q.concat([['What are the four lines?',p(a('#/son-of-god','Son of God')+' is the men\'s line, '+a('#/angel','Angel')+' is the women\'s line and '+a('#/rfs','RFS')+', Rich Fit Sick, is the sport line, and '+a('#/silenzio','Silenzio')+' is the members club. One house.')],['How do I leave the list?',p('Every email has an unsubscribe link.'+(S.CONTACT?'':' You can also write to us under '+a('#/contact','contact')+'.'))]]);
+ Q=Q.concat([['What are Silenzio and Angel?',p('They are designs of Son of God, not brands of their own. '+a('#/silenzio','Silenzio')+' is the line of the private members club, and '+a('#/angel','Angel')+' is the name on the women\'s pieces. One brand: Son of God.')],['How do I leave the list?',p('Every email has an unsubscribe link.'+(S.CONTACT?'':' You can also write to us under '+a('#/contact','contact')+'.'))]]);
  return help('faq','Questions','Short answers. If yours is not here, write to us.',fold(Q,1)+btns([btn('#/contact','Contact')]));
 }
 function order(){

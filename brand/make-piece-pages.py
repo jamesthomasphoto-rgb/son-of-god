@@ -22,9 +22,9 @@ HAVE = set(C['have']); LINES = C['lines']; e = lambda s: html.escape(s, quote=Tr
 low = lambda s: s if s[:3].isupper() else s[0].lower() + s[1:]
 
 
-def title(p): return '%s, %s · %sSon of God®' % (p['name'], p['colour'][0], '' if p['line'] == 'sog' else LINES[p['line']]['name'] + ' · ')
+def title(p): return '%s, %s · Son of God®' % (p['name'], p['colour'][0])      # v4.27: one brand, so the title names the piece and the brand, no line between them
 def words(p):
-    ln = LINES[p['line']]['name']; return '%s %s: %s, %s. %s, Drop 01.' % (p['story'], p['colour'][0], low(p['fabric']), low(p['fit']), ln if ln != 'RFS' else 'RFS, Rich Fit Sick')
+    return '%s %s: %s, %s. Son of God, Drop 01.' % (p['story'], p['colour'][0], low(p['fabric']), low(p['fit']))
 def photo(p): return p['photo'] if p.get('photo') and p['photo'] in HAVE and os.path.exists('assets/img/%s.jpg' % p['photo']) else ''
 def meta(t, tag): m = re.search(r'<meta %s content="([^"]*)">' % re.escape(tag), t); return html.unescape(m.group(1)) if m else None
 def put(t, tag, val): t, n = re.subn(r'<meta %s content="[^"]*">' % re.escape(tag), lambda m: '<meta %s content="%s">' % (tag, e(val)), t); assert n == 1, tag; return t
@@ -44,7 +44,7 @@ def differs(a, path):
     if b.size != (1200, 630): return True, 999
     d = np.abs(np.asarray(a.convert('L'), 'float32') - np.asarray(b, 'float32'))[:600].reshape(10, 60, 20, 60).mean(axis=(1, 3)); return d.max() > 9, float(d.max())
 
-share = {}; made = []
+share = {}; made = []; C['products'] = [p for p in C['products'] if p['id'] not in set(C.get('off', []))]      # pieces that are off the store get no page and no picture
 for p in C['products']:
     path = 'assets/share/%s.jpg' % p['id']
     if not photo(p):
@@ -65,8 +65,8 @@ def page(p):
     t = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % e(title(p)), t, count=1)
     for tag, val in (('name="description"', d), ('property="og:title"', title(p)), ('property="og:description"', d), ('property="og:image"', img), ('name="twitter:image"', img)): t = put(t, tag, val)
     for a, b in (('window.SOG_AT="p/%s"' % FID, 'window.SOG_AT=%s' % json.dumps('p/' + p['id'])), ('href="p/%s/#app"' % FID, 'href="p/%s/#app"' % p['id'])): assert t.count(a) == 1, a; t = t.replace(a, b)
-    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'], 'description': d, 'sku': p['code'], 'color': p['colour'][0], 'material': p['fabric'], 'category': p['cat'],
-          'image': ['assets/img/%s.jpg' % i for i in [p['img'][0], photo(p)] if i and i in HAVE and os.path.exists('assets/img/%s.jpg' % i)], 'brand': {'@type': 'Brand', 'name': LINES[p['line']]['name']}}
+    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'], 'description': d, 'sku': p['no'], 'color': p['colour'][0], 'material': p['fabric'], 'category': p['cat'],
+          'image': ['assets/img/%s.jpg' % i for i in [p['img'][0], photo(p)] if i and i in HAVE and os.path.exists('assets/img/%s.jpg' % i)], 'brand': {'@type': 'Brand', 'name': 'Son of God'}}
     t, n = re.subn(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "Product".*?</script>', lambda m: '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), t, flags=re.S); assert n == 1, 'product data'
     t, n = re.subn(r'<main id="app" tabindex="-1"[^>]*>.*?</main>', '<main id="app" tabindex="-1"></main>', t, flags=re.S); assert n == 1, 'main'
     assert FID not in t, 'the frame still names its own piece'; return t
@@ -88,7 +88,7 @@ print('%d pages %s:' % (len(wrote), 'written' if WRITE else 'to write')); print(
 print('%d pages given their own shared-link picture: %s' % (len(fixed), ', '.join(fixed) or 'none'))
 for c in C['collections']:
     path = 'c/%s/index.html' % c['id']
-    if not os.path.exists(path): print('no page for the collection', c['id']); continue
+    if not os.path.exists(path): continue
     t = open(path, encoding='utf-8').read(); d = '%s %d pieces from %s, Drop 01.' % (c['text'], len(c['items']), LINES[c['line']]['name'])
     if meta(t, 'name="description"') != d:
         print('collection %s: its line now reads "%s"' % (c['id'], d))

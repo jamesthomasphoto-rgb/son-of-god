@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script-small.svg) center calc(50% + 16px)/218px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.26"}
+body.t-store .legal.note:after{content:" · v4.27"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/348;background:url(assets/logo/sz/crown.webp) center top/16% auto no-repeat,url(assets/logo/sz/sog-script.svg) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1406,3 +1406,18 @@ body.t-store .crumbs a.bk:before{content:"\2190";margin-right:.5em}
 .set.duo .im img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .set.duo .im img.ct{mix-blend-mode:multiply}
 @media (max-width:760px){.set.duo .im.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v4.27: one brand, Son of God. The store is shopped by the kind of clothes (Sports, Streetwear, Women's, Accessories) in place of the four brand doors; Silenzio, Angel and Pistola are designs, a small row under the doors; cards carry no brand label; Rich Fit Sick is off the store (catalog.js "off": 26 pieces out of view, nothing deleted). */
+.picks[hidden]{display:none!important}
+body.t-store .ft-line{display:none}
+body.t-store .hx-designs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(18px,2vw,28px)}
+body.t-store .hx-designs>span{font:400 10px/1.4 var(--szm);letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-right:6px}
+body.t-store .hx-designs a{position:relative;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px;border:1px solid rgba(201,165,106,.32);border-radius:999px;color:#efe9df;text-decoration:none;font:500 15px/1 var(--szd)}
+body.t-store .hx-designs a:hover{background:#c9a56a;border-color:#c9a56a;color:#0e0b0b}
+body.t-store .hx-designs a .no{position:static;margin:0}
+body.t-store .hx-designs a em{font:400 11px/1 var(--szm);font-style:normal;color:var(--acc)}
+body.t-store .hx-designs a:hover em{color:#0e0b0b}
+body.t-store .sheet .big.sec{justify-content:flex-end;align-items:flex-start;padding:16px 18px}
+body.t-store .sheet .big.sec .mn{position:relative;z-index:1;font:600 clamp(24px,2.2vw,34px)/1.05 var(--szd);color:#efe9df}
+body.t-store .sheet .big.sec>small{color:var(--acc);margin-right:0}
+body.t-store .sheet .big.sec .bgi{filter:grayscale(.55) contrast(1.06) brightness(.8)}
+body.t-store .no.ni{position:static;display:inline-block;vertical-align:middle;margin:0 8px 2px 0;padding:4px 7px 3px 8px;font-size:10px}
