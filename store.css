@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"); /* 12/28: the Silenzio look's fonts (see the last block) */
 /* Son of God store v4. One house, three lines. Each line is a full set of variables,
    so a whole page or any single block can wear a line by adding t-sog, t-angel or t-rfs. */
 
@@ -1151,3 +1152,95 @@ body.t-store{font-weight:400}
 
 /* 12/27 night: Angel tag words are not set in capitals (James: no all-caps Heaven sent) */
 .lb.t-angel small{text-transform:none;letter-spacing:.04em}
+
+/* ===== 12/28 THE SILENZIO LOOK, on every page (preview link only). James, voice, 12/28: "I wanna open up the Son of God site, and it looks just like Silencio right now" /
+   "the way the store looks and the menus and everything" / "the patterns and all that" / "I think we're gonna lead with the Silenzio brand" / "Son of God Clothing House, and the fancy brand is this Silenzio thing".
+   One layer over the 12/27 white shop look: the shop's layout, pieces, pages and words stay as they are; colours, type, marks, menu and pattern are Silenzio's.
+   Marks: assets/logo/sz (his own, copied from the Silenzio site as it stood at v5.22). Fonts: the @import on line 1 of this file.
+   Take this block and that @import out to return to the white shop look. Before-copy: branch backups-2026-12-28-before-silenzio-look. ===== */
+.t-store{--bg:#0e0b0b;--bg2:#161414;--panel:#161414;--ink:#efe9df;--dim:#b3ada3;--acc:#c9a56a;--acc2:#7a1b25;--on-acc:#0e0b0b;--line:#2e2a2a;--band:#141111;--seam:none;
+--page-tex:radial-gradient(120% 44% at 50% 0%,#210a0e 0%,transparent 64%);--page-tex-size:auto;--grain-o:0;
+--sans:"Inter",-apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;--body:var(--sans);--szm:"IBM Plex Mono",ui-monospace,Menlo,monospace;--szd:"Playfair Display",Georgia,serif;--szc:"Libertinus Serif","Bodoni Moda",Georgia,serif;
+--tick-bg:#0e0b0b;--tick-color:#c9a56a;--tick-font:400 10px/30px var(--szm);--tick-ls:.3em;--nav-font:400 11px/1 var(--szm);--nav-ls:.24em;
+--kick-font:400 11px/1.6 var(--szm);--kick-ls:.3em;--kick-color:#c9a56a;
+--title-font:600 clamp(36px,4.6vw,66px)/1.08 var(--szd);--title-ls:0;--title-case:none;--title-color:#efe9df;--title-line:0;--title-ws:0;--title-pad:0;--title-sm:clamp(30px,3.2vw,46px);
+--sub-font:300 18px/1.5 var(--sans);--sub-ls:0;--sub-case:none;
+--btn-font:400 12px/1 var(--szc);--btn-ls:.26em;--btn-r:999px;--btn-bg:transparent;--btn-color:#c9a56a;--btn-border:1px solid rgba(201,165,106,.7);--btn-bg-h:#c9a56a;--btn-color-h:#0e0b0b;
+--solid-bg:transparent;--solid-color:#efe9df;--solid-bg-h:#efe9df;--solid-color-h:#0e0b0b;
+--name-font:500 16px/1.3 var(--szd);--name-ls:0;--name-case:none;--align:left;--just:flex-start;--card-r:14px;--chip-r:999px;--ph-inset:0;--ph-border:0;--story-font:300 18px/1.6 var(--sans)}
+html{background:#0e0b0b}
+body.t-store{font-weight:300;background-repeat:no-repeat}
+body.t-store .btn.solid{border-color:rgba(239,233,223,.85)}
+body.t-store .mini button{border:1px solid rgba(239,233,223,.85)}
+/* top bar: the Silenzio bar mark (crown and script) on every page */
+body.t-store .preview{background:#070505;color:#8a857c;font:400 9px/1.5 var(--szm);letter-spacing:.24em}
+body.t-store .ticker{border-bottom:1px solid var(--line)}
+body.t-store .nav{background:rgba(14,11,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.t-store .mark .bm{display:none!important}
+body.t-store .mark:before{content:"";display:block;width:150px;height:28px;background:url(assets/logo/sz/bar.webp) center/contain no-repeat}
+body.t-store .rbar{background:var(--bg)}
+/* the menu: the full mark over the lines, links in the small spaced capitals */
+body.t-store .sheet{background:#0e0b0b;background-image:radial-gradient(90% 56% at 50% 4%,#32090f 0%,transparent 70%)}
+body.t-store .sheet .sh-t{order:0}body.t-store .sheet .sh-l{order:2}body.t-store .sheet .sh-c{order:3}
+body.t-store .sheet .sh-t .bm{display:none}body.t-store .sheet .sh-t{justify-content:flex-end}
+body.t-store .sheet:before{content:"";order:1;flex:none;width:132px;height:119px;margin:0 auto 22px;background:url(assets/logo/sz/mark.webp) center/contain no-repeat}
+body.t-store .sheet .x{font:400 11px/1 var(--szm);letter-spacing:.26em}
+body.t-store .sheet .big{border-radius:14px}body.t-store .sheet .big>small{font:400 10px/1 var(--szm)}
+body.t-store .sh-c b{font:400 11px/1.6 var(--szm);letter-spacing:.3em}
+body.t-store .sh-c a{font:400 13px/1.3 var(--szm);letter-spacing:.18em;text-transform:uppercase;padding:9px 0}
+/* first page: the mark, the house's name under it, then the pieces */
+body.t-store .trio.home{display:flex;flex-direction:column}
+body.t-store .trio.home .in{order:-1;position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:0;min-height:min(70svh,620px);padding:clamp(40px,7vh,84px) var(--pad) clamp(36px,6vh,64px);
+ background:radial-gradient(70% 62% at 50% 38%,rgba(96,16,27,.5) 0%,rgba(40,9,13,.26) 46%,transparent 78%)}
+body.t-store .trio.home .in:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.26;
+ -webkit-mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 44%,#000 92%);mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 44%,#000 92%)}
+body.t-store .trio.home .in>*{position:relative}
+body.t-store .trio.home h1{flex:none;width:min(200px,52vw);height:auto;aspect-ratio:900/809;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/mark.webp) center/contain no-repeat}
+body.t-store .trio.home p{flex:none;max-width:34ch;margin:0 auto;color:#d9d3c8;font:300 17px/1.6 var(--sans)}
+body.t-store .trio.home p:before{content:"Son of God Clothing House";display:block;margin:22px 0 16px;font:400 12px/1.5 var(--szc);letter-spacing:.32em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+body.t-store .trio.home .btns{margin-top:28px;justify-content:center;width:100%;flex-wrap:nowrap}
+body.t-store .trio.home .btns .btn{flex:1 1 0;max-width:230px;padding:0 12px}
+/* the lines' own titles, on the dark page */
+body.t-store .trio h1{color:#c9a56a}body.t-store .trio.angel h1{color:#efe9df}
+body.t-store .trio.sz h1{width:clamp(210px,22vw,300px);aspect-ratio:800/322;overflow:hidden;white-space:nowrap;text-indent:-200vw;color:transparent;background:url(assets/logo/sz/store.webp) left center/contain no-repeat}
+body.t-store .lk-sz .szw{font:600 1.05em/1 var(--szd);text-transform:none;letter-spacing:0}
+/* headings and picture labels */
+body.t-store .shd h2{font:600 clamp(26px,2.6vw,38px)/1.1 var(--szd);letter-spacing:0;text-transform:none;word-spacing:0}
+body.t-store .shd a{font:400 11px/1 var(--szm);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+body.t-store .tiles span,body.t-store .strip span{font:600 clamp(19px,1.7vw,26px)/1.1 var(--szd);text-transform:none;word-spacing:0}
+body.t-store .deps .dn{font:400 11px/1.6 var(--szm);letter-spacing:.2em;text-transform:uppercase}
+body.t-store .deps .dn b{font:600 clamp(30px,3vw,46px)/1.1 var(--szd);letter-spacing:0;text-transform:none;word-spacing:0;margin-bottom:8px}
+body.t-store .tiles a,body.t-store .deps a,body.t-store .strip a{background:#1b1717}
+body.t-store .bigh h1,body.t-store .trio h1{word-spacing:0}
+body.t-store .bigh h1{font:600 clamp(44px,7vw,104px)/1 var(--szd);letter-spacing:0;text-transform:none}
+body.t-store .bigh .btn.solid{background:#efe9df;color:#0e0b0b}body.t-store .bigh .btn:hover{background:#c9a56a;color:#0e0b0b}
+/* pieces: a warm card, the piece laid on it, the line's name as a small dark label */
+body.t-store .ph{background:#d9d2c7;border:0;border-radius:14px}
+body.t-store .ph.cut img{mix-blend-mode:multiply}
+body.t-store .tag,body.t-store .ph .dd{background:rgba(14,11,11,.8);color:#c9a56a;border:0;border-radius:999px;font:400 9.5px/1 var(--szm);letter-spacing:.18em;text-transform:uppercase;font-style:normal;padding:6px 9px;left:10px}
+body.t-store .tag{top:10px}body.t-store .card:hover .tag,body.t-store .card:hover .dd{padding-left:9px}
+body.t-store .meta p{font-size:13px}
+/* the shop's filters and counts */
+body.t-store .shopl .chips:before{font:600 20px/1.1 var(--szd);text-transform:none}
+@media (min-width:981px){body.t-store .shopl .chip{color:var(--ink);font:300 14px/1.2 var(--sans)}body.t-store .shopl .chip:before{border-color:#8a857c}
+ body.t-store .shopl .chip.on:before{background:#c9a56a;border-color:#c9a56a;box-shadow:inset 0 0 0 2.5px #0e0b0b}body.t-store .shopl .chip.on{font-weight:500}
+ body.t-store .dens button[aria-pressed=true]{border-color:#c9a56a}body.t-store .dens i{background:#efe9df}}
+/* first access: a dark band with the pattern at its edges */
+body.t-store .join.plain{position:relative;background:#141111;color:var(--ink);border-top:1px solid var(--line)}
+body.t-store .join.plain:before{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.22;
+ -webkit-mask:linear-gradient(90deg,#000 2%,transparent 24%,transparent 76%,#000 98%);mask:linear-gradient(90deg,#000 2%,transparent 24%,transparent 76%,#000 98%)}
+body.t-store .join.plain .in{position:relative}
+body.t-store .join.plain p,body.t-store .join.plain .field span,body.t-store .join.plain .msg,body.t-store .join.plain .fine{color:var(--dim)}body.t-store .join.plain .msg.bad{color:#f0a3a8}
+body.t-store .join.plain .field input{background:#0e0b0b;border-color:#4a4444;color:var(--ink)}body.t-store .join.plain .field input:focus{border-color:#c9a56a;outline-color:#c9a56a}body.t-store .join.plain ::placeholder{color:#8a857c}
+body.t-store .join.plain .picks span{color:var(--dim);border-color:#4a4444;background:transparent;border-radius:999px}body.t-store .join.plain .picks input:checked+span{color:#0e0b0b;border-color:#c9a56a;background:#c9a56a}
+body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:focus-visible+span{outline-color:#c9a56a}
+/* footer: the full mark, the pattern held far back */
+body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
+body.t-store .ft-mark{display:none!important}
+body.t-store .ft-top:before{content:"";display:block;width:150px;height:135px;background:url(assets/logo/sz/mark.webp) center/contain no-repeat}
+body.t-store .legal.note:after{content:" · v4.1"}
+/* the opening, where it plays: the mark alone */
+body.t-store .op .opm .lk{display:none}
+body.t-store .op .opm:after{content:"";width:min(200px,52vw);aspect-ratio:900/809;background:url(assets/logo/sz/mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
+body.t-store .op.mk .opm:after{opacity:1;transform:none}
+@media (max-width:760px){body.t-store .trio.home .in{min-height:min(66svh,560px)}body.t-store .trio.home p{font-size:16px}body.t-store .trio.home p:before{font-size:11px;letter-spacing:.28em}}
