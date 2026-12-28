@@ -36,6 +36,7 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 | U02 | Linen Overshirt | Black | Silenzio | SZ-JK-003 | `sz-linen-overshirt` |
 | U04 | Rib Tank | Ivory | Silenzio | SZ-TK-002 | `sz-rib-tank` |
 | U05 | Bucket Hat | Black | Silenzio | SZ-AC-014 | `sz-bucket-hat` |
+| U07 | Foulard | Oxblood | Silenzio | SZ-AC-017 | `sz-foulard` |
 | U09 | Cargo Short | Black | Silenzio | SZ-SH-003 | `sz-cargo-short` |
 | U11 | Women’s Bikini | Oxblood and black | Silenzio | SZ-SW-002 | `sz-w-bikini` |
 | U15 | Woodland Long Cargo Short | Woodland camo | Silenzio | SZ-SH-001 | `sz-woodland-long-cargo-short` |
@@ -115,7 +116,6 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 | S10 | Gym Tank | Black | Rich Fit Sick | RFS-TK-002 | `rfs-sz-gym-tank` |
 | S14 | Training Long Sleeve | Black | Rich Fit Sick | RFS-LS-003 | `rfs-sz-training-long-sleeve` |
 | U03 | Swim Short | Oxblood | Rich Fit Sick | RFS-SH-003 | `rfs-sz-swim-short` |
-| U07 | Foulard | Oxblood | Silenzio | SZ-AC-017 | `sz-foulard` |
 | W12 | Warm-Up Tracksuit | Black | Rich Fit Sick | RFS-DS-002 | `rfs-sz-warm-up-tracksuit` |
 | W15 | Warm-Up Tracksuit, oxblood | Oxblood | Rich Fit Sick | RFS-DS-001 | `rfs-sz-warm-up-tracksuit-oxblood` |
 | W24 | Ski Gloves | Black | Rich Fit Sick | RFS-AC-010 | `rfs-sz-ski-gloves` |
