@@ -1195,7 +1195,7 @@ body.t-store .trio.home .in{order:-1;position:relative;flex-direction:column;fle
 body.t-store .trio.home .in:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.26;
  -webkit-mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%);mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%)}
 body.t-store .trio.home .in>*{position:relative}
-body.t-store .trio.home h1{flex:none;width:min(250px,62vw);height:auto;aspect-ratio:1000/634;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat}
+body.t-store .trio.home h1{flex:none;width:min(220px,50vw);height:auto;aspect-ratio:1000/634;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat}
 body.t-store .trio.home p{flex:none;max-width:34ch;margin:0 auto;color:#d9d3c8;font:300 17px/1.6 var(--sans)}
 body.t-store .trio.home p:before{content:"Clothing House";display:block;margin:22px 0 16px;font:400 12px/1.5 var(--szc);letter-spacing:.32em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
 body.t-store .trio.home .btns{margin-top:28px;justify-content:center;width:100%;flex-wrap:nowrap}
@@ -1235,13 +1235,22 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 /* footer: the full mark, the pattern held far back */
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
-body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/170px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.4"}
+body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/140px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
+body.t-store .legal.note:after{content:" · v4.5"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
-body.t-store .op .opm:after{content:"";width:min(250px,62vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
+body.t-store .op .opm:after{content:"";width:min(220px,50vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
 body.t-store .op.mk .opm:after{opacity:1;transform:none}
 @media (max-width:760px){body.t-store .trio.home .in{min-height:min(66svh,560px)}body.t-store .trio.home p{font-size:16px}body.t-store .trio.home p:before{font-size:11px;letter-spacing:.28em}}
 body.t-store .info h1{font:600 clamp(30px,3.2vw,46px)/1.1 var(--szd);letter-spacing:0;text-transform:none}
 body.t-store .strip{scrollbar-width:none}body.t-store .strip::-webkit-scrollbar{display:none}
 @media (max-width:760px){body.t-store .meta h3{font-size:15px}}
+/* 12/28 v4.5, his word: "the clothes need to feel like they're all from Silencio." Presentation only, taken from the live Silenzio store: every piece framed with its fine gold hairline, its colour as a gold mono label over the name in the display serif, and the grids on the Silenzio store's oxblood wall. No piece renamed, removed or re-pictured. Also the mark a size down on a phone (top bar, first page, footer). */
+body.t-store .ph{border:1px solid rgba(201,165,106,.18);border-radius:16px}
+body.t-store .card .meta{display:flex;flex-direction:column;padding-top:12px}
+body.t-store .card .meta p{order:-1;margin:0 0 5px;font:400 9.5px/1.5 var(--szm);letter-spacing:.2em;text-transform:uppercase;color:#c9a56a;align-items:center}
+body.t-store .card .meta p i{margin-top:0;width:8px;height:8px;border-color:rgba(201,165,106,.5)}
+body.t-store .card .meta p.pr{order:0}
+body.t-store .card .meta h3{font:700 17px/1.2 var(--szd);letter-spacing:-.005em;text-transform:none;color:var(--ink);text-wrap:balance}
+body.t-store .sec:has(.grid){background:radial-gradient(78% 120% at 50% 30%,rgba(12,4,5,0) 55%,rgba(12,4,5,.5) 100%),linear-gradient(180deg,#371115 0%,#2c0d11 34%,#220a0d 70%,#1b080a 100%)}
+@media (max-width:760px){body.t-store .card .meta h3{font-size:16px}body.t-store .mark:before{width:108px;height:29px}}
