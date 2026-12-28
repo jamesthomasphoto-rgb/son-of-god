@@ -1,6 +1,6 @@
 # Item numbers of the Son of God store
 
-Locked 12/28/2026 (store v4.17). His word: "all of these need to have item numbers, so I can talk to you about the item numbers."
+Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His word: "all of these need to have item numbers, so I can talk to you about the item numbers."
 
 **Rules**
 - One number, one piece. A number never moves to another piece and is never reused, also when a piece leaves the store.
@@ -60,6 +60,7 @@ Locked 12/28/2026 (store v4.17). His word: "all of these need to have item numbe
 | W26 | Lace Evening Gloves | Black | Silenzio | SZ-AC-015 | `sz-lace-evening-gloves` |
 | W28 | Woodland Cargo Pant | Woodland camo | Silenzio | SZ-PT-002 | `sz-woodland-cargo-pant` |
 | W35 | Club Full Zip | Black | Silenzio | SZ-HD-006 | `sz-club-full-zip` |
+| W36 | Woven Leather Gloves | Black | Silenzio | SZ-AC-016 | `sz-woven-leather-gloves` |
 | AN01 | Angel Baby Tee | White and cherry | Angel | ANG-TE-001 | `ang-baby-tee-white` |
 | AN02 | Rhinestone Baby Tee | Black | Angel | ANG-TE-002 | `ang-baby-tee-black` |
 | AN03 | Angel Ringer | White and oxblood | Angel | ANG-TE-003 | `ang-heaven-ringer` |
@@ -114,6 +115,7 @@ Locked 12/28/2026 (store v4.17). His word: "all of these need to have item numbe
 | S10 | Gym Tank | Black | Rich Fit Sick | RFS-TK-002 | `rfs-sz-gym-tank` |
 | S14 | Training Long Sleeve | Black | Rich Fit Sick | RFS-LS-003 | `rfs-sz-training-long-sleeve` |
 | U03 | Swim Short | Oxblood | Rich Fit Sick | RFS-SH-003 | `rfs-sz-swim-short` |
+| U07 | Foulard | Oxblood | Silenzio | SZ-AC-017 | `sz-foulard` |
 | W12 | Warm-Up Tracksuit | Black | Rich Fit Sick | RFS-DS-002 | `rfs-sz-warm-up-tracksuit` |
 | W15 | Warm-Up Tracksuit, oxblood | Oxblood | Rich Fit Sick | RFS-DS-001 | `rfs-sz-warm-up-tracksuit-oxblood` |
 | W24 | Ski Gloves | Black | Rich Fit Sick | RFS-AC-010 | `rfs-sz-ski-gloves` |

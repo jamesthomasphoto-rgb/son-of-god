@@ -45,7 +45,7 @@ var PREVIEW=location.protocol==='file:'||!(/\.netlify\.app$/.test(HOST)||LIVE.in
 var CONTACT='';
 // buying is off until shop.js says the store is open; then each size has a price, a Shopify variant and whether it is in stock
 var SHOP=window.SOG_SHOP||null,OPEN=!!(SHOP&&SHOP.open===true&&SHOP.items&&typeof SHOP.items==='object'&&/^https:\/\/\S+\/$/.test(SHOP.checkout||''));
-var KEY='sog_list_v4',PKEY='sog_pos_v4',lastKey='',heroTimer=null,heroPaused=false,sel={},started=false,chipRow=-1,pos={},here=0,anchorEl=null,pgAnchor='';
+var KEY='sog_list_v4',PKEY='sog_pos_v4',lastKey='',heroTimer=null,heroPaused=false,sel={},started=false,chipRow=-1,pos={},here=0,anchorEl=null,pgAnchor='',cameFrom={},lastHash='';
 if('scrollRestoration' in history)history.scrollRestoration='manual'; // route() puts the page back where it was
 // the places are kept for this browser tab, so a reload returns to them too
 try{pos=JSON.parse(sessionStorage.getItem(PKEY)||'{}');if(!pos||typeof pos!=='object'||Array.isArray(pos))pos={}}catch(e){pos={}}
@@ -334,8 +334,8 @@ function playFilm(b){var s=b.closest('.film');if(!s)return;var k=s.getAttribute(
  v.src=url;s.appendChild(v);s.classList.add('on');var q=v.play();if(q&&q.catch)q.catch(function(){});v.focus({preventScroll:true})}
 var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-crest-hoodie-p','sog-dress-blues-varsity-p','sog-official-tee-cream-p','sog-outlaw-leather-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
 // 12/28 v4.15, his word on Rich Fit Sick: snow jackets, white camo, athletic wear, balaclavas and camo, and the house pattern lead; the pieces he did not want up front stay on the page under "Earlier pieces". Nothing is taken off.
-// 12/28 v4.16, his word: "all the stuff that's on the club issue obviously is in the store". The thirteen pieces of the Silenzio site's Club Issue (v5.45), in its own order; they open the Silenzio line here.
-var CLUB_ISSUE=['sz-club-full-zip','rfs-sz-balaclava','rfs-sz-ski-gloves','sz-driving-gloves','sz-lace-evening-gloves','sz-club-jacket','sz-club-hoodie','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-warm-up-tracksuit','sz-script-sweat-set','sz-w-block-letter-set','sz-cargo-pant','sz-beanie'];
+// 12/28 v4.16, his word: "all the stuff that's on the club issue obviously is in the store". v4.20, again: "Make sure all the things that are on the Silencio member stuff, all of that is in the store." The sixteen pieces on the Silenzio site's store page (v5.53), in its own order; they open the Silenzio line here.
+var CLUB_ISSUE=['sz-club-full-zip','rfs-sz-balaclava','rfs-sz-ski-gloves','sz-woven-leather-gloves','sz-driving-gloves','sz-lace-evening-gloves','sz-club-jacket','sz-club-hoodie','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-warm-up-tracksuit','sz-script-sweat-set','sz-w-block-letter-set','sz-cargo-pant','sz-letter-opener','sz-foulard','sz-beanie'];
 var RFS_LEAD=['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-balaclava','rfs-w-ridge-jacket','rfs-shell','rfs-sz-balaclava-woodland','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-training-long-sleeve','rfs-sz-gym-tank','rfs-compression-ls','rfs-w-bra','rfs-w-legging'];
 function linePage(k,catSlug){
  var ln=LINES[k],c=COPY[k],list=PRODUCTS.filter(function(p){return p.line===k||(k==='sz'&&CLUB_ISSUE.indexOf(p.id)>=0)}); // the Silenzio line also shows the Club Issue pieces that are filed under RFS (balaclava, ski gloves, the two tracksuits)
@@ -399,7 +399,7 @@ function product(id){
  var twins=others.filter(function(x){return x.name===p.name}),mates=(p.mates||[]).map(function(i){return BY[i]}).filter(function(x){return x&&x.id!==id});
  var inc=(P.colls||[]).filter(function(c){return c.items.indexOf(id)>-1}),wash=P.careText?P.careText(p):'',before=seenBefore(id).filter(function(x){return x.line===k&&pick.indexOf(x)<0&&half.indexOf(x)<0});
  return {key:'p:'+id,theme:k,title:p.name+', '+p.colour[0]+(k==='sog'?'':' · '+ln.name),html:
-  '<nav class="crumbs" aria-label="You are here"><a href="#/">Home</a><span>/</span><a href="#/'+ln.route+'">'+esc(ln.name)+'</a><span>/</span><a href="#/'+ln.route+'/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
+  '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/'+ln.route+'" data-back>Back</a><span>/</span><a href="#/">Home</a><span>/</span><a href="#/'+ln.route+'">'+esc(ln.name)+'</a><span>/</span><a href="#/'+ln.route+'/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
   '<section class="pdp"><div class="gl"><div class="gal'+(figs.length===1?' one':'')+'">'+figs.join('')+'</div>'+(C.maker?'':'<p class="gnote">Pictures are design previews of Drop 01.</p>')+'</div>'+
   '<div class="info"><span class="kicker">'+esc(ln.name)+' · '+esc(ln.tag)+'</span><h1>'+esc(p.name)+'</h1>'+
    '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+esc(p.code)+'</span><span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
@@ -739,6 +739,8 @@ function onClick(e){
  if(t.closest('.skip')){e.preventDefault();app.focus();return}
  if(t.closest('#view')&&onView(e))return;
  if((a=t.closest('[data-closer]'))){openView([].indexOf.call(app.querySelectorAll('.gal [data-closer]'),a));return}
+ // v4.20, his word: "I should be able to click on it... and go back and not have to restart at the top of the page": Back on a piece, and a link back to the very list it was opened from, step back in history, so the list stands where he left it
+ var bk=t.closest('a[data-back],.crumbs a');if(bk&&cameFrom[here]&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)&&(bk.hasAttribute('data-back')||samePage(bk.getAttribute('href'),cameFrom[here]))){e.preventDefault();history.back();return}
  // a link to the page you are on has nothing to do, and letting it through would wipe that entry's saved place
  var same=t.closest('a[href^="#/"]');if(same&&samePage(same.getAttribute('href'),hash())&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();
   var ae=pgAnchor&&document.getElementById(pgAnchor); // ... but a link to a part of this page still goes to that part,
@@ -887,7 +889,8 @@ function route(){
  // each history entry gets a key, so Back and Forward return to where the visitor was
  if(started)pos[here]=window.scrollY;
  var st=history.state,y=0,row=chipRow;chipRow=-1;
- if(st&&st.k){here=st.k;y=+pos[here]||0}else{here=Date.now();try{history.replaceState({k:here},'')}catch(e){}}
+ if(st&&st.k){here=st.k;y=+pos[here]||0}else{here=Date.now();if(started&&lastHash)cameFrom[here]=lastHash;try{history.replaceState({k:here},'')}catch(e){}}
+ lastHash=hash(); // v4.20: where this entry was opened from, so Back on a piece returns to the same card, not the top of a list
  var seg=hash().replace(/^#\/?/,'').split('?')[0].split('/').filter(Boolean).map(function(s){try{return decodeURIComponent(s)}catch(e){return s}});
  var a=seg[0]||'',pg;
  if(!a||a==='home')pg=home();else if(ROUTE[a])pg=linePage(ROUTE[a],seg[1]||'');else if(a==='shop')pg=shop(seg[1]||'',seg[2]||'');
