@@ -237,21 +237,53 @@ function join(k,title,text){
 }
 
 /* ---------- pages ---------- */
+/* 12/28, James: the first page is the mark, a few rare women's pieces (Angel), big pictures of the life that each open the pieces that belong to them
+   ("shop that"), then a door into every line of the house. Nothing is renamed or removed: a scene is only a chosen group of pieces that already exist. */
+var SCENES=[
+ {id:'snow',kick:'Snow',name:'The Mountain',text:'Shells, puffers and wool for first lift and the cold walk home.',pic:'assets/sz/snow.webp',aim:'50% 60%',
+  items:['rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
+ {id:'after-dark',kick:'The club',name:'After Dark',text:'For the table, the room and the drive back.',pic:'assets/sz/grandhall.webp',aim:'50% 40%',
+  items:['sz-club-jacket','sog-sermon-coat','sog-outlaw-leather','sz-knit-polo','sog-cathedral-knit','sz-tonal-quarter-zip','sz-linen-overshirt','sog-dress-blues-varsity','ang-baby-tee-black','ang-shoulder-bag','ang-nameplate','sog-signet','sz-driving-gloves','sz-scarf','sz-club-raincoat','sz-letter-opener']},
+ {id:'coast',kick:'Salt water',name:'The Coast',text:'Swim, linen and shade for the boat and the long lunch.',pic:'assets/sz/coast.webp',aim:'62% 40%',
+  items:['rfs-swim-short','rfs-sz-swim-short','sz-w-bikini','sz-camp-shirt','sz-linen-overshirt','sz-rib-tank','ang-crop-tank','ang-crop-tank-black','sz-cargo-short','sz-cargo-short-cream','sz-sweat-short','sz-bucket-hat','sz-six-panel-cap','rfs-shield','ang-shades','sz-canvas-tote','rfs-run-cap','ang-denim-mini']},
+ {id:'pistola',kick:'Capsule',name:'Pistola',text:'The signature, and the pistol taken apart. A capsule within Son of God.',pic:'assets/sz/arches.webp',aim:'50% 30%',door:1,
+  items:['sog-pistola-hoodie','sog-pistola-parts-ls','sog-pistola-parts-sog-ls','sog-pistola-ls','sog-pistola-ls-grey','sog-pistola-angel-ls','ang-pistola-ls','sog-pistola-work-pant','sog-pistola-balaclava']}];
+function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i];return null}
+function scenePieces(s){return s.items.map(function(i){return BY[i]}).filter(Boolean)}
+function sceneDoor(s){var n=scenePieces(s).length;
+ return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async"><span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
+function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePieces(s),others=SCENES.filter(function(x){return x!==s&&!x.door});
+ return {key:'scene:'+id,theme:'sog',title:s.name,html:
+  '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async"><div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>'+
+  '<section class="sec hx-pieces">'+shead(list.length+' pieces','#/shop','Shop all')+'<div class="grid">'+list.map(function(p,n){return card(p,true,VIEW,n<4)}).join('')+'</div></section>'+
+  '<section class="hx-scenes">'+shead('More of the life')+others.map(sceneDoor).join('')+'</section>'+join('')}}
 function home(){
- var im=wideOf('slide','sog'),seen={};
+ var seen={};
  var tiles=[['New in','new','rfs-tech-hoodie-d'],['Hoodies','shop/all/'+slug(CATS[1]),'sog-crest-hoodie-d'],['Outerwear','shop/all/'+slug(CATS[2]),'sog-outlaw-leather-d'],['Tees','shop/all/'+slug(CATS[0]),'ang-baby-tee-white-d'],
   ['Accessories','shop/all/'+slug(CATS[5]),'sog-signet-p'],['Bags and caps','angel/'+slug(CATS[5]),'ang-shoulder-bag-a'],['Sport','rfs','rfs-shield-a']].map(function(t){
   return '<a href="#/'+t[1]+'">'+pic(t[2],{sizes:'(max-width:760px) 50vw,33vw'})+'<span>'+t[0]+'</span></a>'}).join('');
  var pick=FRONT.map(function(i){return BY[i]}).filter(Boolean);pick.forEach(function(p){seen[p.id]=1});
- var lines=[['sog',"Men's",HAVE['box-sog']?'box-sog':'sog-crest-hoodie-p'],['angel',"Women's",'box-angel'],['rfs','Sport','box-rfs'],['sz','Members club','sz-club-hoodie-p']].map(function(x){
-  return '<a href="#/'+LINES[x[0]].route+'">'+pic(x[2],{sizes:'(max-width:760px) 100vw,33vw'})+'<span class="dn"><b>'+esc(LINES[x[0]].name)+'</b>'+x[1]+' · '+PRODUCTS.filter(function(p){return p.line===x[0]}).length+' pieces</span></a>'}).join('');
+ // the rare ones first: a few Angel pieces, shown large
+ var ang=ANGELX.map(function(i){return BY[i]}).filter(Boolean).map(function(p,n){
+  return '<a class="'+(n?'':'big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async"></span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
+ var count=function(k){return PRODUCTS.filter(function(p){return p.line===k}).length};
+ var doors=[['sz','assets/sz/clubdoor.webp','50% 30%','The line of the private members club, worn by its members and its crew.'],
+  ['sog','assets/sz/battle.webp','60% 50%','The main line. Luxury streetwear in black, oxblood and gold.'],
+  ['rfs','assets/sz/alps.webp','50% 35%','Rich Fit Sick. Built for training, speed and snow.'],
+  ['angel','assets/sz/ballroom.webp','50% 55%','The women\u2019s line. A small run, designed with one woman in mind.']].filter(function(x){return LINES[x[0]]}).map(function(x){
+  return '<a class="hx-door rv d-'+x[0]+'" href="#/'+LINES[x[0]].route+'"><img class="lz" src="'+x[1]+'" style="--aim:'+x[2]+'" alt="" loading="lazy" decoding="async"><span class="in"><small>'+esc(LINES[x[0]].tag)+' \u00b7 '+count(x[0])+' pieces</small><b>'+esc(LINES[x[0]].name)+'</b><i>'+esc(x[3])+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>'}).join('');
+ var ps=sceneOf('pistola');
+ if(ps&&scenePieces(ps).length)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async"><span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
  return {key:'home',theme:'sog',title:'',html:
-  '<section class="trio home" id="hero"><div class="ts" aria-hidden="true">'+HOMEBAND.map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join('')+'</div><div class="in"><h1>Son of God</h1><p>Drop 01. '+PRODUCTS.length+' pieces for men, women, sport and the members club.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
+  '<section class="trio home" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span>Drop 01. '+PRODUCTS.length+' pieces across the lines of one house.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
+  (ang?'<section class="sec hx-angel"><div class="hx-head rv"><span class="kicker">Angel \u00b7 Women\u2019s</span><h2><span class="vh">Angel</span><i class="hx-sig" aria-hidden="true"></i></h2><p>A small run of pieces, designed with one woman in mind.</p></div><div class="hx-ang">'+ang+'</div><div class="btns"><a class="btn" href="#/angel">Shop Angel</a></div></section>':'')+
+  '<section class="hx-scenes">'+shead('Shop the scene')+SCENES.filter(function(s){return !s.door}).map(sceneDoor).join('')+'</section>'+
+  '<section class="sec hx-lines">'+shead('The lines of the house','#/about','The house')+'<div class="hx-doors">'+doors+'</div></section>'+
   '<section class="sec">'+shead('Shop by category','#/shop','Shop all')+'<div class="tiles">'+tiles+'</div></section>'+
   '<section class="sec">'+shead('Drop 01','#/shop','All '+PRODUCTS.length+' pieces')+'<div class="grid">'+pick.map(function(p,n){return card(p,true)}).join('')+'</div></section>'+
-  '<section class="sec">'+shead('The lines','#/about','The house')+'<div class="deps">'+lines+'</div></section>'+
   '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','sog-pistola-balaclava-p','rfs-duffel-a','sog-bandana-a','ang-shades-a','rfs-run-cap-a'])+'</section>'+join('')};
 }
+var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-shoulder-bag']; // the Angel pieces the first page opens with
 var HOMEBAND=['sog-outlaw-leather-p','ang-racing-jacket-p','rfs-moto-jersey-p','sog-dress-blues-varsity-p']; // the first thing on the store: four pieces, one from each line and one more of the house, each on its line's backdrop
 var FRONT=['sog-crest-hoodie','sog-dress-blues-varsity','ang-racing-jacket','sog-official-tee-cream','rfs-shell','sog-outlaw-leather','ang-cloud-hoodie','rfs-moto-jersey','sog-script-sweatpant','ang-heaven-ringer'];
 
@@ -849,7 +881,7 @@ function route(){
  var a=seg[0]||'',pg;
  if(!a||a==='home')pg=home();else if(ROUTE[a])pg=linePage(ROUTE[a],seg[1]||'');else if(a==='shop')pg=shop(seg[1]||'',seg[2]||'');
  else if(a==='p')pg=product(seg[1]||'');else if(a==='lookbook')pg=P.pages.cloth?P.pages.cloth(seg):lookbook(seg[1]||''); /* the lookbook was all people: its address now opens the cloth up close (12/27) */else if(a==='about')pg=about(seg[1]||'');
- else if(a==='notify')pg=notify();else if(a==='size')pg=size();else if(a==='privacy')pg=privacy();else pg=Object.prototype.hasOwnProperty.call(P.pages,a)?P.pages[a](seg):missing();
+ else if(a==='scene')pg=scenePage(seg[1]||'');else if(a==='notify')pg=notify();else if(a==='size')pg=size();else if(a==='privacy')pg=privacy();else pg=Object.prototype.hasOwnProperty.call(P.pages,a)?P.pages[a](seg):missing();
  if(DOORS&&!INSIDE[a])pg=DOORS();
  document.title=pg.title?pg.title+' · Son of God®':HOME;
  app.setAttribute('aria-label',pg.title||'Home');pgAnchor=pg.anchor||'';
