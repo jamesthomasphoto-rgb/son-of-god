@@ -45,7 +45,8 @@ var PREVIEW=location.protocol==='file:'||!(/\.netlify\.app$/.test(HOST)||LIVE.in
 var CONTACT='';
 // buying is off until shop.js says the store is open; then each size has a price, a Shopify variant and whether it is in stock
 var SHOP=window.SOG_SHOP||null,OPEN=!!(SHOP&&SHOP.open===true&&SHOP.items&&typeof SHOP.items==='object'&&/^https:\/\/\S+\/$/.test(SHOP.checkout||''));
-var KEY='sog_list_v4',PKEY='sog_pos_v4',lastKey='',heroTimer=null,heroPaused=false,sel={},started=false,chipRow=-1,pos={},here=0,anchorEl=null,pgAnchor='',cameFrom={},lastHash='';
+var KEY='sog_list_v4',PKEY='sog_pos_v4',lastKey='',heroTimer=null,heroPaused=false,sel={},started=false,chipRow=-1,pos={},here=0,anchorEl=null,pgAnchor='',lastHash='',FKEY='sog_from_v4';
+function fromOf(){var s=history.state;return s&&s.f&&history.length>1?s.f:''} // the page this entry was opened from, kept on the entry itself so it also holds after a reload and when a link left a page that stands as its own file
 if('scrollRestoration' in history)history.scrollRestoration='manual'; // route() puts the page back where it was
 // the places are kept for this browser tab, so a reload returns to them too
 try{pos=JSON.parse(sessionStorage.getItem(PKEY)||'{}');if(!pos||typeof pos!=='object'||Array.isArray(pos))pos={}}catch(e){pos={}}
@@ -740,7 +741,7 @@ function onClick(e){
  if(t.closest('#view')&&onView(e))return;
  if((a=t.closest('[data-closer]'))){openView([].indexOf.call(app.querySelectorAll('.gal [data-closer]'),a));return}
  // v4.20, his word: "I should be able to click on it... and go back and not have to restart at the top of the page": Back on a piece, and a link back to the very list it was opened from, step back in history, so the list stands where he left it
- var bk=t.closest('a[data-back],.crumbs a');if(bk&&cameFrom[here]&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)&&(bk.hasAttribute('data-back')||samePage(bk.getAttribute('href'),cameFrom[here]))){e.preventDefault();history.back();return}
+ var bk=t.closest('a[data-back],.crumbs a');if(bk&&fromOf()&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)&&(bk.hasAttribute('data-back')||samePage(bk.getAttribute('href'),fromOf()))){e.preventDefault();history.back();return}
  // a link to the page you are on has nothing to do, and letting it through would wipe that entry's saved place
  var same=t.closest('a[href^="#/"]');if(same&&samePage(same.getAttribute('href'),hash())&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)){e.preventDefault();
   var ae=pgAnchor&&document.getElementById(pgAnchor); // ... but a link to a part of this page still goes to that part,
@@ -889,8 +890,10 @@ function route(){
  // each history entry gets a key, so Back and Forward return to where the visitor was
  if(started)pos[here]=window.scrollY;
  var st=history.state,y=0,row=chipRow;chipRow=-1;
- if(st&&st.k){here=st.k;y=+pos[here]||0}else{here=Date.now();if(started&&lastHash)cameFrom[here]=lastHash;try{history.replaceState({k:here},'')}catch(e){}}
- lastHash=hash(); // v4.20: where this entry was opened from, so Back on a piece returns to the same card, not the top of a list
+ if(st&&st.k){here=st.k;y=+pos[here]||0}else{here=Date.now();var fr='';
+  if(started)fr=lastHash;else{try{var rf=document.referrer,root=new URL('.',document.baseURI).href;if(rf&&rf.indexOf(root)===0)fr=sessionStorage.getItem(FKEY)||''}catch(e){}} // a first page of this file: only when the visitor came from the store itself
+  try{history.replaceState(fr?{k:here,f:fr}:{k:here},'')}catch(e){}}
+ lastHash=hash();try{sessionStorage.setItem(FKEY,lastHash)}catch(e){} // v4.20: where this entry was opened from, so Back on a piece returns to the same card, not the top of a list
  var seg=hash().replace(/^#\/?/,'').split('?')[0].split('/').filter(Boolean).map(function(s){try{return decodeURIComponent(s)}catch(e){return s}});
  var a=seg[0]||'',pg;
  if(!a||a==='home')pg=home();else if(ROUTE[a])pg=linePage(ROUTE[a],seg[1]||'');else if(a==='shop')pg=shop(seg[1]||'',seg[2]||'');
