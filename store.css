@@ -1193,7 +1193,7 @@ body.t-store .trio.home{display:flex;flex-direction:column}
 body.t-store .trio.home .in{order:-1;position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;gap:0;min-height:min(70svh,620px);padding:clamp(40px,7vh,84px) var(--pad) clamp(36px,6vh,64px);
  background:radial-gradient(70% 62% at 50% 38%,rgba(96,16,27,.5) 0%,rgba(40,9,13,.26) 46%,transparent 78%)}
 body.t-store .trio.home .in:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.26;
- -webkit-mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 44%,#000 92%);mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 44%,#000 92%)}
+ -webkit-mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%);mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%)}
 body.t-store .trio.home .in>*{position:relative}
 body.t-store .trio.home h1{flex:none;width:min(200px,52vw);height:auto;aspect-ratio:900/809;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/mark.webp) center/contain no-repeat}
 body.t-store .trio.home p{flex:none;max-width:34ch;margin:0 auto;color:#d9d3c8;font:300 17px/1.6 var(--sans)}
@@ -1203,7 +1203,7 @@ body.t-store .trio.home .btns .btn{flex:1 1 0;max-width:230px;padding:0 12px}
 /* the lines' own titles, on the dark page */
 body.t-store .trio h1{color:#c9a56a}body.t-store .trio.angel h1{color:#efe9df}
 body.t-store .trio.sz h1{width:clamp(210px,22vw,300px);aspect-ratio:800/322;overflow:hidden;white-space:nowrap;text-indent:-200vw;color:transparent;background:url(assets/logo/sz/store.webp) left center/contain no-repeat}
-body.t-store .lk-sz .szw{font:600 1.05em/1 var(--szd);text-transform:none;letter-spacing:0}
+body.t-store .lk-sz .szw{display:block;width:5.8em;aspect-ratio:800/322;overflow:hidden;white-space:nowrap;text-indent:-200vw;color:transparent;background:url(assets/logo/sz/store.webp) center/contain no-repeat}
 /* headings and picture labels */
 body.t-store .shd h2{font:600 clamp(26px,2.6vw,38px)/1.1 var(--szd);letter-spacing:0;text-transform:none;word-spacing:0}
 body.t-store .shd a{font:400 11px/1 var(--szm);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
@@ -1225,10 +1225,8 @@ body.t-store .shopl .chips:before{font:600 20px/1.1 var(--szd);text-transform:no
 @media (min-width:981px){body.t-store .shopl .chip{color:var(--ink);font:300 14px/1.2 var(--sans)}body.t-store .shopl .chip:before{border-color:#8a857c}
  body.t-store .shopl .chip.on:before{background:#c9a56a;border-color:#c9a56a;box-shadow:inset 0 0 0 2.5px #0e0b0b}body.t-store .shopl .chip.on{font-weight:500}
  body.t-store .dens button[aria-pressed=true]{border-color:#c9a56a}body.t-store .dens i{background:#efe9df}}
-/* first access: a dark band with the pattern at its edges */
+/* first access: a quiet dark band */
 body.t-store .join.plain{position:relative;background:#141111;color:var(--ink);border-top:1px solid var(--line)}
-body.t-store .join.plain:before{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.22;
- -webkit-mask:linear-gradient(90deg,#000 2%,transparent 24%,transparent 76%,#000 98%);mask:linear-gradient(90deg,#000 2%,transparent 24%,transparent 76%,#000 98%)}
 body.t-store .join.plain .in{position:relative}
 body.t-store .join.plain p,body.t-store .join.plain .field span,body.t-store .join.plain .msg,body.t-store .join.plain .fine{color:var(--dim)}body.t-store .join.plain .msg.bad{color:#f0a3a8}
 body.t-store .join.plain .field input{background:#0e0b0b;border-color:#4a4444;color:var(--ink)}body.t-store .join.plain .field input:focus{border-color:#c9a56a;outline-color:#c9a56a}body.t-store .join.plain ::placeholder{color:#8a857c}
@@ -1237,10 +1235,13 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 /* footer: the full mark, the pattern held far back */
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
-body.t-store .ft-top:before{content:"";display:block;width:150px;height:135px;background:url(assets/logo/sz/mark.webp) center/contain no-repeat}
-body.t-store .legal.note:after{content:" · v4.1"}
+body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/mark.webp) center/150px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
+body.t-store .legal.note:after{content:" · v4.2"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(200px,52vw);aspect-ratio:900/809;background:url(assets/logo/sz/mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
 body.t-store .op.mk .opm:after{opacity:1;transform:none}
 @media (max-width:760px){body.t-store .trio.home .in{min-height:min(66svh,560px)}body.t-store .trio.home p{font-size:16px}body.t-store .trio.home p:before{font-size:11px;letter-spacing:.28em}}
+body.t-store .info h1{font:600 clamp(30px,3.2vw,46px)/1.1 var(--szd);letter-spacing:0;text-transform:none}
+body.t-store .strip{scrollbar-width:none}body.t-store .strip::-webkit-scrollbar{display:none}
+@media (max-width:760px){body.t-store .meta h3{font-size:15px}}
