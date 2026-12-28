@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/140px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.5"}
+body.t-store .legal.note:after{content:" · v4.6"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(220px,50vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1254,3 +1254,7 @@ body.t-store .card .meta p.pr{order:0}
 body.t-store .card .meta h3{font:700 17px/1.2 var(--szd);letter-spacing:-.005em;text-transform:none;color:var(--ink);text-wrap:balance}
 body.t-store .sec:has(.grid){background:radial-gradient(78% 120% at 50% 30%,rgba(12,4,5,0) 55%,rgba(12,4,5,.5) 100%),linear-gradient(180deg,#371115 0%,#2c0d11 34%,#220a0d 70%,#1b080a 100%)}
 @media (max-width:760px){body.t-store .card .meta h3{font-size:16px}body.t-store .mark:before{width:108px;height:29px}}
+/* v4.6: the small cross over a collection's name was black on the dark page; now the gold. The count bar takes the wall's colour where it sits on it. */
+body.t-store .hc{filter:none;background:#c9a56a;-webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat;opacity:.9}
+body.t-store .t-angel .hc,body.t-store .t-rfs .hc{background:var(--crest) center/contain no-repeat;-webkit-mask:none;mask:none}
+body.t-store .sec:has(.grid) .rbar{background:rgba(42,13,17,.95)}
