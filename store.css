@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script-small.svg) center calc(50% + 16px)/218px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.23"}
+body.t-store .legal.note:after{content:" · v4.24"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/348;background:url(assets/logo/sz/crown.webp) center top/16% auto no-repeat,url(assets/logo/sz/sog-script.svg) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1396,3 +1396,4 @@ body.t-store .code .pno{display:inline-block;margin-right:10px;padding:4px 8px 3
 body.t-store .crumbs a.bk{color:var(--acc)}
 body.t-store .crumbs a.bk:before{content:"\2190";margin-right:.5em}
 /* v4.23: the joined cursive Son of God (sog-script-small.svg) on the five pieces that carry it: SG04, SG07, SG08, SG17, SG19. Pictures only (photo in three sizes and the cut-out); the pictures they replace are in assets/img/backup-2026-12-28/. */
+/* v4.24: the two stitched close-ups (SG04, SG17) sewn again with the joined cursive by the store's own macro.py; the ones they replace are in assets/img/backup-2026-12-28/. */
