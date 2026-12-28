@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/140px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.6"}
+body.t-store .legal.note:after{content:" · v4.7"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(220px,50vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1258,3 +1258,41 @@ body.t-store .sec:has(.grid){background:radial-gradient(78% 120% at 50% 30%,rgba
 body.t-store .hc{filter:none;background:#c9a56a;-webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat;opacity:.9}
 body.t-store .t-angel .hc,body.t-store .t-rfs .hc{background:var(--crest) center/contain no-repeat;-webkit-mask:none;mask:none}
 body.t-store .sec:has(.grid) .rbar{background:rgba(42,13,17,.95)}
+/* 12/28 v4.7, his word: "all the cool imagery and branding we have in Silenzio should be all over Son of God" and "all those imageries I'm using for courses and the method and ... club ... that's the imagery for the brand. For Son of God."
+   The painted scenes, the engraved crest, the dagger rule and end mark, the stone and the roses, all from the Silenzio site (files in assets/sz/). The Son of God mark stays on top; no picture sits behind a product photo, and text keeps a dark veil under it. The pattern stays where it was, sparingly. */
+/* first page: the rider behind the mark */
+body.t-store .trio.home .in{background:radial-gradient(62% 44% at 50% 42%,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 74%),linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.34) 36%,rgba(14,11,11,.95) 100%),url(assets/sz/rider.webp) 66% 26%/cover no-repeat #0e0b0b}
+body.t-store .trio.home .in:before{opacity:.12}
+/* the top of every plain page: a painted scene held back under a veil */
+body.t-store #app>section.sec.tight:first-child:before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:clamp(230px,30vw,360px);z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.72) 52%,#0e0b0b 100%),url(assets/sz/battle.webp) 50% 34%/cover no-repeat}
+body.t-store #app>section.sec.tight:first-child:has(.grid):before{background:linear-gradient(180deg,rgba(14,11,11,.46) 0,rgba(27,8,10,.74) 52%,#371115 100%),url(assets/sz/club.webp) 50% 40%/cover no-repeat}
+body.t-store #app>section.sec.tight:first-child:has(.helpnav):before{background-image:linear-gradient(180deg,rgba(14,11,11,.52) 0,rgba(14,11,11,.74) 52%,#0e0b0b 100%),url(assets/sz/hall.webp);background-position:50% 30%}
+body.t-store #app>section.sec.tight:first-child:has(.mos):before{background-image:linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.72) 52%,#0e0b0b 100%),url(assets/sz/arches.webp);background-position:50% 22%}
+body.t-store #app>section.sec.tight:first-child:has(.sets,.set):before{background-image:linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.74) 52%,#0e0b0b 100%),url(assets/sz/light.webp);background-position:50% 24%}
+body.t-store #app>section.sec.tight:first-child>*{position:relative;z-index:1}
+body.t-store .head>.kicker:before{content:"";display:inline-block;width:17px;height:13px;margin-right:9px;vertical-align:-1px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat}
+/* between sections: the dagger rule */
+body.t-store #app>section.sec+section.sec:before,body.t-store #app>section.sec+section.join:before{content:"";display:block;position:absolute;left:50%;right:auto;top:-10px;width:min(420px,72vw);height:20px;transform:translateX(-50%);background:url(assets/sz/divider.svg) center/contain no-repeat;z-index:4;pointer-events:none}
+@media (max-width:760px){body.t-store #app>section.sec+section.sec:before,body.t-store #app>section.sec+section.join:before{top:-9px;height:18px;width:min(300px,78vw);background-image:url(assets/sz/divider-phone.svg)}}
+/* first page section names: the stone before each */
+body.t-store .shd h2:before{content:"";display:inline-block;width:10px;height:10px;margin-right:11px;vertical-align:.12em;background:url(assets/sz/stone.svg) center/contain no-repeat}
+/* "Hear first": the castle scene under a veil, the engraved crest over the words */
+body.t-store .join.plain{background:linear-gradient(180deg,rgba(14,11,11,.9) 0,rgba(14,11,11,.76) 46%,rgba(14,11,11,.94) 100%),url(assets/sz/castle.webp) 50% 40%/cover no-repeat #141111}
+body.t-store .join.plain .in:before{content:"";display:block;width:84px;height:86px;margin:0 auto 16px;background:url(assets/sz/crest.webp) center/contain no-repeat}
+/* footer: roses behind the mark, the dagger to close */
+body.t-store .ft-top{background:url(assets/sz/roses.webp) 50% 8px/min(460px,96%) auto no-repeat}
+body.t-store .foot:after{content:"";display:block;width:44px;height:22px;margin:22px auto 0;background:url(assets/sz/end-mark.svg) center/contain no-repeat;opacity:.9}
+/* nothing here yet: the crown over the words */
+body.t-store .empty:before{content:"";display:block;width:54px;height:41px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat;opacity:.9}
+/* v4.7, his word: "Son of God should feel like this lifestyle thing ... we can go super hard on the lifestyle." Full-width scenes between the groups of pieces on the first page and the line pages, and a taller scene over the close-ups page. No picture of a person who can be recognised. */
+body.t-store #app>section.trio.home~section.sec:nth-of-type(3):before,body.t-store #app>section.trio.home~section.sec:nth-of-type(4):before,body.t-store #app>section.trio.home~section.sec:nth-of-type(5):before,body.t-store #app>section.trio.sog~section.sec:not(.tight):before,body.t-store #app>section.trio.angel~section.sec:not(.tight):before,body.t-store #app>section.trio.rfs~section.sec:not(.tight):before,body.t-store #app>section.trio.sz~section.sec:not(.tight):before{position:relative;left:auto;right:auto;top:auto;transform:none;display:block;width:auto;height:clamp(280px,64vw,600px);margin:calc(clamp(50px,6vw,94px)*-1) calc(var(--pad)*-1) clamp(30px,4.4vw,56px);z-index:0;pointer-events:none;background-repeat:no-repeat;background-size:cover;background-position:50% 50%}
+body.t-store #app>section.trio.home~section.sec:nth-of-type(3):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 58%,#371115 100%),url(assets/sz/coast.webp);background-position:50% 50%,62% 40%}
+body.t-store #app>section.trio.home~section.sec:nth-of-type(4):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/grandhall.webp)}
+body.t-store #app>section.trio.home~section.sec:nth-of-type(5):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/forum.webp);background-position:50% 50%,70% 50%}
+body.t-store #app>section.trio.sog~section.sec:not(.tight):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/marina.webp)}
+body.t-store #app>section.trio.angel~section.sec:not(.tight):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/ballroom.webp)}
+body.t-store #app>section.trio.rfs~section.sec:not(.tight):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/snow.webp)}
+body.t-store #app>section.trio.sz~section.sec:not(.tight):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 60%,rgba(14,11,11,.92) 100%),url(assets/sz/clubdoor.webp);background-position:50% 50%,50% 30%}
+body.t-store #app>section.sec.tight:first-child:has(.mos){padding-top:clamp(190px,42vw,380px)}
+body.t-store #app>section.sec.tight:first-child:has(.mos):before{height:clamp(400px,86vw,720px);background-image:linear-gradient(180deg,rgba(14,11,11,.42) 0,rgba(14,11,11,.1) 30%,rgba(14,11,11,.6) 66%,#0e0b0b 100%),url(assets/sz/arches.webp);background-position:50% 50%,50% 18%}

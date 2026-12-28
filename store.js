@@ -920,3 +920,63 @@ window.addEventListener('storage',function(e){if(mem===null&&(e.key===KEY||e.key
 window.addEventListener('load',function(){setTimeout(unhold,300)});
 paintCount();route();opening();
 })();
+
+/* 12/28: pull down from the very top of a page and the store loads again with its newest files. His word: "I wanna be able to pull down on the Son of God store and it loads it."
+   For the home-screen app, which has no pull-to-refresh of its own; a browser tab gets the same one. Only from the very top, never on a sideways swipe, and not while the menu, the list or a picture viewer is open. */
+(function(){
+if(!('ontouchstart' in window)&&!(navigator.maxTouchPoints>0))return;
+var TH=84,MAX=150,st=null,ind=null,busy=false;
+function atTop(){return (window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0)<=0}
+function inner(t){
+ for(var n=t;n&&n.nodeType===1&&n!==document.body&&n!==document.documentElement;n=n.parentNode){
+  if(n.matches&&n.matches('dialog,[role="dialog"],.sheet,.drawer,.scrim,input,textarea,select'))return true;
+  var cs=getComputedStyle(n);
+  if(cs.position==='fixed'&&n.tagName!=='HEADER')return true;
+  if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1&&n.scrollTop>0)return true;
+ }
+ return false}
+function make(){
+ if(ind)return;
+ var s=document.createElement('style');
+ s.textContent='#ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9999;width:44px;height:44px;margin:-52px 0 0 -22px;border-radius:50%;background:#0e0b0b url(assets/logo/sz/sog-crown.webp) center/22px auto no-repeat;border:1px solid rgba(201,165,106,.5);box-shadow:0 6px 22px rgba(0,0,0,.55);pointer-events:none;opacity:0;will-change:transform}'+
+  '#ptr.ease{transition:transform .28s ease,opacity .28s ease}'+
+  '#ptr.ready{border-color:#c9a56a;box-shadow:0 0 0 3px rgba(201,165,106,.24),0 6px 22px rgba(0,0,0,.55)}'+
+  '#ptr.go{animation:ptrp .9s ease-in-out infinite}'+
+  '@keyframes ptrp{50%{box-shadow:0 0 0 8px rgba(201,165,106,.14),0 6px 22px rgba(0,0,0,.55)}}'+
+  'html{overscroll-behavior-y:contain}';
+ document.head.appendChild(s);
+ ind=document.createElement('div');ind.id='ptr';ind.setAttribute('aria-hidden','true');document.body.appendChild(ind)}
+function set(d,ease){
+ make();
+ ind.className=(ease?'ease ':'')+(d>=TH?'ready ':'')+(busy?'go':'');
+ ind.style.transform='translateY('+Math.round(d)+'px)';
+ ind.style.opacity=d<=0?'0':String(Math.min(1,d/36))}
+function load(){
+ busy=true;set(TH*.86,true);
+ var done=false;function go(){if(done)return;done=true;try{location.reload()}catch(e){location.href=location.href}}
+ var urls=[location.pathname+location.search];
+ try{[].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href],script[src]'),function(n){var u=n.href||n.src;if(u&&u.indexOf(location.origin)===0)urls.push(u)})}catch(e){}
+ if(window.fetch){Promise.all(urls.map(function(u){return fetch(u,{cache:'reload',credentials:'same-origin'}).then(function(r){return r&&r.text&&r.text()}).catch(function(){})})).then(go,go)}
+ setTimeout(go,window.fetch?4500:250)}
+document.addEventListener('touchstart',function(e){
+ if(busy||e.touches.length!==1||!atTop()||inner(e.target)){st=null;return}
+ st={x:e.touches[0].clientX,y:e.touches[0].clientY,on:false,d:0}},{passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!st||busy)return;
+ if(e.touches.length!==1){if(st.on)set(0,true);st=null;return}
+ var t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
+ if(!st.on){
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){st=null;return}
+  if(dy<10)return;
+  if(!atTop()){st=null;return}
+  st.on=true}
+ st.d=dy<=0?0:Math.min(MAX,dy*.5);
+ if(dy>0&&e.cancelable)e.preventDefault();
+ set(st.d,false)},{passive:false});
+function end(){
+ if(!st)return;var d=st.d,on=st.on;st=null;
+ if(!on)return;
+ if(d>=TH)load();else set(0,true)}
+document.addEventListener('touchend',end);
+document.addEventListener('touchcancel',function(){if(st&&st.on)set(0,true);st=null});
+})();
