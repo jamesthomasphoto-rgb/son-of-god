@@ -1148,3 +1148,6 @@ body.t-store{font-weight:400}
 .trio.sz h1{width:auto;aspect-ratio:auto;overflow:visible;white-space:normal;text-indent:0;background:none;color:#111;-webkit-mask:none;mask:none}
 @media (max-width:1100px){.tri{grid-template-columns:repeat(2,1fr)}.deps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.tri,.deps{grid-template-columns:1fr}.sh-l{grid-template-columns:1fr}}
+
+/* 12/27 night: Angel tag words are not set in capitals (James: no all-caps Heaven sent) */
+.lb.t-angel small{text-transform:none;letter-spacing:.04em}

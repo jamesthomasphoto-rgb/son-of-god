@@ -17,6 +17,8 @@ var LINES=C.lines,PRODUCTS=C.products,HAVE={},BY=Object.create(null);
 var THING={'ang-shades-a':1,'ang-shoulder-bag-a':1,'ang-trucker-black-a':1,'ang-trucker-pink-a':1,'rfs-bottle-a':1,'rfs-duffel-a':1,'rfs-run-cap-a':1,'rfs-shield-a':1,'sog-bandana-a':1,'sog-beanie-a':1,'sog-cross-chain-a':1,'sog-trucker-a':1};
 function person(i){return /^(hero|look|set|table)-/.test(i)||(!/-(p|p2|d)$/.test(i)&&!/^(box|label)-/.test(i)&&!THING[i])}
 Object.keys(HAVE).forEach(function(i){if(person(i))delete HAVE[i]});
+/* 12/27 night, James: held pieces are not pictured (trucker hats, thorn cross chain), and pictures that still carry the old two-horse crest or HEAVEN SENT in capitals wait for a redo. The files stay on disk. */
+['sog-cross-chain-a','sog-trucker-a','ang-trucker-pink-a','ang-trucker-black-a','box-sog','label-sog','label-angel'].forEach(function(i){delete HAVE[i]});
 var FLAT=C.flat||{}; // design drawings: piece id -> the side it shows
 // listings can show each piece worn (the model picture) or alone (its product photo); the choice lasts for the visit
 var CUT={};(C.cut||[]).forEach(function(i){CUT[i]=1}); // each piece alone on white (backend/cut-white.py)
@@ -196,8 +198,8 @@ function meta(p){return '<div class="meta"><h3>'+esc(p.name)+'</h3><p><i style="
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
 function photoFirst(l){return l.filter(own).concat(l.filter(function(p){return !own(p)}))}
 // pictures of the life without a posed face in them: from behind, hands, helmets, the thing itself
-var LIFE={sog:['sog-cross-chain-a','sog-beanie-a','sog-bandana-a','sog-trucker-a'],
- angel:['ang-shoulder-bag-a','ang-trucker-pink-a','ang-shades-a','ang-trucker-black-a'],
+var LIFE={sog:['sog-beanie-a','sog-bandana-a','sog-signet-p','sog-pistola-balaclava-p'],
+ angel:['ang-shoulder-bag-a','ang-shades-a'],
  rfs:['rfs-duffel-a','rfs-shield-a','rfs-run-cap-a','rfs-bottle-a'],
   sz:['sz-bowling-bag-p','sz-scarf-p','sz-bucket-hat-p','sz-six-panel-cap-p']};
 function strip(ids){return '<div class="strip">'+ids.filter(function(i){return HAVE[i]}).map(function(i){var p=BY[i.replace(/-[ap]$/,'')]||BY[WEARS[i]];
@@ -238,17 +240,17 @@ function join(k,title,text){
 function home(){
  var im=wideOf('slide','sog'),seen={};
  var tiles=[['New in','new','rfs-tech-hoodie-d'],['Hoodies','shop/all/'+slug(CATS[1]),'sog-crest-hoodie-d'],['Outerwear','shop/all/'+slug(CATS[2]),'sog-outlaw-leather-d'],['Tees','shop/all/'+slug(CATS[0]),'ang-baby-tee-white-d'],
-  ['Accessories','shop/all/'+slug(CATS[5]),'sog-cross-chain-a'],['Bags and caps','angel/'+slug(CATS[5]),'ang-shoulder-bag-a'],['Sport','rfs','rfs-shield-a']].map(function(t){
+  ['Accessories','shop/all/'+slug(CATS[5]),'sog-signet-p'],['Bags and caps','angel/'+slug(CATS[5]),'ang-shoulder-bag-a'],['Sport','rfs','rfs-shield-a']].map(function(t){
   return '<a href="#/'+t[1]+'">'+pic(t[2],{sizes:'(max-width:760px) 50vw,33vw'})+'<span>'+t[0]+'</span></a>'}).join('');
  var pick=FRONT.map(function(i){return BY[i]}).filter(Boolean);pick.forEach(function(p){seen[p.id]=1});
- var lines=[['sog',"Men's",'box-sog'],['angel',"Women's",'box-angel'],['rfs','Sport','box-rfs'],['sz','Members club','sz-club-hoodie-p']].map(function(x){
+ var lines=[['sog',"Men's",HAVE['box-sog']?'box-sog':'sog-crest-hoodie-p'],['angel',"Women's",'box-angel'],['rfs','Sport','box-rfs'],['sz','Members club','sz-club-hoodie-p']].map(function(x){
   return '<a href="#/'+LINES[x[0]].route+'">'+pic(x[2],{sizes:'(max-width:760px) 100vw,33vw'})+'<span class="dn"><b>'+esc(LINES[x[0]].name)+'</b>'+x[1]+' · '+PRODUCTS.filter(function(p){return p.line===x[0]}).length+' pieces</span></a>'}).join('');
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home" id="hero"><div class="ts" aria-hidden="true">'+HOMEBAND.map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join('')+'</div><div class="in"><h1>Son of God</h1><p>Drop 01. '+PRODUCTS.length+' pieces for men, women, sport and the members club.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
   '<section class="sec">'+shead('Shop by category','#/shop','Shop all')+'<div class="tiles">'+tiles+'</div></section>'+
   '<section class="sec">'+shead('Drop 01','#/shop','All '+PRODUCTS.length+' pieces')+'<div class="grid">'+pick.map(function(p,n){return card(p,true)}).join('')+'</div></section>'+
   '<section class="sec">'+shead('The lines','#/about','The house')+'<div class="deps">'+lines+'</div></section>'+
-  '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','ang-trucker-pink-a','rfs-duffel-a','sog-bandana-a','ang-shades-a','rfs-run-cap-a','sog-trucker-a'])+'</section>'+join('')};
+  '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','sog-pistola-balaclava-p','rfs-duffel-a','sog-bandana-a','ang-shades-a','rfs-run-cap-a'])+'</section>'+join('')};
 }
 var HOMEBAND=['sog-outlaw-leather-p','ang-racing-jacket-p','rfs-moto-jersey-p','sog-dress-blues-varsity-p']; // the first thing on the store: four pieces, one from each line and one more of the house, each on its line's backdrop
 var FRONT=['sog-crest-hoodie','sog-dress-blues-varsity','ang-racing-jacket','sog-official-tee-cream','rfs-shell','sog-outlaw-leather','ang-cloud-hoodie','rfs-moto-jersey','sog-script-sweatpant','ang-heaven-ringer'];
