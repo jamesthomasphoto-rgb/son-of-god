@@ -1177,13 +1177,13 @@ body.t-store .preview{background:#070505;color:#8a857c;font:400 9px/1.5 var(--sz
 body.t-store .ticker{border-bottom:1px solid var(--line)}
 body.t-store .nav{background:rgba(14,11,11,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 body.t-store .mark .bm{display:none!important}
-body.t-store .mark:before{content:"";display:block;width:126px;height:34px;background:url(assets/logo/sz/sog-bar.webp) center/contain no-repeat} /* 12/28 v4.3, his word: "the logo at the top of Son of God should be always Son of God": the kit crown beside his own Son of God wordmark, in the gold */
+body.t-store .mark:before{content:"";display:block;width:132px;height:34px;background:url(assets/logo/sz/crown.webp) left center/auto 100% no-repeat,url(assets/logo/sz/sog-word.webp) right center/78px auto no-repeat} /* 12/28 v4.3, his word: "the logo at the top of Son of God should be always Son of God": the kit crown beside his own Son of God wordmark, in the gold */
 body.t-store .rbar{background:var(--bg)}
 /* the menu: the full mark over the lines, links in the small spaced capitals */
 body.t-store .sheet{background:#0e0b0b;background-image:radial-gradient(90% 56% at 50% 4%,#32090f 0%,transparent 70%)}
 body.t-store .sheet .sh-t{order:0}body.t-store .sheet .sh-l{order:2}body.t-store .sheet .sh-c{order:3}
 body.t-store .sheet .sh-t .bm{display:none}body.t-store .sheet .sh-t{justify-content:flex-end}
-body.t-store .sheet:before{content:"";order:1;flex:none;width:64px;height:49px;margin:0 auto 18px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat}
+body.t-store .sheet:before{content:"";order:1;flex:none;width:64px;height:49px;margin:0 auto 18px;background:url(assets/logo/sz/crown.webp) center/contain no-repeat}
 body.t-store .sheet .x{font:400 11px/1 var(--szm);letter-spacing:.26em}
 body.t-store .sheet .big{border-radius:14px}body.t-store .sheet .big>small{font:400 10px/1 var(--szm)}
 body.t-store .sh-c b{font:400 11px/1.6 var(--szm);letter-spacing:.3em}
@@ -1195,7 +1195,7 @@ body.t-store .trio.home .in{order:-1;position:relative;flex-direction:column;fle
 body.t-store .trio.home .in:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/logo/sz/pattern.webp) 0 0/200px repeat;opacity:.26;
  -webkit-mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%);mask:radial-gradient(ellipse 66% 60% at 50% 46%,transparent 0,transparent 62%,#000 100%)}
 body.t-store .trio.home .in>*{position:relative}
-body.t-store .trio.home h1{flex:none;width:min(220px,50vw);height:auto;aspect-ratio:1000/634;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat}
+body.t-store .trio.home h1{flex:none;width:min(220px,50vw);height:auto;aspect-ratio:1000/640;margin:0 auto;color:transparent;-webkit-mask:none;mask:none;background:url(assets/logo/sz/crown.webp) center top/36% auto no-repeat,url(assets/logo/sz/sog-word.webp) center bottom/100% auto no-repeat}
 body.t-store .trio.home p{flex:none;max-width:34ch;margin:0 auto;color:#d9d3c8;font:300 17px/1.6 var(--sans)}
 body.t-store .trio.home p:before{content:"Clothing House";display:block;margin:22px 0 16px;font:400 12px/1.5 var(--szc);letter-spacing:.32em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
 body.t-store .trio.home .btns{margin-top:28px;justify-content:center;width:100%;flex-wrap:nowrap}
@@ -1235,11 +1235,11 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 /* footer: the full mark, the pattern held far back */
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
-body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/sog-mark.webp) center/140px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.7"}
+body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 28px)/52px auto no-repeat,url(assets/logo/sz/sog-word.webp) center calc(50% + 22px)/140px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
+body.t-store .legal.note:after{content:" · v4.8"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
-body.t-store .op .opm:after{content:"";width:min(220px,50vw);aspect-ratio:1000/634;background:url(assets/logo/sz/sog-mark.webp) center/contain no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
+body.t-store .op .opm:after{content:"";width:min(220px,50vw);aspect-ratio:1000/640;background:url(assets/logo/sz/crown.webp) center top/36% auto no-repeat,url(assets/logo/sz/sog-word.webp) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
 body.t-store .op.mk .opm:after{opacity:1;transform:none}
 @media (max-width:760px){body.t-store .trio.home .in{min-height:min(66svh,560px)}body.t-store .trio.home p{font-size:16px}body.t-store .trio.home p:before{font-size:11px;letter-spacing:.28em}}
 body.t-store .info h1{font:600 clamp(30px,3.2vw,46px)/1.1 var(--szd);letter-spacing:0;text-transform:none}
@@ -1253,7 +1253,7 @@ body.t-store .card .meta p i{margin-top:0;width:8px;height:8px;border-color:rgba
 body.t-store .card .meta p.pr{order:0}
 body.t-store .card .meta h3{font:700 17px/1.2 var(--szd);letter-spacing:-.005em;text-transform:none;color:var(--ink);text-wrap:balance}
 body.t-store .sec:has(.grid){background:radial-gradient(78% 120% at 50% 30%,rgba(12,4,5,0) 55%,rgba(12,4,5,.5) 100%),linear-gradient(180deg,#371115 0%,#2c0d11 34%,#220a0d 70%,#1b080a 100%)}
-@media (max-width:760px){body.t-store .card .meta h3{font-size:16px}body.t-store .mark:before{width:108px;height:29px}}
+@media (max-width:760px){body.t-store .card .meta h3{font-size:16px}body.t-store .mark:before{width:112px;height:29px;background-size:auto 100%,66px auto}}
 /* v4.6: the small cross over a collection's name was black on the dark page; now the gold. The count bar takes the wall's colour where it sits on it. */
 body.t-store .hc{filter:none;background:#c9a56a;-webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat;opacity:.9}
 body.t-store .t-angel .hc,body.t-store .t-rfs .hc{background:var(--crest) center/contain no-repeat;-webkit-mask:none;mask:none}
@@ -1271,7 +1271,7 @@ body.t-store #app>section.sec.tight:first-child:has(.helpnav):before{background-
 body.t-store #app>section.sec.tight:first-child:has(.mos):before{background-image:linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.72) 52%,#0e0b0b 100%),url(assets/sz/arches.webp);background-position:50% 22%}
 body.t-store #app>section.sec.tight:first-child:has(.sets,.set):before{background-image:linear-gradient(180deg,rgba(14,11,11,.5) 0,rgba(14,11,11,.74) 52%,#0e0b0b 100%),url(assets/sz/light.webp);background-position:50% 24%}
 body.t-store #app>section.sec.tight:first-child>*{position:relative;z-index:1}
-body.t-store .head>.kicker:before{content:"";display:inline-block;width:17px;height:13px;margin-right:9px;vertical-align:-1px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat}
+body.t-store .head>.kicker:before{content:"";display:inline-block;width:17px;height:13px;margin-right:9px;vertical-align:-1px;background:url(assets/logo/sz/crown.webp) center/contain no-repeat}
 /* between sections: the dagger rule */
 body.t-store #app>section.sec+section.sec:before,body.t-store #app>section.sec+section.join:before{content:"";display:block;position:absolute;left:50%;right:auto;top:-10px;width:min(420px,72vw);height:20px;transform:translateX(-50%);background:url(assets/sz/divider.svg) center/contain no-repeat;z-index:4;pointer-events:none}
 @media (max-width:760px){body.t-store #app>section.sec+section.sec:before,body.t-store #app>section.sec+section.join:before{top:-9px;height:18px;width:min(300px,78vw);background-image:url(assets/sz/divider-phone.svg)}}
@@ -1284,7 +1284,7 @@ body.t-store .join.plain .in:before{content:"";display:block;width:84px;height:8
 body.t-store .ft-top{background:url(assets/sz/roses.webp) 50% 8px/min(460px,96%) auto no-repeat}
 body.t-store .foot:after{content:"";display:block;width:44px;height:22px;margin:22px auto 0;background:url(assets/sz/end-mark.svg) center/contain no-repeat;opacity:.9}
 /* nothing here yet: the crown over the words */
-body.t-store .empty:before{content:"";display:block;width:54px;height:41px;background:url(assets/logo/sz/sog-crown.webp) center/contain no-repeat;opacity:.9}
+body.t-store .empty:before{content:"";display:block;width:54px;height:41px;background:url(assets/logo/sz/crown.webp) center/contain no-repeat;opacity:.9}
 /* v4.7, his word: "Son of God should feel like this lifestyle thing ... we can go super hard on the lifestyle." Full-width scenes between the groups of pieces on the first page and the line pages, and a taller scene over the close-ups page. No picture of a person who can be recognised. */
 body.t-store #app>section.trio.home~section.sec:nth-of-type(3):before,body.t-store #app>section.trio.home~section.sec:nth-of-type(4):before,body.t-store #app>section.trio.home~section.sec:nth-of-type(5):before,body.t-store #app>section.trio.sog~section.sec:not(.tight):before,body.t-store #app>section.trio.angel~section.sec:not(.tight):before,body.t-store #app>section.trio.rfs~section.sec:not(.tight):before,body.t-store #app>section.trio.sz~section.sec:not(.tight):before{position:relative;left:auto;right:auto;top:auto;transform:none;display:block;width:auto;height:clamp(280px,64vw,600px);margin:calc(clamp(50px,6vw,94px)*-1) calc(var(--pad)*-1) clamp(30px,4.4vw,56px);z-index:0;pointer-events:none;background-repeat:no-repeat;background-size:cover;background-position:50% 50%}
 body.t-store #app>section.trio.home~section.sec:nth-of-type(3):before{background-image:linear-gradient(180deg,rgba(14,11,11,.6) 0,rgba(14,11,11,0) 24%,rgba(14,11,11,0) 58%,#371115 100%),url(assets/sz/coast.webp);background-position:50% 50%,62% 40%}

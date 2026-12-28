@@ -938,7 +938,7 @@ function inner(t){
 function make(){
  if(ind)return;
  var s=document.createElement('style');
- s.textContent='#ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9999;width:44px;height:44px;margin:-52px 0 0 -22px;border-radius:50%;background:#0e0b0b url(assets/logo/sz/sog-crown.webp) center/22px auto no-repeat;border:1px solid rgba(201,165,106,.5);box-shadow:0 6px 22px rgba(0,0,0,.55);pointer-events:none;opacity:0;will-change:transform}'+
+ s.textContent='#ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:9999;width:44px;height:44px;margin:-52px 0 0 -22px;border-radius:50%;background:#0e0b0b url(assets/logo/sz/crown.webp) center/24px auto no-repeat;border:1px solid rgba(201,165,106,.5);box-shadow:0 6px 22px rgba(0,0,0,.55);pointer-events:none;opacity:0;will-change:transform}'+
   '#ptr.ease{transition:transform .28s ease,opacity .28s ease}'+
   '#ptr.ready{border-color:#c9a56a;box-shadow:0 0 0 3px rgba(201,165,106,.24),0 6px 22px rgba(0,0,0,.55)}'+
   '#ptr.go{animation:ptrp .9s ease-in-out infinite}'+
