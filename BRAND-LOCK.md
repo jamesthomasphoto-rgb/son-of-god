@@ -58,3 +58,15 @@ James: "Any of these clothing updates we're doing, we need to bring it over up t
 
 - A clothing piece looks the same wherever it lives: this store, the Silenzio site store and the Silenzio full store page. A change to a shared piece is made once and lands in all three in the same pass.
 - The shared final pictures are kept by item number in the project folder `silenzio/products/`. Take a shared piece's picture from there; when a shared piece is changed here, save the final file there too and tell the Silenzio side.
+
+# The house brand kit (December 28, 2026)
+
+James: "we need to have the full brand kit. For all the different brands." "companies will have, like, many different marks... Kinda like what we're doing with Silencio."
+
+- **One page, one link, private to James:** "Son of God Clothing House brand kit", https://claude.ai/artifact/83q1f2upvVTCBeQCNgqgod. Updated in place; never a second page. The Silenzio line keeps its own kit (items 01 to 90): https://claude.ai/artifact/CAFEmGTQzTPGNTuLS9VBK9.
+- **Numbers:** `KIT-NUMBERS.md` beside `NUMBERS.md`. H = the house; SGM, ANM, RFM, PIM, SZM = the marks of a line (the M keeps them apart from store pieces such as SG01). Numbers never move.
+- **What is his and what is new:** every item carries a tag. "Yours" = his own drawing or file, read on December 28 from his Dropbox logo folders on the Mac (`Other/Logos/Son of God`, `Other/Logos/RFS`, `Other/Son of God®/Apparel/Master/Designs Final`); web-size copies and the file list are in Drive `backend/brand-kit-sources-2026-12-28/`. "Made Dec 26" = the crests drawn by the picture maker in the earlier kit, not by him. "New try" = new lockups, seals, patterns, labels and tags built only from his marks, the locked crown file and real fonts.
+- **Nothing tagged New try goes on the store until James picks it by number.** A picked mark is then exported from the kit's sources at full size; it is never redrawn.
+- **The crown** appears in the kit only as the locked file, in its own gold. No line has a crown of its own.
+- **Open with James:** RFM08 (a photograph found in his RFS logo folder, read as "the eye image"; it shows a person, so it stays off the store until he says whose picture it is). The gold pistol (a photograph) and the parts drawing (looks like a page from a maker's manual) in the Pistola section carry a source caution. The Pistola name check is still open.
+- **To check later:** `assets/logo/paper-sog.svg` (a background tile used by `store.css`) draws a simple five-point crown over a shield; it is not the locked crown.
