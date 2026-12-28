@@ -14,8 +14,40 @@ James, December 28, 2026: "the crown is a different crown. It's drifted. It's no
 
 Rules
 - The app icon, home-screen icon and tab icon of Son of God are **the crown alone**, gold on the dark ground. No wordmark in the icon.
-- The logo on the pages always says Son of God: the locked crown file placed beside or above the house name. Since v4.11 (12/28, his word: "the Silencio cursive, like that's the cursive that I'm trying to get for Son of God... the slanted cursive") the house name is set in the Silenzio script itself: Imperial Script (free, SIL Open Font License 1.1), stretched 1.4 sideways, leaned 55.8 degrees, the word level, in the crown's gold. Files: `assets/logo/sz/sog-script.webp` (large) and `assets/logo/sz/sog-script-bar.webp` (same drawing with heavier hairlines, for the top bar). Set it in no other script. His block wordmark (`assets/logo/sz/sog-word.webp`, cut from `assets/logo/own/gothic.png`) is kept as the backup and stays the wordmark of the Son of God line itself. Crown and name are put together in `store.css`; there is no single picture with a crown drawn into it.
+- The logo on the pages always says Son of God: the locked crown file placed beside or above the house name. Since v4.11 (12/28, his word: "the Silencio cursive, like that's the cursive that I'm trying to get for Son of God... the slanted cursive") the house name is set in the Silenzio script itself: Imperial Script (free, SIL Open Font License 1.1), stretched 1.4 sideways, leaned 55.8 degrees, the word level, in the crown's gold. Since v4.18 the three words are joined into one mark (see "The house name" below); the two v4.11 pictures `assets/logo/sz/sog-script.webp` and `sog-script-bar.webp` stay in the repo only as the backup of the unjoined version. Set it in no other script. His block wordmark (`assets/logo/sz/sog-word.webp`, cut from `assets/logo/own/gothic.png`) is kept as the backup and stays the wordmark of the Son of God line itself. Crown and name are put together in `store.css`; there is no single picture with a crown drawn into it.
 - `assets/favicon.svg` only wraps the 192 icon unchanged. The share picture (`assets/og.jpg`, and the copies in `assets/share/`) uses the crown cut out of `icon-512.png`, pixels unchanged.
 - The simplified crown (`silenzio/img/marks/crown.svg`, "small cut") is NOT the crown. It was used here in v4.3 to v4.7 and was the drift. Do not bring it back. `sog-bar.webp`, `sog-mark.webp` and `sog-crown.webp` were removed for that reason.
 - `backend/marks.py` and `backend/publish-pictures.py` must not redraw icons, favicon or share picture. If a build needs a crown at a new size, take the largest Silenzio file above and scale it; never draw one.
 - Before any release, `md5sum` the files above against this table.
+
+# The house name: one master, joined (v4.18, December 28, 2026)
+
+James: "the Son of God in the cursive... needs to be redone so that... it flows together as one print. Like one thing. The cursive Son of God, it looks good, it just needs they need to connect." And: "obviously if we're making changes to that, then we would make changes to all of them."
+
+- **One source:** `brand/make-sog-script.py` builds the mark from the real font (`brand/ImperialScript-Regular.ttf`, SIL Open Font License, text beside it). It writes `assets/logo/sz/sog-script.svg` (the master, large sizes) and `assets/logo/sz/sog-script-small.svg` (same drawing, heavier hairlines, for small sizes and for cloth). **Never edit those two files by hand and never trace, redraw or regenerate the lettering.** To change the mark, change a number in the script and run it.
+- **How it is joined:** no word space between "Son" and "of", so the n runs into the o by the font's own joining stroke; the exit stroke of the f is carried further right until it runs into the bowl of the G; everything is merged into one outline. Same typeface, same stretch (1.4) and lean (55.8 degrees), same gold (#C9A56A) as before.
+- **Every use comes from the master and changes with it in the same release:** first page, opening, footer (`store.css`), share picture (`assets/og.jpg` and its copies in `assets/share/`), and the cursive "Son of God" on any garment picture. A release that changes the master re-runs all of them.
+- **Where it stands:** large. The top bar does not carry it (see below).
+
+# The top bar: his original logo, in gold (v4.18)
+
+James: "the logo in the top middle should be like the original Son of God logo. But, like, in gold."
+
+- `assets/logo/sz/sog-original-gold.webp` is `assets/logo/own/gothic.png` (his block Son of God logo) with the colour changed to the house gold and nothing else: same pixels of shape, 1600 wide, lossless. The locked crown stands small to its left.
+- Before the Silenzio look (December 27) the top bar carried the gold Son of God crest with his own handwritten signature beside it; those files are still in `assets/logo/` (`crest-sog-gold*.webp`, `own/sig-sog.png`).
+
+# The first page picture (v4.18)
+
+James: "there's, like, too much of a dark, like spot behind the logo and the crown, which should be smaller. But, on the Silencio one before, we just had it where the whole image was a little bit darker." "Or whatever fading you had on Silencio."
+
+- No dark ground behind the mark. The picture carries the Silenzio home page's own fade (read from the Silenzio site, v5.45): picture dimmed to six tenths, under a top-to-bottom gradient of .30, .05 at 24%, .55 at 66%, solid at the foot. Silenzio's small dark oval behind its words is left out on purpose.
+- The crown in the first-page mark is 16% of the mark's width. The crown file itself is untouched.
+
+# The quality rule (standing, every site)
+
+James: "it needs to look really clean, like, really not AI. Like, very smooth, like, writing. Like, no jaggedness, like, I'm gonna notice little details. And that goes with all the websites and everything."
+
+- Every mark is line art from a real source: outlines of a real font, his own files, or the locked Silenzio files. No generated or traced lettering, no upscaled small pictures, no hand-moved pixels.
+- A mark ships as SVG, or as a picture at three times or more of its largest size on a page.
+- Before a release, look at each changed mark at 400% and at its real size on a phone. Joins read as one pen stroke: no kinks, bumps, doubled thick spots or broken hairlines. If it is not clean it stays a draft.
+- Known limit: the locked crown file is 240 pixels wide, so it is sharp up to 80 points wide on a phone. Do not show it larger from this file; for a larger crown take the largest Silenzio crown file and scale it down, never up.
