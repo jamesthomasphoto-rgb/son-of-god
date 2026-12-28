@@ -244,7 +244,7 @@ var SCENES=[
   items:['rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
  {id:'after-dark',kick:'The club',name:'After Dark',text:'For the table, the room and the drive back.',pic:'assets/sz/grandhall.webp',aim:'50% 40%',
   items:['sz-club-jacket','sog-sermon-coat','sog-outlaw-leather','sz-knit-polo','sog-cathedral-knit','sz-tonal-quarter-zip','sz-linen-overshirt','sog-dress-blues-varsity','ang-baby-tee-black','ang-shoulder-bag','ang-nameplate','sog-signet','sz-driving-gloves','sz-scarf','sz-club-raincoat','sz-letter-opener']},
- {id:'coast',kick:'Salt water',name:'The Coast',text:'Swim, linen and shade for the boat and the long lunch.',pic:'assets/sz/coast.webp',aim:'62% 40%',
+ {id:'coast',kick:'Salt water',name:'The Coast',text:'Swim, linen and shade for the boat and the long lunch.',pic:'assets/sz/marina.webp',aim:'50% 60%',
   items:['rfs-swim-short','rfs-sz-swim-short','sz-w-bikini','sz-camp-shirt','sz-linen-overshirt','sz-rib-tank','ang-crop-tank','ang-crop-tank-black','sz-cargo-short','sz-cargo-short-cream','sz-sweat-short','sz-bucket-hat','sz-six-panel-cap','rfs-shield','ang-shades','sz-canvas-tote','rfs-run-cap','ang-denim-mini']},
  {id:'pistola',kick:'Capsule',name:'Pistola',text:'The signature, and the pistol taken apart. A capsule within Son of God.',pic:'assets/sz/arches.webp',aim:'50% 30%',door:1,
   items:['sog-pistola-hoodie','sog-pistola-parts-ls','sog-pistola-parts-sog-ls','sog-pistola-ls','sog-pistola-ls-grey','sog-pistola-angel-ls','ang-pistola-ls','sog-pistola-work-pant','sog-pistola-balaclava']}];
@@ -265,7 +265,7 @@ function home(){
  var pick=FRONT.map(function(i){return BY[i]}).filter(Boolean);pick.forEach(function(p){seen[p.id]=1});
  // the rare ones first: a few Angel pieces, shown large
  var ang=ANGELX.map(function(i){return BY[i]}).filter(Boolean).map(function(p,n){
-  return '<a class="'+(n?'':'big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async"></span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
+  return '<a class="'+(n?'':'hx-big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async"></span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
  var count=function(k){return PRODUCTS.filter(function(p){return p.line===k}).length};
  var doors=[['sz','assets/sz/clubdoor.webp','50% 30%','The line of the private members club, worn by its members and its crew.'],
   ['sog','assets/sz/battle.webp','60% 50%','The main line. Luxury streetwear in black, oxblood and gold.'],
