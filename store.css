@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script-small.svg) center calc(50% + 16px)/218px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.27"}
+body.t-store .legal.note:after{content:" · v4.28"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/348;background:url(assets/logo/sz/crown.webp) center top/16% auto no-repeat,url(assets/logo/sz/sog-script.svg) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1421,3 +1421,23 @@ body.t-store .sheet .big.sec .mn{position:relative;z-index:1;font:600 clamp(24px
 body.t-store .sheet .big.sec>small{color:var(--acc);margin-right:0}
 body.t-store .sheet .big.sec .bgi{filter:grayscale(.55) contrast(1.06) brightness(.8)}
 body.t-store .no.ni{position:static;display:inline-block;vertical-align:middle;margin:0 8px 2px 0;padding:4px 7px 3px 8px;font-size:10px}
+
+/* v4.28: the Club Issue marker (the locked crown, never redrawn) and the Silenzio section that opens the first page. The crown sits top left, the item number top right. */
+body.t-store .clb{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;justify-content:center;width:30px;height:24px;border:1px solid rgba(201,165,106,.6);border-radius:999px;background:rgba(14,11,11,.82);pointer-events:none}
+body.t-store .clb img,body.t-store .card .ph .clb img,body.t-store .strip .clb img,body.t-store .hx-ang .ph .clb img{position:static;width:17px;height:auto;aspect-ratio:240/183;padding:0;margin:0;opacity:1;transform:none;object-fit:contain;filter:none;mix-blend-mode:normal;background:none;border:0;border-radius:0}
+body.t-store .hx-scene .clb,body.t-store .hx-door .clb{top:14px;left:14px}
+body.t-store .clb.ni{position:static;display:inline-flex;vertical-align:middle;width:26px;height:20px;margin:0 8px 2px 0}
+body.t-store .clb.ni img{width:14px}
+body.t-store .pclub{display:inline-flex;align-items:center;color:#d6b377;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+body.t-store .hx-club{position:relative;background:linear-gradient(180deg,#0e0b0b 0,#1a0c10 50%,#0e0b0b 100%);text-align:center;overflow:hidden}
+body.t-store .hx-club .hx-head .kicker{color:#d6b377}
+body.t-store .hx-szw{display:block;width:min(300px,64vw);aspect-ratio:800/322;margin:0 auto;background:url(assets/logo/sz/store.webp) center/contain no-repeat}
+body.t-store .hx-club .hx-head p{max-width:34ch}
+body.t-store .clbk .clb.ni{margin:0 7px 3px 2px}
+body.t-store .hx-rail{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 4px;text-align:left;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.t-store .hx-rail::-webkit-scrollbar{display:none}
+body.t-store .hx-rail .card{flex:0 0 clamp(158px,42vw,250px);scroll-snap-align:start}
+body.t-store .hx-rail .card.rv{opacity:1;transform:none}
+body.t-store .hx-club .btns{justify-content:center;margin-top:clamp(24px,3.2vw,38px)}
+body.t-store .hx-club .btns .btn{min-width:220px}
+body.t-store .hx-club .btns .btn em{font-style:normal;opacity:.62;margin-left:.6em}

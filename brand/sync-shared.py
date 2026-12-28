@@ -8,7 +8,7 @@ The picture itself is not redrawn: it is scaled to the card width and the ground
 above and below ("pad"), or it is cut to the card shape ("crop") when the ground is a photograph.
 A picture that is replaced is first copied to assets/img/backup-<date>/.
 
-  python3 brand/sync-shared.py <source.jpg> <photo-id> [pad|crop] [backup-date]
+  python3 brand/sync-shared.py <source.jpg> <photo-id> [pad|padtop|crop] [backup-date]
 """
 import os, sys, shutil
 import numpy as np
@@ -17,12 +17,12 @@ from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1104, 1472
 
-def pad(im):
+def pad(im, mode='pad'):
     w, h = im.size
     nh = round(h * W / w)
     im = im.resize((W, nh), Image.LANCZOS)
     a = np.asarray(im, np.float32)
-    top = (H - nh) // 2
+    top = (H - nh) // 2 if mode != 'padtop' else H - nh      # padtop: the picture runs off its lower edge, so it stands on the bottom of the card
     bot = H - nh - top
     rng = np.random.default_rng(7)
     def band(rows, n):
@@ -31,7 +31,7 @@ def pad(im):
         row = np.stack([np.convolve(np.pad(row[:, c], k // 2, mode='reflect'), g, 'valid') for c in range(3)], 1)[None]
         grain = float(np.clip((rows - rows.mean(0, keepdims=True)).std(), .6, 1.6))
         return np.repeat(row, n, 0) + rng.normal(0, grain, (n, W, 1))
-    out = np.concatenate([band(a[:4], top), a, band(a[-4:], bot)], 0)
+    out = np.concatenate([band(a[:4], top), a] + ([band(a[-4:], bot)] if bot else []), 0)
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))
 
 def crop(im):
@@ -42,7 +42,7 @@ def crop(im):
 
 def main(src, pid, mode='pad', stamp='2026-12-28'):
     im = Image.open(src).convert('RGB')
-    out = pad(im) if mode == 'pad' else crop(im)
+    out = pad(im, mode) if mode in ('pad', 'padtop') else crop(im)
     for sub, size, q in (('', (W, H), 90), ('s/', (640, 853), 86)):
         dst = os.path.join(ROOT, 'assets/img', sub + pid + '.jpg')
         if os.path.exists(dst):

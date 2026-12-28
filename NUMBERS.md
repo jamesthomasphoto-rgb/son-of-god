@@ -166,3 +166,12 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 - Doors on the first page: L09 Sports, L10 Streetwear, L11 Women's, L12 Accessories. Designs row: L05 Silenzio, L08 Angel, L06 Son of God, L04 Pistola. L07 was the Rich Fit Sick door: not used again.
 - A number now also stands in set rows, on the Sets page, in the list and on the close-ups, so every piece shows its number wherever it is shown.
 
+
+## December 28, 2026, v4.28: the full Silenzio store, the Club Issue marker, one shared record
+
+- **12 full-store pieces added, same numbers as on the Silenzio full store page:** G01 Signet Ring, G02 Lighter, G03 Playing Cards, G04 Towel, G05 Club Sock, U06 Dad Cap, U08 Trucker Cap, U10 Women's Crop Tank, U13 Swim Short, black, U14 Long Baggy Short, W31 Crown and Rose Watch Cap, W34 The Cap Set. 132 pieces on the store. Their pictures are the full store's own drawings (800 px wide), laid in as they are.
+- **Not on the store, by his word or for want of a picture:** W20, W21, W22, W23, G06 (held back), R01 to R10 (reference photos), N01 (not made), W37 (no clean picture).
+- **Shared pieces take their Silenzio names:** W24 Alpine Gloves (was Ski Gloves), W12 Club Tracksuit, black and W15 Club Tracksuit, oxblood (were Warm-Up Tracksuit), W13 Script Lounge Set (was Script Sweat Set), W19 Women's Lounge Set (was Women's Block Letter Set), W11 Cargo Trouser (was Cargo Pant), W07 Watch Cap (was Beanie), W10 and W16 Women's Ski Suit (were Women's Snow Set), U11 String Bikini (was Women's Bikini). Numbers do not move.
+- **Club Issue marker:** the 15 pieces in the Club Issue on the Silenzio site carry a small gold crown top left of their picture: W35, W27, W24, W25, W26, W05, W01, W15, W12, W13, W19, W11, G07, U07, W07. The list is `club` on each piece in catalog.js, written from the shared record.
+- **One record:** `/mnt/project-files/silenzio/pieces.json` (private, never copied into a repo). An edit to a shared piece goes into the record, then both sites are written from it in the same pass: `python3 brand/sync-pieces.py --write && python3 brand/make-piece-pages.py --write` here, `tools-sync-pieces.py` on the Silenzio side.
+- W24 stands ahead of W36 in every list. W36 is out of the Club Issue and stays on the store.

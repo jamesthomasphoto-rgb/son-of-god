@@ -9,6 +9,8 @@
 (function(){
 'use strict';
 var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
+/* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
+   and shared pieces are written from one record (brand/sync-pieces.py). */
 /* v4.27, 12/28, James: one brand, Son of God. "We just kinda remove Rich Fit Sick altogether." The pieces listed in catalog.js under "off" are out of
    view everywhere (lists, pages, pictures, search); nothing is deleted, and taking an id out of that list brings the piece back. */
 var OFF={};(C.off||[]).forEach(function(i){OFF[i]=1});
@@ -186,9 +188,12 @@ function tag(k){return ''} // v4.27: one brand, so a card carries no brand label
 // view = 'alone' on a listing set to Product. Everywhere else (the first page, "Wear it with") a card shows the piece worn:
 // those pages carry no switch, so a choice made on a listing must not change them.
 // 12/28 v4.17, his word: every piece shows its item number, in the same corner of every picture, so he can name it out loud (NUMBERS.md)
-function num(p){return p&&p.no?'<span class="no">'+esc(p.no)+'</span>':''}
+// 12/28 v4.28, his word: "Like the club issue. They should have, like, a little marker... That way I know what's there." A piece that is in the Club Issue on the
+// Silenzio site carries the small gold crown (the locked crown file) wherever its number shows; the list comes from "club" in catalog.js, written from the shared record
+function clb(p,inl){return p&&p.club?'<span class="clb'+(inl?' ni':'')+'" title="Club Issue"><img src="assets/logo/sz/crown.webp" width="240" height="183" alt="Club Issue" decoding="async"></span>'+(inl?' ':''):''}
+function num(p){return p&&p.no?'<span class="no">'+esc(p.no)+'</span>'+clb(p):''}
 function lno(t){return '<span class="no">'+t+'</span>'}
-function ni(p){return p&&p.no?'<span class="no ni">'+esc(p.no)+'</span> ':''} // the number set in a line of text: set rows, the list, wherever a piece is named without its card
+function ni(p){return p&&p.no?'<span class="no ni">'+esc(p.no)+'</span> '+clb(p,1):''} // the number set in a line of text: set rows, the list, wherever a piece is named without its card
 function card(p,mixed,view,now){
  if(view!=='worn'&&CUT[p.id]){ // the piece alone on white; worn when the mouse stands on it
   var wn=own2(p)?pic(own2(p),{small:1,cls:'b'}):p.img[0]&&p.img[0]!==p.photo?pic(p.img[0],{small:1,cls:'b'}):''; // the other side on hover
@@ -249,17 +254,17 @@ function join(k,title,text){
    ("shop that"), then a door into every line of the house. Nothing is renamed or removed: a scene is only a chosen group of pieces that already exist. */
 var SCENES=[
  {id:'snow',kick:'Snow',name:'The Mountain',text:'Shells, puffers and wool for first lift and the cold walk home.',pic:'assets/sz/snow.webp',aim:'50% 50%',
-  items:['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
+  items:['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-crown-rose-watch-cap','sz-cap-set','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
  {id:'after-dark',kick:'The club',name:'After Dark',text:'For the table, the room and the drive back.',pic:'assets/sz/grandhall.webp',aim:'50% 40%',
-  items:['sz-club-jacket','sog-sermon-coat','sog-outlaw-leather','sz-knit-polo','sog-cathedral-knit','sz-tonal-quarter-zip','sz-linen-overshirt','sog-dress-blues-varsity','ang-baby-tee-black','ang-shoulder-bag','ang-nameplate','sog-signet','sz-driving-gloves','sz-scarf','sz-club-raincoat','sz-letter-opener']},
+  items:['sz-club-jacket','sog-sermon-coat','sog-outlaw-leather','sz-knit-polo','sog-cathedral-knit','sz-tonal-quarter-zip','sz-linen-overshirt','sog-dress-blues-varsity','ang-baby-tee-black','ang-shoulder-bag','ang-nameplate','sog-signet','sz-driving-gloves','sz-scarf','sz-club-raincoat','sz-letter-opener','sz-signet-ring','sz-lighter','sz-playing-cards']},
  {id:'coast',kick:'Salt water',name:'The Coast',text:'Swim, linen and shade for the boat and the long lunch.',pic:'assets/sz/marina.webp',aim:'50% 60%',
-  items:['rfs-swim-short','rfs-sz-swim-short','sz-w-bikini','sz-camp-shirt','sz-linen-overshirt','sz-rib-tank','ang-crop-tank','ang-crop-tank-black','sz-cargo-short','sz-cargo-short-cream','sz-sweat-short','sz-bucket-hat','sz-six-panel-cap','rfs-shield','ang-shades','sz-canvas-tote','rfs-run-cap','ang-denim-mini']},
+  items:['rfs-swim-short','rfs-sz-swim-short','sz-swim-short-black','sz-w-bikini','sz-towel','sz-w-crop-tank','sz-dad-cap','sz-camp-shirt','sz-linen-overshirt','sz-rib-tank','ang-crop-tank','ang-crop-tank-black','sz-cargo-short','sz-cargo-short-cream','sz-sweat-short','sz-bucket-hat','sz-six-panel-cap','rfs-shield','ang-shades','sz-canvas-tote','rfs-run-cap','ang-denim-mini']},
  {id:'pistola',kick:'Capsule',name:'Pistola',text:'The signature, and the pistol taken apart. A capsule within Son of God.',pic:'assets/sz/arches.webp',aim:'50% 30%',door:1,
   items:['sog-pistola-hoodie','sog-pistola-parts-ls','sog-pistola-parts-sog-ls','sog-pistola-ls','sog-pistola-ls-grey','sog-pistola-angel-ls','ang-pistola-ls','sog-pistola-work-pant','sog-pistola-balaclava']}];
 /* v4.27, 12/28, James: "we're just shopping, like, sportswear, not necessarily, like, a brand." The store is shopped by the kind of clothes. A section is
    a chosen group of the pieces that exist, like a scene; nothing is renamed or removed for it. Sports leads with the Silenzio sport pieces. */
 var isW=function(p){return p.line==='angel'||/-w-/.test(p.id)||/^ang-/.test(p.id)};
-var SPORT=['rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-gym-tank','rfs-sz-training-long-sleeve','rfs-sz-swim-short',
+var SPORT=['rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-gym-tank','rfs-sz-training-long-sleeve','rfs-sz-swim-short','sz-swim-short-black',
  'rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','ang-snow-set','ang-snow-set-black','sog-alpine-puffer','sog-balaclava','sz-sweat-short','sz-sweatpant','sz-zip-hoodie','sz-six-panel-cap'];
 var sportOf={};SPORT.forEach(function(i){sportOf[i]=1});
 SCENES.push(
@@ -288,6 +293,8 @@ function home(){
  var ang=ANGELX.map(function(i){return BY[i]}).filter(Boolean).map(function(p,n){
   return '<a class="'+(n?'':'hx-big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async">'+num(p)+'</span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
  var count=function(k){return PRODUCTS.filter(function(p){return p.line===k}).length};
+ // v4.28, his word: "on the store, we need to have, like, the top section with Silencio." The Club Issue pieces, in the order of the Silenzio site, each with its crown
+ var club=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean).map(function(p,n){return card(p,true,undefined,n<2)}).join('');
  // v4.27: the doors lead to kinds of clothes, not to brands
  var door=function(cls,href,pic,aim,no,small,name,text){return '<a class="hx-door rv '+cls+'" href="'+href+'"><img class="lz" src="'+pic+'" style="--aim:'+aim+'" alt="" loading="lazy" decoding="async">'+lno(no)+'<span class="in"><small>'+small+'</small><b>'+esc(name)+'</b><i>'+esc(text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>'};
  var doors=SCENES.filter(function(x){return x.sec}).map(function(x){return door('d-'+x.id,'#/scene/'+x.id,x.pic,x.aim,LNO[x.id],scenePieces(x).length+' pieces',x.name,x.text)}).join('')+
@@ -298,6 +305,7 @@ function home(){
  if(0)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO.pistola)+'<span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span>Drop 01. '+PRODUCTS.length+' pieces.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
+  (club?'<section class="sec hx-club"><div class="hx-head rv"><span class="kicker">Club Issue</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>What the club wears. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece, here and across the store.</p></div><div class="hx-rail">'+club+'</div><div class="btns"><a class="btn" href="#/'+LINES.sz.route+'">Shop Silenzio<em> '+count('sz')+' pieces</em></a></div></section>':'')+
   (ang?'<section class="sec hx-angel"><div class="hx-head rv"><span class="kicker">Women\u2019s</span><h2><span class="vh">Angel</span><i class="hx-sig" aria-hidden="true"></i></h2><p>A small run of pieces, designed with one woman in mind.</p></div><div class="hx-ang">'+ang+'</div><div class="btns"><a class="btn" href="#/scene/womens">Shop women\u2019s</a></div></section>':'')+
   '<section class="hx-scenes">'+shead('Shop the scene')+SCENES.filter(function(s){return !s.door}).map(sceneDoor).join('')+'</section>'+
   '<section class="sec hx-lines">'+shead('Shop by','#/shop','Shop all')+'<div class="hx-doors">'+doors+'</div><div class="hx-designs rv"><span>Designs</span>'+designs+'</div></section>'+
@@ -353,7 +361,7 @@ function playFilm(b){var s=b.closest('.film');if(!s)return;var k=s.getAttribute(
 var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-crest-hoodie-p','sog-dress-blues-varsity-p','sog-official-tee-cream-p','sog-outlaw-leather-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
 // 12/28 v4.15, his word on Rich Fit Sick: snow jackets, white camo, athletic wear, balaclavas and camo, and the house pattern lead; the pieces he did not want up front stay on the page under "Earlier pieces". Nothing is taken off.
 // 12/28 v4.16, his word: "all the stuff that's on the club issue obviously is in the store". v4.20, again: "Make sure all the things that are on the Silencio member stuff, all of that is in the store." The sixteen pieces on the Silenzio site's store page (v5.56), in its own order; they open the Silenzio line here.
-var CLUB_ISSUE=['sz-club-full-zip','rfs-sz-balaclava','rfs-sz-ski-gloves','sz-woven-leather-gloves','sz-driving-gloves','sz-lace-evening-gloves','sz-club-jacket','sz-club-hoodie','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-warm-up-tracksuit','sz-script-sweat-set','sz-w-block-letter-set','sz-cargo-pant','sz-letter-opener','sz-foulard','sz-beanie'];
+var CLUB_ISSUE=PRODUCTS.filter(function(p){return p.club}).sort(function(a,b){return a.club-b.club}).map(function(p){return p.id}); // v4.28: read from the shared record (brand/sync-pieces.py), no longer a list kept here by hand
 var RFS_LEAD=['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-balaclava','rfs-w-ridge-jacket','rfs-shell','rfs-sz-balaclava-woodland','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-training-long-sleeve','rfs-sz-gym-tank','rfs-compression-ls','rfs-w-bra','rfs-w-legging'];
 function linePage(k,catSlug){
  var ln=LINES[k],c=COPY[k],list=PRODUCTS.filter(function(p){return p.line===k||(k==='sz'&&CLUB_ISSUE.indexOf(p.id)>=0)}); // the Silenzio line also shows the Club Issue pieces that are filed under RFS (balaclava, ski gloves, the two tracksuits)
@@ -420,7 +428,7 @@ function product(id){
   '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/shop/all/'+slug(p.cat)+'" data-back>Back</a><span>/</span><a href="#/">Home</a><span>/</span><a href="#/shop">Shop all</a><span>/</span><a href="#/shop/all/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
   '<section class="pdp"><div class="gl"><div class="gal'+(figs.length===1?' one':'')+'">'+figs.join('')+'</div>'+(C.maker?'':'<p class="gnote">Pictures are design previews of Drop 01.</p>')+'</div>'+
   '<div class="info"><span class="kicker">Son of God'+(k==='sog'?'':' · '+esc(ln.name))+'</span><h1>'+esc(p.name)+'</h1>'+
-   '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span><span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
+   '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span>'+(p.club?'<span class="pclub">'+clb(p,1)+'Club Issue</span>':'')+'<span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
    (OPEN?'<p class="price" id="price">'+esc(priceLine(p,sel[id]))+'</p>':'')+
    '<p class="story">'+esc(p.story)+'</p>'+
    (twins.length?'<div class="twins"><span>Also in</span>'+twins.map(function(x){return '<a href="#/p/'+x.id+'"><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+' '+ni(x)+'</a>'}).join('')+'</div>':'')+

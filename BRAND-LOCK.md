@@ -70,3 +70,12 @@ James: "we need to have the full brand kit. For all the different brands." "comp
 - **The crown** appears in the kit only as the locked file, in its own gold. No line has a crown of its own.
 - **Open with James:** RFM08 (a photograph found in his RFS logo folder, read as "the eye image"; it shows a person, so it stays off the store until he says whose picture it is). The gold pistol (a photograph) and the parts drawing (looks like a page from a maker's manual) in the Pistola section carry a source caution. The Pistola name check is still open.
 - **To check later:** `assets/logo/paper-sog.svg` (a background tile used by `store.css`) draws a simple five-point crown over a shield; it is not the locked crown.
+
+## One brand, and one record for shared pieces (December 28, 2026, v4.27 and v4.28)
+
+His words, 6:38 to 6:49 PM: "I think we do that" (one brand, Son of God; Angel, Silenzio and the rest are designs on its pieces). "We're just shopping, like, sportswear, not necessarily, like, a brand." "I think we just kinda remove Rich Fit Sick altogether." "It's the Silencio website, but this is the Silencio store. It's an expansion on the store." "Like the club issue. They should have, like, a little marker. That way I know what's there. And they need to be synced. So if I edit the clothes on one, they update on the other."
+
+- This replaces the house-with-lines structure above. The store is Son of God, shopped by the kind of clothes. Rich Fit Sick is off the store (catalog.js `off`; nothing deleted).
+- The reference for the design, the styling and the branding of the whole store is the Silenzio Club Issue. Branding means the site (pages, backgrounds, menus, headers). The marks on a clothing piece are not changed for it.
+- **A shared piece is edited in ONE place:** the record `/mnt/project-files/silenzio/pieces.json`. It is private (it also holds held-back pieces and reference photos) and is never copied into this repo or the Silenzio repo. After an edit, both sites are written from it in the same pass. Here: `python3 brand/sync-pieces.py --write`, then `python3 brand/make-piece-pages.py --write`, then the version bump and push. Never edit the name, the details or the Club Issue place of a shared piece in catalog.js by hand: the next sync would undo it.
+- The Club Issue marker is the locked crown file (`assets/logo/sz/crown.webp`), top left of the picture, the item number top right. It is drawn from `club` in catalog.js.
