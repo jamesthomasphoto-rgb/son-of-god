@@ -240,8 +240,8 @@ function join(k,title,text){
 /* 12/28, James: the first page is the mark, a few rare women's pieces (Angel), big pictures of the life that each open the pieces that belong to them
    ("shop that"), then a door into every line of the house. Nothing is renamed or removed: a scene is only a chosen group of pieces that already exist. */
 var SCENES=[
- {id:'snow',kick:'Snow',name:'The Mountain',text:'Shells, puffers and wool for first lift and the cold walk home.',pic:'assets/sz/snow.webp',aim:'50% 60%',
-  items:['rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
+ {id:'snow',kick:'Snow',name:'The Mountain',text:'Shells, puffers and wool for first lift and the cold walk home.',pic:'assets/sz/snowrider.webp',aim:'58% 50%',
+  items:['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-w-ridge-jacket','rfs-shell','sog-alpine-puffer','ang-snow-set','ang-snow-set-black','rfs-sz-w-snow-set','rfs-sz-w-snow-set-black','rfs-sz-ski-gloves','rfs-balaclava','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-balaclava-woodland','sog-beanie','sz-beanie','sz-scarf','sog-thorn-thermal','rfs-tech-hoodie']},
  {id:'after-dark',kick:'The club',name:'After Dark',text:'For the table, the room and the drive back.',pic:'assets/sz/grandhall.webp',aim:'50% 40%',
   items:['sz-club-jacket','sog-sermon-coat','sog-outlaw-leather','sz-knit-polo','sog-cathedral-knit','sz-tonal-quarter-zip','sz-linen-overshirt','sog-dress-blues-varsity','ang-baby-tee-black','ang-shoulder-bag','ang-nameplate','sog-signet','sz-driving-gloves','sz-scarf','sz-club-raincoat','sz-letter-opener']},
  {id:'coast',kick:'Salt water',name:'The Coast',text:'Swim, linen and shade for the boat and the long lunch.',pic:'assets/sz/marina.webp',aim:'50% 60%',
@@ -269,7 +269,7 @@ function home(){
  var count=function(k){return PRODUCTS.filter(function(p){return p.line===k}).length};
  var doors=[['sz','assets/sz/clubdoor.webp','50% 30%','The line of the private members club, worn by its members and its crew.'],
   ['sog','assets/sz/battle.webp','60% 50%','The main line. Luxury streetwear in black, oxblood and gold.'],
-  ['rfs','assets/sz/alps.webp','50% 35%','Rich Fit Sick. Built for training, speed and snow.'],
+  ['rfs','assets/sz/snowrider.webp','58% 50%','Rich Fit Sick. Built for training, speed and snow.'],
   ['angel','assets/sz/ballroom.webp','50% 55%','The women\u2019s line. A small run, designed with one woman in mind.']].filter(function(x){return LINES[x[0]]}).map(function(x){
   return '<a class="hx-door rv d-'+x[0]+'" href="#/'+LINES[x[0]].route+'"><img class="lz" src="'+x[1]+'" style="--aim:'+x[2]+'" alt="" loading="lazy" decoding="async"><span class="in"><small>'+esc(LINES[x[0]].tag)+' \u00b7 '+count(x[0])+' pieces</small><b>'+esc(LINES[x[0]].name)+'</b><i>'+esc(x[3])+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>'}).join('');
  var ps=sceneOf('pistola');
@@ -303,9 +303,10 @@ function endTiles(n,k,items){ // items = the page shows these pieces only, so on
 }
 function closeRow(res,n,k,items){return res.replace('<!--end-->','')} // after everything on the page that needs a certain picture has taken it
 var COLS=4;
-function results(list,mixed,bannerLine,top){ // top = the listing opens the page, so its first row is asked for at once
+function results(list,mixed,bannerLine,top,sep){ // top = the listing opens the page, so its first row is asked for at once. sep = {at,label}: the list comes in its own order, with a divider before piece number at
  var out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<4)});
- list=photoFirst(list);out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<5)});
+ if(!sep)list=photoFirst(list);out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<5)});
+ if(sep&&sep.at>0&&sep.at<out.length)out.splice(sep.at,0,'<p class="gsep">'+esc(sep.label)+'</p>');
  if(0){
   var im=left(WIDE.banner[bannerLine]||[])[0]; // only a picture that does not stand on the page yet
   if(im)out.splice(8,0,'<div class="banner rv">'+pic(im,{sizes:'100vw',alt:LINES[bannerLine].name+' campaign'})+'<div class="in"><span class="q">'+esc(COPY[bannerLine].quote)+'</span></div></div>');
@@ -328,6 +329,8 @@ function playFilm(b){var s=b.closest('.film');if(!s)return;var k=s.getAttribute(
  v.onerror=function(){if(again||!window.fetch){done();return}again=true;fetch(url).then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(x){if(filmOff!==off)return;made=URL.createObjectURL(new Blob([x],{type:'video/mp4'}));v.src=made;var q=v.play();if(q&&q.catch)q.catch(function(){})}).catch(function(){if(filmOff===off)done()})};
  v.src=url;s.appendChild(v);s.classList.add('on');var q=v.play();if(q&&q.catch)q.catch(function(){});v.focus({preventScroll:true})}
 var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-crest-hoodie-p','sog-dress-blues-varsity-p','sog-official-tee-cream-p','sog-outlaw-leather-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
+// 12/28 v4.15, his word on Rich Fit Sick: snow jackets, white camo, athletic wear, balaclavas and camo, and the house pattern lead; the pieces he did not want up front stay on the page under "Earlier pieces". Nothing is taken off.
+var RFS_LEAD=['rfs-snow-jacket-camo','rfs-balaclava-camo','rfs-shell-camo','rfs-snow-jacket-rose','rfs-balaclava-rose','rfs-snow-jacket','rfs-balaclava','rfs-w-ridge-jacket','rfs-shell','rfs-sz-balaclava-woodland','rfs-sz-balaclava','rfs-sz-balaclava-oxblood','rfs-sz-balaclava-black-on-black','rfs-sz-ski-gloves','rfs-sz-warm-up-tracksuit','rfs-sz-warm-up-tracksuit-oxblood','rfs-sz-training-long-sleeve','rfs-sz-gym-tank','rfs-compression-ls','rfs-w-bra','rfs-w-legging'];
 function linePage(k,catSlug){
  var ln=LINES[k],c=COPY[k],list=PRODUCTS.filter(function(p){return p.line===k});
  var cats=CATS.filter(function(x){return list.some(function(p){return p.cat===x})});
@@ -335,9 +338,10 @@ function linePage(k,catSlug){
  var shown=cur?list.filter(function(p){return p.cat===cur}):list;
  
  var items=[{label:'All',n:list.length,href:'#/'+ln.route,on:!cur}].concat(cats.map(function(x){return{label:x,n:list.filter(function(p){return p.cat===x}).length,href:'#/'+ln.route+'/'+slug(x),on:x===cur}}));
- var res=results(shown,false,cur?'':k),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
+ var sep=null;if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
+ var res=results(shown,false,cur?'':k,0,sep),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
-  '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+BAND[k].map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join('')+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
+  '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
   '<section class="sec tight" id="pieces">'+shead(cur||'The pieces')+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
   '<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>'+
   join(k)};
