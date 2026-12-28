@@ -181,10 +181,13 @@ function head(kick,title,lede,tagName,cls){
 function tag(k){return '<span class="tag '+k+'">'+esc(LINES[k].name)+'</span>'}
 // view = 'alone' on a listing set to Product. Everywhere else (the first page, "Wear it with") a card shows the piece worn:
 // those pages carry no switch, so a choice made on a listing must not change them.
+// 12/28 v4.17, his word: every piece shows its item number, in the same corner of every picture, so he can name it out loud (NUMBERS.md)
+function num(p){return p&&p.no?'<span class="no">'+esc(p.no)+'</span>':''}
+function lno(t){return '<span class="no">'+t+'</span>'}
 function card(p,mixed,view,now){
  if(view!=='worn'&&CUT[p.id]){ // the piece alone on white; worn when the mouse stands on it
   var wn=own2(p)?pic(own2(p),{small:1,cls:'b'}):p.img[0]&&p.img[0]!==p.photo?pic(p.img[0],{small:1,cls:'b'}):''; // the other side on hover
-  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph cut"><img class="lz a" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt=""'+(now?'':' loading="lazy"')+' decoding="async">'+wn+(own(p)?'':'<span class="dd"><i>Design </i>drawing</span>')+(mixed?tag(p.line):'')+'</div>'+meta(p)+'</a>'}
+  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph cut"><img class="lz a" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt=""'+(now?'':' loading="lazy"')+' decoding="async">'+wn+(own(p)?'':'<span class="dd"><i>Design </i>drawing</span>')+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>'}
  var ln=LINES[p.line],ph=own(p),a=pic(p.img[0],{small:1,cls:'a',now:now}),b='',dd='',badge='<span class="dd '+p.line+'"><i>Design </i>drawing</span>'; // the name under the picture names the card, so its pictures stay silent
  if(view==='alone'&&(ph||(!a&&FLAT[p.id]))){ // the piece alone: its product photo (its drawing only if it has no picture at all); its other side on hover, else the worn picture
   if(ph!==p.img[0])b=own2(p)?pic(own2(p),{small:1,cls:'b'}):a.replace('class="lz a"','class="lz b"');
@@ -192,7 +195,7 @@ function card(p,mixed,view,now){
  else if(a)b=(ph&&ph!==p.img[0]&&pic(ph,{small:1,cls:'b'}))||(p.img[1]&&pic(p.img[1],{small:1,cls:'b'}))||''; // hover: the product photo, else the second picture
  else{a=flat(p,{small:1,cls:'a',alt:''});if(a)dd=badge}
  var none=a?'':'<span class="none"><span>'+esc(ln.name)+'</span><span>Picture coming</span></span>';
- return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+'</div>'+meta(p)+'</a>';
+ return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>';
 }
 function meta(p){return '<div class="meta"><h3>'+esc(p.name)+'</h3><p><i style="background:'+esc(p.colour[1])+'"></i>'+esc(p.colour[0])+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
@@ -203,7 +206,7 @@ var LIFE={sog:['sog-beanie-a','sog-bandana-a','sog-signet-p','sog-pistola-balacl
  rfs:['rfs-duffel-a','rfs-shield-a','rfs-run-cap-a','rfs-bottle-a'],
   sz:['sz-bowling-bag-p','sz-scarf-p','sz-bucket-hat-p','sz-six-panel-cap-p']};
 function strip(ids){return '<div class="strip">'+ids.filter(function(i){return HAVE[i]}).map(function(i){var p=BY[i.replace(/-[ap]$/,'')]||BY[WEARS[i]];
- return '<a href="'+(p?'#/p/'+p.id:'#/lookbook/'+LINES[lineOf(i)].route)+'">'+pic(i,{small:1})+'<span>'+esc(p?p.name:CAP[i]||'Lookbook')+'</span></a>'}).join('')+'</div>'}
+ return '<a href="'+(p?'#/p/'+p.id:'#/lookbook/'+LINES[lineOf(i)].route)+'">'+pic(i,{small:1})+num(p)+'<span>'+esc(p?p.name:CAP[i]||'Lookbook')+'</span></a>'}).join('')+'</div>'}
 function shead(t,href,more){return '<div class="shd"><h2>'+esc(t)+'</h2>'+(href?'<a href="'+href+'">'+esc(more)+' <span aria-hidden="true">&#8594;</span></a>':'')+'</div>'}
 function look(id,href){
  if(!HAVE[id])return '';
@@ -250,8 +253,9 @@ var SCENES=[
   items:['sog-pistola-hoodie','sog-pistola-parts-ls','sog-pistola-parts-sog-ls','sog-pistola-ls','sog-pistola-ls-grey','sog-pistola-angel-ls','ang-pistola-ls','sog-pistola-work-pant','sog-pistola-balaclava']}];
 function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i];return null}
 function scenePieces(s){return s.items.map(function(i){return BY[i]}).filter(Boolean)}
+var LNO={snow:'L01','after-dark':'L02',coast:'L03',pistola:'L04',sz:'L05',sog:'L06',rfs:'L07',angel:'L08'};
 function sceneDoor(s){var n=scenePieces(s).length;
- return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async"><span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
+ return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO[s.id]||'')+'<span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
 function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePieces(s),others=SCENES.filter(function(x){return x!==s&&!x.door});
  return {key:'scene:'+id,theme:'sog',title:s.name,html:
   '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async"><div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>'+
@@ -265,15 +269,15 @@ function home(){
  var pick=FRONT.map(function(i){return BY[i]}).filter(Boolean);pick.forEach(function(p){seen[p.id]=1});
  // the rare ones first: a few Angel pieces, shown large
  var ang=ANGELX.map(function(i){return BY[i]}).filter(Boolean).map(function(p,n){
-  return '<a class="'+(n?'':'hx-big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async"></span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
+  return '<a class="'+(n?'':'hx-big ')+'rv" href="#/p/'+p.id+'"><span class="ph cut"><img class="lz" src="assets/cut/'+p.id+'.webp" width="900" height="1125" alt="" '+(n?'loading="lazy" ':'')+'decoding="async">'+num(p)+'</span><span class="cap"><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span></a>'}).join('');
  var count=function(k){return PRODUCTS.filter(function(p){return p.line===k}).length};
  var doors=[['sz','assets/sz/clubdoor.webp','50% 30%','The line of the private members club, worn by its members and its crew.'],
   ['sog','assets/sz/battle.webp','60% 50%','The main line. Luxury streetwear in black, oxblood and gold.'],
   ['rfs','assets/sz/snowrider.webp','58% 50%','Rich Fit Sick. Built for training, speed and snow.'],
   ['angel','assets/sz/ballroom.webp','50% 55%','The women\u2019s line. A small run, designed with one woman in mind.']].filter(function(x){return LINES[x[0]]}).map(function(x){
-  return '<a class="hx-door rv d-'+x[0]+'" href="#/'+LINES[x[0]].route+'"><img class="lz" src="'+x[1]+'" style="--aim:'+x[2]+'" alt="" loading="lazy" decoding="async"><span class="in"><small>'+esc(LINES[x[0]].tag)+' \u00b7 '+count(x[0])+' pieces</small><b>'+esc(LINES[x[0]].name)+'</b><i>'+esc(x[3])+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>'}).join('');
+  return '<a class="hx-door rv d-'+x[0]+'" href="#/'+LINES[x[0]].route+'"><img class="lz" src="'+x[1]+'" style="--aim:'+x[2]+'" alt="" loading="lazy" decoding="async">'+lno(LNO[x[0]])+'<span class="in"><small>'+esc(LINES[x[0]].tag)+' \u00b7 '+count(x[0])+' pieces</small><b>'+esc(LINES[x[0]].name)+'</b><i>'+esc(x[3])+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>'}).join('');
  var ps=sceneOf('pistola');
- if(ps&&scenePieces(ps).length)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async"><span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
+ if(ps&&scenePieces(ps).length)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO.pistola)+'<span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span>Drop 01. '+PRODUCTS.length+' pieces across the lines of one house.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
   (ang?'<section class="sec hx-angel"><div class="hx-head rv"><span class="kicker">Angel \u00b7 Women\u2019s</span><h2><span class="vh">Angel</span><i class="hx-sig" aria-hidden="true"></i></h2><p>A small run of pieces, designed with one woman in mind.</p></div><div class="hx-ang">'+ang+'</div><div class="btns"><a class="btn" href="#/angel">Shop Angel</a></div></section>':'')+
@@ -398,7 +402,7 @@ function product(id){
   '<nav class="crumbs" aria-label="You are here"><a href="#/">Home</a><span>/</span><a href="#/'+ln.route+'">'+esc(ln.name)+'</a><span>/</span><a href="#/'+ln.route+'/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
   '<section class="pdp"><div class="gl"><div class="gal'+(figs.length===1?' one':'')+'">'+figs.join('')+'</div>'+(C.maker?'':'<p class="gnote">Pictures are design previews of Drop 01.</p>')+'</div>'+
   '<div class="info"><span class="kicker">'+esc(ln.name)+' · '+esc(ln.tag)+'</span><h1>'+esc(p.name)+'</h1>'+
-   '<div class="row"><span class="code">'+esc(p.code)+'</span><span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
+   '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+esc(p.code)+'</span><span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
    (OPEN?'<p class="price" id="price">'+esc(priceLine(p,sel[id]))+'</p>':'')+
    '<p class="story">'+esc(p.story)+'</p>'+
    (twins.length?'<div class="twins"><span>Also in</span>'+twins.map(function(x){return '<a href="#/p/'+x.id+'"><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+'</a>'}).join('')+'</div>':'')+

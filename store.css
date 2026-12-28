@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script.webp) center calc(50% + 16px)/210px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.16"}
+body.t-store .legal.note:after{content:" · v4.17"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/452;background:url(assets/logo/sz/crown.webp) center top/27% auto no-repeat,url(assets/logo/sz/sog-script.webp) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1379,3 +1379,9 @@ body.t-store .trio.rfs h1{width:min(62vw,340px);aspect-ratio:1200/597;background
 body.t-store .trio.rfs .in p{flex:none;max-width:36ch;margin:0}
 body.t-store .hx-door.d-rfs b{display:block;width:min(46vw,190px);aspect-ratio:1200/597;font-size:0;line-height:0;color:transparent;background:url(assets/logo/sz/rfs-orbit-gold.webp) left center/contain no-repeat}
 body.t-store .grid .gsep{grid-column:1/-1;margin:34px 0 4px;padding-top:22px;border-top:1px solid rgba(201,165,106,.28);font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:#c9a56a}
+
+/* ===== 12/28 v4.17 ITEM NUMBERS. His word: "all of these need to have item numbers, so I can talk to you about the item numbers." Every piece carries its number in the top right corner of its picture, on every list and on its own page; the pictures that open a group carry an L number. The list is NUMBERS.md. */
+body.t-store .no{position:absolute;top:10px;right:10px;z-index:4;padding:5px 8px 4px 9px;border:1px solid rgba(201,165,106,.6);border-radius:999px;background:rgba(14,11,11,.82);color:#d6b377;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-indent:0;text-transform:none;white-space:nowrap;pointer-events:none}
+body.t-store .hx-scene .no,body.t-store .hx-door .no{top:14px;right:14px}
+body.t-store .hx-ang a .ph{position:relative}
+body.t-store .code .pno{display:inline-block;margin-right:10px;padding:4px 8px 3px 9px;border:1px solid rgba(201,165,106,.6);border-radius:999px;color:#d6b377;font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em}

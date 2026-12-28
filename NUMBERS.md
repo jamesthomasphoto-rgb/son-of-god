@@ -1,0 +1,157 @@
+# Item numbers of the Son of God store
+
+Locked 12/28/2026 (store v4.17). His word: "all of these need to have item numbers, so I can talk to you about the item numbers."
+
+**Rules**
+- One number, one piece. A number never moves to another piece and is never reused, also when a piece leaves the store.
+- A piece that is also on the Silenzio site or in its full store keeps the Silenzio number here (W, U, S, G and a number), so "W35" means the same piece in both places. The Silenzio list is the master for those numbers.
+- A piece that is only in this store has a two-letter line prefix and a number: SG = Son of God, AN = Angel, RF = Rich Fit Sick, SZ = Silenzio line pieces that have no Silenzio number yet. New pieces take the next free number of their line.
+- Pictures that open a group of pieces have L numbers: L01 The Mountain, L02 After Dark, L03 The Coast, L04 Pistola, L05 Silenzio door, L06 Son of God door, L07 Rich Fit Sick door, L08 Angel door.
+- The number is the field `no` of each piece in `catalog.js`. It is not made by `catalog.py` yet: a rebuild of the catalog must carry this list over (match by `id`).
+
+| No. | Piece | Colour | Line | Style code | id |
+|---|---|---|---|---|---|
+| G07 | Letter Opener | Gold and steel | Silenzio | SZ-AC-012 | `sz-letter-opener` |
+| S01 | Members Tee | Black | Silenzio | SZ-TE-003 | `sz-members-tee` |
+| S02 | Script Tee | Ivory | Silenzio | SZ-TE-002 | `sz-script-tee` |
+| S03 | Crest Tee | Oxblood | Silenzio | SZ-TE-004 | `sz-crest-tee` |
+| S04 | Spine Long Sleeve | Black | Silenzio | SZ-LS-001 | `sz-spine-long-sleeve` |
+| S05 | Rugby Shirt | Oxblood | Silenzio | SZ-TE-005 | `sz-rugby-shirt` |
+| S06 | Knit Polo | Black | Silenzio | SZ-TE-006 | `sz-knit-polo` |
+| S07 | Six Panel Cap | Black | Silenzio | SZ-AC-013 | `sz-six-panel-cap` |
+| S08 | Canvas Tote | Ivory | Silenzio | SZ-AC-008 | `sz-canvas-tote` |
+| S09 | Sweat Short | Black | Silenzio | SZ-SH-004 | `sz-sweat-short` |
+| S11 | Women’s Baby Tee | Ivory and black | Silenzio | SZ-TE-001 | `sz-w-baby-tee` |
+| S12 | Women’s Pleated Skirt | Black and ivory | Silenzio | SZ-SK-001 | `sz-w-pleated-skirt` |
+| S13 | Garage Shirt | Oxblood | Silenzio | SZ-SR-001 | `sz-garage-shirt` |
+| S15 | Bowling Bag | Black and oxblood | Silenzio | SZ-AC-007 | `sz-bowling-bag` |
+| SZ01 | Cargo Short, oxblood | Oxblood | Silenzio | SZ-SH-005 | `sz-cargo-short-oxblood` |
+| SZ02 | Cargo Short, cream | Cream | Silenzio | SZ-SH-006 | `sz-cargo-short-cream` |
+| SZ03 | Cargo Short, heather gray | Heather gray | Silenzio | SZ-SH-007 | `sz-cargo-short-heather` |
+| SZ04 | Cargo Pant, woodland camo | Woodland camo | Silenzio | SZ-PT-007 | `sz-cargo-pant-woodland` |
+| SZ05 | Woodland Hoodie | Woodland camo | Silenzio | SZ-HD-005 | `sz-woodland-hoodie` |
+| SZ06 | Woodland Zip Jacket | Woodland camo | Silenzio | SZ-JK-004 | `sz-woodland-zip-jacket` |
+| SZ07 | Club Raincoat | Black and oxblood | Silenzio | SZ-JK-005 | `sz-club-raincoat` |
+| U01 | Camp Shirt | Ivory | Silenzio | SZ-SR-002 | `sz-camp-shirt` |
+| U02 | Linen Overshirt | Black | Silenzio | SZ-JK-003 | `sz-linen-overshirt` |
+| U04 | Rib Tank | Ivory | Silenzio | SZ-TK-002 | `sz-rib-tank` |
+| U05 | Bucket Hat | Black | Silenzio | SZ-AC-014 | `sz-bucket-hat` |
+| U09 | Cargo Short | Black | Silenzio | SZ-SH-003 | `sz-cargo-short` |
+| U11 | Women’s Bikini | Oxblood and black | Silenzio | SZ-SW-002 | `sz-w-bikini` |
+| U15 | Woodland Long Cargo Short | Woodland camo | Silenzio | SZ-SH-001 | `sz-woodland-long-cargo-short` |
+| W01 | Club Hoodie | Black | Silenzio | SZ-HD-001 | `sz-club-hoodie` |
+| W02 | Zip Hoodie | Ivory | Silenzio | SZ-HD-002 | `sz-zip-hoodie` |
+| W03 | Script Crewneck | Oxblood | Silenzio | SZ-SW-001 | `sz-script-crewneck` |
+| W04 | Tonal Quarter Zip | Black on black | Silenzio | SZ-HD-004 | `sz-tonal-quarter-zip` |
+| W05 | Club Jacket | Black | Silenzio | SZ-JK-001 | `sz-club-jacket` |
+| W06 | Sweatpant | Black | Silenzio | SZ-PT-003 | `sz-sweatpant` |
+| W07 | Beanie | Black and oxblood | Silenzio | SZ-AC-002 | `sz-beanie` |
+| W08 | Scarf | Oxblood | Silenzio | SZ-AC-006 | `sz-scarf` |
+| W09 | Women’s Baggy Sweat Set | Ivory | Silenzio | SZ-DS-003 | `sz-w-baggy-sweat-set` |
+| W10 | Women’s Snow Set | Ivory | Silenzio | RFS-DS-003 | `rfs-sz-w-snow-set` |
+| W11 | Cargo Pant | Black | Silenzio | SZ-PT-001 | `sz-cargo-pant` |
+| W13 | Script Sweat Set | Black | Silenzio | SZ-DS-001 | `sz-script-sweat-set` |
+| W14 | Script Sweat Set, ivory | Ivory | Silenzio | SZ-DS-004 | `sz-script-sweat-set-ivory` |
+| W16 | Women’s Snow Set, black | Black | Silenzio | RFS-DS-004 | `rfs-sz-w-snow-set-black` |
+| W17 | Raised Script Hoodie | Washed black | Silenzio | SZ-HD-003 | `sz-raised-script-hoodie` |
+| W18 | Nylon Field Jacket | Black on black | Silenzio | SZ-JK-002 | `sz-nylon-field-jacket` |
+| W19 | Women’s Block Letter Set | Black | Silenzio | SZ-DS-002 | `sz-w-block-letter-set` |
+| W25 | Driving Gloves | Oxblood | Silenzio | SZ-AC-001 | `sz-driving-gloves` |
+| W26 | Lace Evening Gloves | Black | Silenzio | SZ-AC-015 | `sz-lace-evening-gloves` |
+| W28 | Woodland Cargo Pant | Woodland camo | Silenzio | SZ-PT-002 | `sz-woodland-cargo-pant` |
+| W35 | Club Full Zip | Black | Silenzio | SZ-HD-006 | `sz-club-full-zip` |
+| AN01 | Angel Baby Tee | White and cherry | Angel | ANG-TE-001 | `ang-baby-tee-white` |
+| AN02 | Rhinestone Baby Tee | Black | Angel | ANG-TE-002 | `ang-baby-tee-black` |
+| AN03 | Angel Ringer | White and oxblood | Angel | ANG-TE-003 | `ang-heaven-ringer` |
+| AN04 | Halo Rib Tank | White | Angel | ANG-TE-004 | `ang-rib-tank` |
+| AN05 | Velour Track Jacket | Baby pink | Angel | ANG-JK-001 | `ang-velour-jacket` |
+| AN06 | Velour Track Pant | Baby pink | Angel | ANG-PT-001 | `ang-velour-pant` |
+| AN07 | Wings Zip Hoodie | Heather gray | Angel | ANG-HD-001 | `ang-wings-zip` |
+| AN08 | Angel Sweat Hoodie | Heather gray | Angel | ANG-HD-002 | `ang-sweat-hoodie` |
+| AN09 | Angel Sweatpant | Heather gray | Angel | ANG-PT-002 | `ang-sweatpant` |
+| AN10 | Cloud Hoodie | Baby blue | Angel | ANG-HD-003 | `ang-cloud-hoodie` |
+| AN11 | Cloud Flare Pant | Snow white | Angel | ANG-PT-003 | `ang-cloud-flare` |
+| AN12 | Angel Racing Jacket | Cherry, white and black | Angel | ANG-JK-002 | `ang-racing-jacket` |
+| AN13 | Low-Rise Denim Mini | Light wash | Angel | ANG-SK-001 | `ang-denim-mini` |
+| AN14 | Wing Pocket Flare Jean | Vintage blue | Angel | ANG-DN-001 | `ang-flare-jean` |
+| AN15 | Pistola Long Sleeve | Black | Angel | ANG-LS-001 | `ang-pistola-ls` |
+| AN16 | Halo Cardigan | Cream | Angel | ANG-KN-001 | `ang-halo-cardigan` |
+| AN17 | Angel Nameplate Necklace | Gold | Angel | ANG-AC-003 | `ang-nameplate` |
+| AN18 | Wing Shoulder Bag | Black | Angel | ANG-AC-004 | `ang-shoulder-bag` |
+| AN19 | Halo Shades | Rose tint | Angel | ANG-AC-005 | `ang-shades` |
+| AN20 | Sweetheart Crew | White and cherry | Angel | ANG-CR-001 | `ang-sweetheart-crew` |
+| AN21 | Sweetheart Sweatpant | White and cherry | Angel | ANG-PT-004 | `ang-sweetheart-pant` |
+| AN22 | Angel Crop Tank, pearl | Pearl | Angel | ANG-TK-001 | `ang-crop-tank` |
+| AN23 | Angel Snow Set, pearl | Pearl | Angel | ANG-DS-001 | `ang-snow-set` |
+| AN24 | Angel Crop Tank, black | Black | Angel | ANG-TK-002 | `ang-crop-tank-black` |
+| AN25 | Angel Snow Set, black | Black | Angel | ANG-DS-002 | `ang-snow-set-black` |
+| RF01 | Pump Cover Tee | Washed graphite | Rich Fit Sick | RFS-TE-001 | `rfs-pump-tee` |
+| RF02 | Velocity Compression Long Sleeve | Black | Rich Fit Sick | RFS-LS-001 | `rfs-compression-ls` |
+| RF03 | Iron Stringer | White | Rich Fit Sick | RFS-TK-001 | `rfs-stringer` |
+| RF04 | Sprint Short 5" | Black | Rich Fit Sick | RFS-SH-001 | `rfs-training-short` |
+| RF05 | Chrome Track Jacket | Liquid silver and black | Rich Fit Sick | RFS-JK-001 | `rfs-track-jacket` |
+| RF06 | Grand Prix Jersey | Black, white and infrared | Rich Fit Sick | RFS-LS-002 | `rfs-moto-jersey` |
+| RF07 | Summit Shell | Ice gray | Rich Fit Sick | RFS-JK-002 | `rfs-shell` |
+| RF08 | Tech Pant | Black | Rich Fit Sick | RFS-PT-001 | `rfs-tech-jogger` |
+| RF09 | Star Tech Hoodie | Black | Rich Fit Sick | RFS-HD-001 | `rfs-tech-hoodie` |
+| RF10 | Offshore Swim Short | Infrared | Rich Fit Sick | RFS-SW-001 | `rfs-swim-short` |
+| RF11 | Velocity Sports Bra | Black | Rich Fit Sick | RFS-WB-001 | `rfs-w-bra` |
+| RF12 | Velocity Legging | Black | Rich Fit Sick | RFS-WL-001 | `rfs-w-legging` |
+| RF13 | Whiteout Snow Jacket | White | Rich Fit Sick | RFS-JK-003 | `rfs-snow-jacket` |
+| RF14 | Mirage Shield | Chrome | Rich Fit Sick | RFS-AC-001 | `rfs-shield` |
+| RF15 | Whiteout Balaclava | White | Rich Fit Sick | RFS-AC-002 | `rfs-balaclava` |
+| RF16 | Session Duffel | Black | Rich Fit Sick | RFS-AC-003 | `rfs-duffel` |
+| RF17 | Run Cap | White | Rich Fit Sick | RFS-AC-004 | `rfs-run-cap` |
+| RF18 | Steel Bottle 1L | Brushed steel | Rich Fit Sick | RFS-AC-005 | `rfs-bottle` |
+| RF19 | Block Crew | Ice white | Rich Fit Sick | RFS-HD-003 | `rfs-w-block-crew` |
+| RF20 | Rich Script Hoodie | Carbon black | Rich Fit Sick | RFS-HD-004 | `rfs-rich-hoodie` |
+| RF21 | Ridge Puffer | Ice white | Rich Fit Sick | RFS-JK-005 | `rfs-w-ridge-jacket` |
+| RF22 | Whiteout Snow Jacket, snow camo | Snow camo | Rich Fit Sick | RFS-JK-006 | `rfs-snow-jacket-camo` |
+| RF23 | Whiteout Balaclava, snow camo | Snow camo | Rich Fit Sick | RFS-AC-014 | `rfs-balaclava-camo` |
+| RF24 | Summit Shell, snow camo | Snow camo | Rich Fit Sick | RFS-JK-007 | `rfs-shell-camo` |
+| RF25 | Whiteout Snow Jacket, crown and rose | Bone, crown and rose | Rich Fit Sick | RFS-JK-008 | `rfs-snow-jacket-rose` |
+| RF26 | Whiteout Balaclava, crown and rose | Bone, crown and rose | Rich Fit Sick | RFS-AC-015 | `rfs-balaclava-rose` |
+| S10 | Gym Tank | Black | Rich Fit Sick | RFS-TK-002 | `rfs-sz-gym-tank` |
+| S14 | Training Long Sleeve | Black | Rich Fit Sick | RFS-LS-003 | `rfs-sz-training-long-sleeve` |
+| U03 | Swim Short | Oxblood | Rich Fit Sick | RFS-SH-003 | `rfs-sz-swim-short` |
+| W12 | Warm-Up Tracksuit | Black | Rich Fit Sick | RFS-DS-002 | `rfs-sz-warm-up-tracksuit` |
+| W15 | Warm-Up Tracksuit, oxblood | Oxblood | Rich Fit Sick | RFS-DS-001 | `rfs-sz-warm-up-tracksuit-oxblood` |
+| W24 | Ski Gloves | Black | Rich Fit Sick | RFS-AC-010 | `rfs-sz-ski-gloves` |
+| W27 | Balaclava | Black and oxblood | Rich Fit Sick | RFS-AC-009 | `rfs-sz-balaclava` |
+| W29 | Balaclava, oxblood | Oxblood and black | Rich Fit Sick | RFS-AC-011 | `rfs-sz-balaclava-oxblood` |
+| W30 | Balaclava, black on black | Black | Rich Fit Sick | RFS-AC-012 | `rfs-sz-balaclava-black-on-black` |
+| W32 | Balaclava, woodland | Woodland camo and black | Rich Fit Sick | RFS-AC-013 | `rfs-sz-balaclava-woodland` |
+| SG01 | Official Hoodie | Washed black | Son of God | SOG-HD-001 | `sog-official-hoodie` |
+| SG02 | Crest Hoodie | Oxblood | Son of God | SOG-HD-002 | `sog-crest-hoodie` |
+| SG03 | Chapel Zip Hoodie | Stone gray | Son of God | SOG-HD-003 | `sog-chapel-zip` |
+| SG04 | Script Hoodie | Black | Son of God | SOG-HD-004 | `sog-script-hoodie` |
+| SG05 | Official Tee | Black | Son of God | SOG-TE-001 | `sog-official-tee-black` |
+| SG06 | Official Tee | Cream | Son of God | SOG-TE-002 | `sog-official-tee-cream` |
+| SG07 | Outlaw Tee | Washed black | Son of God | SOG-TE-003 | `sog-outlaw-tee` |
+| SG08 | House Crest Tee | Bone | Son of God | SOG-TE-004 | `sog-crest-tee` |
+| SG09 | Thorn Cross Long Sleeve | Black | Son of God | SOG-LS-001 | `sog-thorn-cross-ls` |
+| SG10 | Thorn Thermal | Bone | Son of God | SOG-LS-002 | `sog-thorn-thermal` |
+| SG11 | Dress Blues Varsity | Midnight navy and cream | Son of God | SOG-JK-001 | `sog-dress-blues-varsity` |
+| SG12 | Outlaw Leather Jacket | Black | Son of God | SOG-JK-002 | `sog-outlaw-leather` |
+| SG13 | Vow Denim Jacket | Washed black denim | Son of God | SOG-JK-003 | `sog-vow-denim` |
+| SG14 | Sermon Coat | Black | Son of God | SOG-CT-001 | `sog-sermon-coat` |
+| SG15 | Alpine Puffer | Matte black | Son of God | SOG-JK-004 | `sog-alpine-puffer` |
+| SG16 | Cathedral Knit | Oxblood | Son of God | SOG-KN-001 | `sog-cathedral-knit` |
+| SG17 | Script Crewneck | Oxblood | Son of God | SOG-KN-002 | `sog-script-crew` |
+| SG18 | Official Sweatpant | Washed black | Son of God | SOG-PT-001 | `sog-official-sweatpant` |
+| SG19 | Script Sweatpant | Black | Son of God | SOG-PT-003 | `sog-script-sweatpant` |
+| SG20 | Pistola Work Pant | Black canvas | Son of God | SOG-PT-002 | `sog-pistola-work-pant` |
+| SG21 | Pistola Angel Long Sleeve | Washed black | Son of God | SOG-PS-001 | `sog-pistola-angel-ls` |
+| SG22 | Pistola Long Sleeve | Washed black | Son of God | SOG-PS-002 | `sog-pistola-ls` |
+| SG23 | Pistola Long Sleeve, Gray | Washed heather gray | Son of God | SOG-PS-003 | `sog-pistola-ls-grey` |
+| SG24 | Pistola Hoodie | Washed heather gray | Son of God | SOG-PS-004 | `sog-pistola-hoodie` |
+| SG25 | Pistola Parts Long Sleeve | Washed heather gray | Son of God | SOG-PS-005 | `sog-pistola-parts-ls` |
+| SG26 | Parts Long Sleeve, Signature | Washed heather gray | Son of God | SOG-PS-006 | `sog-pistola-parts-sog-ls` |
+| SG27 | Pistola Balaclava | Black | Son of God | SOG-PS-007 | `sog-pistola-balaclava` |
+| SG28 | Chapel Beanie | Oxblood | Son of God | SOG-AC-002 | `sog-beanie` |
+| SG29 | Rider Balaclava | Black | Son of God | SOG-AC-003 | `sog-balaclava` |
+| SG30 | House Bandana | Oxblood and gold | Son of God | SOG-AC-004 | `sog-bandana` |
+| SG31 | House Signet Ring | Gold | Son of God | SOG-AC-006 | `sog-signet` |
+| SG32 | Wilderness Cargo | Woodland camo | Son of God | SOG-PT-005 | `sog-wilderness-cargo` |
+| SG33 | Wilderness Hoodie | Woodland camo | Son of God | SOG-HD-005 | `sog-wilderness-hoodie` |
+| SG34 | Wilderness Long Short | Woodland camo | Son of God | SOG-SH-002 | `sog-wilderness-short` |
