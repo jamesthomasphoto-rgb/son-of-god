@@ -294,3 +294,7 @@ name or piece changed. The "small things" row is off the line pages.
 - Every Angel piece stands on the same gray plate as the Silenzio pieces (brand/gray-angel.py; the earlier pictures are in assets/img/backup-2026-12-29).
 - The first page: the Son of God mark, one quiet line, then the pieces. Kinds: Full Sets, Hoodies, Jackets, Bottoms, Tops, Hats and gloves, Accessories (no Women's heading).
 - A grouped card shows its colour dots and every number on one line. RFS is out of the page title and the share title.
+
+## v4.46 (December 28, 2026, evening)
+- U09 Cargo Short redone from one heavy master (his words: "These need to look more like the Pro Club. Cargo shorts." "they should have the little logo on one of the pockets."): black U09, oxblood SZ01, cream SZ02, heather gray SZ03, one item, four colors. Small locked crown on the wearer's left pocket flap: gold on black, oxblood and cream, oxblood on heather. Tool: brand/make-cargo-shorts-v2.py. Earlier pictures kept in assets/img/backup-2026-12-29/.
+- Piece pages: the trail reads Back / All pieces. Page description reads "Silenzio and Angel, in one look."

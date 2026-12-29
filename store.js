@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.45';
+var VERSION='4.46';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -461,7 +461,7 @@ function product(id){
  var twins=GRP[id]?[]:others.filter(function(x){return x.name===p.name}),mates=(p.mates||[]).map(function(i){return BY[i]}).filter(function(x){return x&&x.id!==id});
  var inc=(P.colls||[]).filter(function(c){return c.items.indexOf(id)>-1}),wash=P.careText?P.careText(p):'',before=seenBefore(id).filter(function(x){return x.line===k&&pick.indexOf(x)<0&&half.indexOf(x)<0});
  return {key:'p:'+id,theme:k,title:p.name+', '+p.colour[0],html:
-  '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/shop/all/'+slug(p.cat)+'" data-back>Back</a><span>/</span><a href="#/">Home</a><span>/</span><a href="#/shop">Shop all</a><span>/</span><a href="#/shop/all/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
+  '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/" data-back>Back</a><span>/</span><a href="#/">All pieces</a></nav>'+
   '<section class="pdp"><div class="gl"><div class="gal'+(figs.length===1?' one':'')+'">'+figs.join('')+'</div>'+(C.maker?'':'<p class="gnote">Pictures are design previews of Drop 01.</p>')+'</div>'+
   '<div class="info"><span class="kicker">Son of God'+(k==='sog'?'':' · '+esc(ln.name))+'</span><h1>'+esc(p.name)+'</h1>'+
    '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span>'+(p.club?'<span class="pclub">'+clb(p,1)+'Club Issue</span>':'')+(p.unisex?'<span class="pclub">Unisex</span>':'')+'<span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
