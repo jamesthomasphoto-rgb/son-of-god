@@ -258,3 +258,8 @@ name or piece changed. The "small things" row is off the line pages.
 - Off the store on Jay's word (December 28 call, 7:59 PM), nothing deleted, numbers not reused: SG13, SG16, SG17, SG18, SG20,
   SG21, SG22 with SG23, SG24, and the camo pieces SG32, SG33, SG34, SZ04, W28, U15. W32, the camo balaclava, stays.
 - The Sports page opens straight on its pieces, without the picture. Collections left with no piece are out of view.
+
+## v4.40 (December 29, 2026)
+
+- SZ07 Club Raincoat off the store on Jay's word (December 28 call, 8:00 PM). A new athletic jacket takes its place under a new number once its picture passes.
+- W19 is locked as it looks now (his words: "I love W19.").
