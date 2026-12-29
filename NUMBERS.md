@@ -238,3 +238,10 @@ name or piece changed. The "small things" row is off the line pages.
   the crown and rose come from the locked pattern tile).
 - Off the store on Jay's word (December 28 call, 7:43 to 7:44 PM), nothing deleted, numbers not reused: W17, U02, SZ06, W03,
   SZ05 (heard as "SC05").
+
+## v4.37 (December 29, 2026): W14 back to its earlier picture, version note fixed
+
+- The ivory W14 made from W13 in v4.36 did not pass the look check (ragged outline, washed-out folds, the back crown was not
+  the locked crown). W14 shows its earlier picture on the W35 gray again and stands as its own item until the redo passes.
+- The small version note in the footer had stayed at v4.34 in v4.35 and v4.36 (the CSS part of v4.35 was not applied). It is
+  right again, and the gray card placeholder of v4.35 is in.
