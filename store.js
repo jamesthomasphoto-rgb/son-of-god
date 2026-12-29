@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.44';
+var VERSION='4.45';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -230,7 +230,7 @@ function card(p,mixed,view,now){
  var none=a?'':'<span class="none"><span>'+esc(ln.name)+'</span><span>Picture coming</span></span>';
  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>';
 }
-function meta(p){return '<div class="meta"><h3>'+esc(GRP[p.id]?p.name.replace(/,.*$/,''):p.name)+'</h3><p>'+(GRP[p.id]||[p.id]).map(function(i){return '<i style="background:'+esc(BY[i].colour[1])+'"></i>'}).join('')+esc(GRP[p.id]?GRP[p.id].length+' colours \u00b7 '+GRP[p.id].map(function(i){return BY[i].no}).join(' / '):p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
+function meta(p){return '<div class="meta"><h3>'+esc(GRP[p.id]?p.name.replace(/,.*$/,''):p.name)+'</h3><p>'+(GRP[p.id]||[p.id]).map(function(i){return '<i style="background:'+esc(BY[i].colour[1])+'"></i>'}).join('')+(GRP[p.id]?'<span class="nos">'+esc(GRP[p.id].map(function(i){return BY[i].no}).join(' \u00b7 '))+'</span>':esc(p.colour[0]))+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
 function photoFirst(l){return l.filter(own).concat(l.filter(function(p){return !own(p)}))}
 // pictures of the life without a posed face in them: from behind, hands, helmets, the thing itself
@@ -333,7 +333,7 @@ function home(){
  var others=designs.replace(/<a href="#\/silenzio">.*?<\/a>/,'')+'<a href="#/shop">Shop all<em>'+PRODUCTS.length+'</em></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home short" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span></p></div></section>'+
-  '<section class="sec hx-club" id="pieces"><div class="hx-head rv"><span class="kicker">The store</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>'+PRODUCTS.length+' pieces, Silenzio and Angel. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece.</p></div>'+
+  '<section class="sec hx-club" id="pieces"><h2 class="vh">Every piece</h2><p class="hx-line rv">'+PRODUCTS.length+' pieces \u00b7 Silenzio and Angel \u00b7 <span class="clbk">'+clb({club:1},1)+'</span>Club Issue</p>'+ // v4.45: one quiet line, so the clothes show on the first screen
    bk.seps.map(function(x,i){return '<h3 class="hx-kind" id="k-'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></h3>'+grid(bk.list.slice(x.at,x.at+x.n),i===0)}).join('')+'</section>'+
   join('')};
 }
@@ -358,11 +358,10 @@ function endTiles(n,k,items){ // items = the page shows these pieces only, so on
 function closeRow(res,n,k,items){return res.replace('<!--end-->','')} // after everything on the page that needs a certain picture has taken it
 var COLS=4;
 // v4.34, his word: "organize all these things by the style... if there's pants, they go together in order". Every list stands by kind of piece; inside a kind the Club Issue pieces first, then by number
-var KINDS=[['sets','Full Sets'],['hoodies','Hoodies'],['jackets','Jackets'],['pants','Pants and shorts'],['tees','Tops'],['womens','Women\u2019s'],['hats','Hats and gloves'],['acc','Accessories']]; // v4.44: few headings; a kind with one piece joins its neighbour
-var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05 AN10',jackets:'W05 W18 U02 SZ06 SZ07 AN12 AN05',pants:'W11 W06 W28 SZ04 U09 SZ01 SZ02 SZ03 U15 S09 AN06 AN09 AN11 AN14 AN21',sets:'W15 W12 W13 W19 W14 W09 W10 W16 AN23 AN25',tees:'S01 S02 S05 S06 S10 S13 U01 U04 AN03 AN04 AN22 AN24',womens:'S11 S12 U10 U11 AN13',hats:'W27 W29 W30 W32 W07 W31 W34 W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
+var KINDS=[['sets','Full Sets'],['hoodies','Hoodies'],['jackets','Jackets'],['pants','Bottoms'],['tees','Tops'],['hats','Hats and gloves'],['acc','Accessories']]; // v4.44: few headings; a kind with one piece joins its neighbour
+var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05 AN10',jackets:'W05 W18 U02 SZ06 SZ07 AN12 AN05',pants:'W11 W06 W28 SZ04 U09 SZ01 SZ02 SZ03 U15 S09 AN06 AN09 AN11 AN14 AN21 S12 AN13',sets:'W15 W12 W13 W19 W14 W09 W10 W16 AN23 AN25',tees:'S01 S02 S05 S06 S10 S13 U01 U04 AN03 AN04 AN22 AN24 S11 U10 U11',hats:'W27 W29 W30 W32 W07 W31 W34 W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
 var KOF={};Object.keys(KIND_NO).forEach(function(k){KIND_NO[k].split(' ').forEach(function(n){KOF[n]=k})});
 function kindOf(p){if(KOF[p.no])return KOF[p.no];var n=p.name.toLowerCase(),c=p.cat;
- if(p.line==='angel')return 'womens';
  if(c===CATS[1])return 'hoodies';if(c===CATS[2])return 'jackets';if(c===CATS[3])return 'pants';if(c===CATS[4])return 'sets';if(c===CATS[0])return 'tees';
  return /glove|\b(cap|beanie|balaclava|hat)\b/.test(n)?'hats':'acc'}
 function noKey(p){var m=/^([A-Z]+)(\d+)/.exec(p.no||'');return m?[m[1],+m[2]]:['ZZ',0]}

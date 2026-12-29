@@ -262,7 +262,7 @@ function contact(seg){
 }
 function terms(){
  return help('terms','Terms','What you agree to when you use this store.',text([
-  '<strong>What this site is.</strong> '+(OPEN?'The store of Son of God, Angel, RFS and Silenzio. Orders and payments are taken at a checkout run by Shopify, under the terms shown there.':'A first look at Drop 01. Nothing is sold here yet and nothing is charged.'),
+  '<strong>What this site is.</strong> '+(OPEN?'The Son of God store. Orders and payments are taken at a checkout run by Shopify, under the terms shown there.':'A first look at Drop 01. Nothing is sold here yet and nothing is charged.'),
   OPEN?'<strong>Your bag.</strong> A piece in your bag is not held for you. It is yours when your order has gone through.':'<strong>Your list.</strong> It is a wish, not an order. It holds no piece and binds neither of us to anything.',
   '<strong>Pictures and pieces.</strong> Pictures show the design. '+(C.maker?'Colors can look different from screen to screen.':'Fabric, color, fit and measurements can still change before the drop opens.'),
   '<strong>What is ours.</strong> The names, crests, lettering, artwork, pictures and words on this site belong to the house. Do not use them without asking.',

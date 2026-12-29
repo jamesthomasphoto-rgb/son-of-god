@@ -288,3 +288,9 @@ name or piece changed. The "small things" row is off the line pages.
   the menu and the footer; their pages, the Son of God page, Shop all, New in, Collections and Sets open the first page. The first page lists every piece by kind, Silenzio before
   Angel inside each kind: Full Sets, Hoodies, Jackets, Pants and shorts, Tops, Women's, Hats and gloves, Accessories. The jump row is gone.
 - The pages as they stood before are kept at the git tag backup-before-v4.44 (local) and in the history of main.
+
+## v4.45 (December 29, 2026): clean-up
+
+- Every Angel piece stands on the same gray plate as the Silenzio pieces (brand/gray-angel.py; the earlier pictures are in assets/img/backup-2026-12-29).
+- The first page: the Son of God mark, one quiet line, then the pieces. Kinds: Full Sets, Hoodies, Jackets, Bottoms, Tops, Hats and gloves, Accessories (no Women's heading).
+- A grouped card shows its colour dots and every number on one line. RFS is out of the page title and the share title.

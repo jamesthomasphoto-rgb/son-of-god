@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script-small.svg) center calc(50% + 16px)/218px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.44"}
+body.t-store .legal.note:after{content:" · v4.45"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/348;background:url(assets/logo/sz/crown.webp) center top/16% auto no-repeat,url(assets/logo/sz/sog-script.svg) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1506,3 +1506,13 @@ html.buying .owbar{display:none}
 .owsheet textarea{width:100%;box-sizing:border-box;background:#0f0b0a;color:#f1e9dc;border:1px solid #5b4a3a;border-radius:12px;padding:12px;font:400 16px/1.4 "Inter",system-ui,sans-serif}
 .owsheet ul{list-style:none;margin:0;padding:0}.owsheet li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2c221d}
 .owsheet li i{display:block;font-style:normal;color:#cdbfae;font-size:13px}
+
+/* v4.45: one quiet line under the mark; a grouped card names its numbers on one line */
+body.t-store .hx-line{margin:0 auto clamp(18px,2.4vw,30px);text-align:center;font:400 10.5px/1.6 var(--szm);letter-spacing:.22em;text-transform:uppercase;color:#c9a56a}
+body.t-store .hx-line .clbk{display:inline-block;vertical-align:middle;margin:0 6px 0 2px}
+body.t-store .sec.hx-club{padding-top:clamp(18px,2.6vw,34px)}
+body.t-store .card .meta p{white-space:nowrap;overflow:hidden}
+body.t-store .card .meta p i{flex:none}
+body.t-store .card .meta p .nos{letter-spacing:.08em;overflow:hidden;text-overflow:ellipsis}
+body.t-store .card .meta p:has(.nos){gap:4px}
+body.t-store .card .meta p:has(.nos) .nos{margin-left:3px}
