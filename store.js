@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.38';
+var VERSION='4.39';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -291,9 +291,10 @@ function scenePieces(s){return s.items.map(function(i){return BY[i]}).filter(fun
 var LNO={snow:'L01','after-dark':'L02',coast:'L03',pistola:'L04',sz:'L05',sog:'L06',angel:'L08',sports:'L09',streetwear:'L10',womens:'L11',acc:'L12'}; // L07 was Rich Fit Sick: not used again
 function sceneDoor(s){var n=scenePieces(s).length;
  return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO[s.id]||'')+'<span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
-function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePieces(s),others=SCENES.filter(function(x){return x!==s&&!x.door});
+function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePieces(s),others=SCENES.filter(function(x){return x!==s&&!x.door&&scenePieces(x).length});
  return {key:'scene:'+id,theme:'sog',title:s.name,html:
-  '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async">'+lno(LNO[s.id]||'')+'<div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>'+
+  (s.id==='sports'?'<section class="sec tight hx-plain"><h1>'+esc(s.name)+'</h1></section>': // v4.39, his word: "I don't like this sports picture." The page opens straight on the pieces
+  '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async">'+lno(LNO[s.id]||'')+'<div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>')+
   '<section class="sec hx-pieces">'+shead(list.length+' pieces','#/shop','Shop all')+'<div class="grid">'+list.map(function(p,n){return card(p,true,VIEW,n<4)}).join('')+'</div></section>'+
   '<section class="hx-scenes">'+shead('More of the life')+others.map(sceneDoor).join('')+'</section>'+join('')}}
 function home(){

@@ -252,3 +252,9 @@ name or piece changed. The "small things" row is off the line pages.
 - Off the store on Jay's word (December 28 call, 7:57 to 7:58 PM), nothing deleted, numbers not reused: S09, W06, S10.
 - A colour of another piece no longer stands alone anywhere (scene pages, "Wear it with", "Seen before"): W16 only shows inside W10.
 - Locked as they look now, no redraws (his words: "I love W15. I love W12." "all the balaclavas are so ... sick"): W15, W12, W27, W29, W30, W32.
+
+## v4.39 (December 29, 2026): streetwear and camo pieces off, Sports without its picture
+
+- Off the store on Jay's word (December 28 call, 7:59 PM), nothing deleted, numbers not reused: SG13, SG16, SG17, SG18, SG20,
+  SG21, SG22 with SG23, SG24, and the camo pieces SG32, SG33, SG34, SZ04, W28, U15. W32, the camo balaclava, stays.
+- The Sports page opens straight on its pieces, without the picture. Collections left with no piece are out of view.
