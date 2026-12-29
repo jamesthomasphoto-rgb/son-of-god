@@ -283,8 +283,8 @@ function thanks(){return {key:'thanks',theme:'sog',title:'Thank you',html:'<sect
 function map(){
  var li=function(L){return '<ul>'+L.map(function(x){return '<li>'+a('#/'+x[0],x[1])+'</li>'}).join('')+'</ul>'};
  return {key:'map',theme:'sog',title:'All pages',html:'<section class="sec tight">'+head('Everything','All pages','','h1')+'<div class="map">'+
-  '<div><h2>Shop</h2>'+li([['new','New in'],['shop','Shop all'],['collections','Collections'],['sets','Sets'],['gift','Gift cards'],['search','Search']].concat(S.CATS.map(function(c){return ['shop/all/'+S.slug(c),c]})))+'</div>'+
-  ORDER.map(function(k){return '<div><h2>'+esc(LINES[k].name)+'</h2>'+li([[LINES[k].route,'All of '+LINES[k].name]].concat(ofLine(k).map(function(c){return ['c/'+c.id,c.name]})))+'</div>'}).join('')+
+  '<div><h2>Shop</h2>'+li([['','All pieces'],['gift','Gift cards'],['search','Search']])+'</div>'+
+  ORDER.map(function(k){return '<div><h2>'+esc(LINES[k].name)+'</h2>'+li([[LINES[k].route,'All of '+LINES[k].name]])+'</div>'}).join('')+
   '<div><h2>The house</h2>'+li([['about','The house'],['crest','The crest'],['drops','Drops'],['box',boxes().length?'Labels and box':'Labels']].concat(closes().length>5?[['cloth','Up close']]:[],[['notify',S.T.joinKick]]))+'</div><div><h2>Help</h2>'+li([['help','Help']].concat(HELP))+'</div></div></section>'};
 }
 // the store before it opens to anybody: shop.js can hold window.SOG_DOORS='closed'

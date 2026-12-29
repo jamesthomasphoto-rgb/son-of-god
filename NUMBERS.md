@@ -278,3 +278,13 @@ name or piece changed. The "small things" row is off the line pages.
   When on, every card and piece page has Delete and Change. Delete hides the piece on that device at once, with Undo; an item with several colours asks for one colour or the whole item.
   A bar counts what is marked and offers Copy list (numbers and names) and Clear. Nothing on the store changes until the list is sent and the pieces are taken off here.
 - Grouped cards name every number inside them (2 colours · W15 / W12).
+
+## v4.44 (December 29, 2026): only Silenzio and Angel, one page of every piece
+
+- Jay's words (December 28 call, 8:14 to 8:17 PM): "let's delete all the fucking Son of God just keep Silencio and Angel." Off: SG14, SG15, SG19, SG25, SG26, SG30
+  (no Son of God piece is left on the store), S05 Rugby Shirt, S06 Knit Polo, S13 Garage Shirt, U01 Camp Shirt and W14 Script Sweat Set, ivory. U04 Rib Tank stays and is unisex.
+  Nothing is deleted; the numbers are not reused. The name and logo at the top stay Son of God.
+- "delete these like this sportswear, streetwear, women's accessories like category thing... So it should just open up to all items." The category links are out of the top bar,
+  the menu and the footer; their pages, the Son of God page, Shop all, New in, Collections and Sets open the first page. The first page lists every piece by kind, Silenzio before
+  Angel inside each kind: Full Sets, Hoodies, Jackets, Pants and shorts, Tops, Women's, Hats and gloves, Accessories. The jump row is gone.
+- The pages as they stood before are kept at the git tag backup-before-v4.44 (local) and in the history of main.

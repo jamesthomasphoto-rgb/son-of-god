@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.43';
+var VERSION='4.44';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -49,7 +49,7 @@ function lead(p){var g=GRP[p.id];return !g||g[0]===p.id}
 var GRP_LEAD=lead;
 PRODUCTS=PRODUCTS.filter(lead);
 if(VIEW==='alone'&&!PRODUCTS.some(function(p){var ph=own(p);return ph&&ph!==p.img[0]}))VIEW='worn'; // a kept choice means nothing in a store with no product photos: it would leave no way back
-var ORDER=['sog','angel','sz'].filter(function(k){return LINES[k]}); // v4.27: Rich Fit Sick is off the store; these are designs of one brand, not brands of their own
+var ORDER=['sz','angel'].filter(function(k){return LINES[k]}); // v4.27: Rich Fit Sick is off the store; these are designs of one brand, not brands of their own
 var ROUTE=Object.create(null);ORDER.forEach(function(k){ROUTE[LINES[k].route]=k});
 var CATS=['Tees & tops','Hoodies & knits','Outerwear','Bottoms','Dresses & sets','Accessories'];
 var app=document.getElementById('app'),HOME=document.title;
@@ -57,7 +57,10 @@ var app=document.getElementById('app'),HOME=document.title;
    link that is sent shows its own picture and a search engine finds it. Such a page is this same store, told by SOG_AT which page it
    is, with that page already drawn in it. Every link from there leads back into the store at the root. */
 var AT=typeof window.SOG_AT==='string'?window.SOG_AT:'',PAGES=!!document.querySelector('meta[name="sog-pages"]');
-function hash(){var h=location.hash;if(/^#\/?rfs(\/|$)/.test(h))return '#/scene/sports';return AT&&!h.replace(/^#\/?/,'')?'#/'+AT:h}
+/* v4.44, 12/28, his words: "let's delete all the fucking Son of God just keep Silencio and Angel." "delete these like this sportswear, streetwear, women's accessories like category thing...
+   So it should just open up to all items." The store is one page of every piece. The old addresses of the category pages, the Son of God page, Shop all, New in, Collections and Sets open that page. */
+var GONE=/^#\/?(rfs|son-of-god|shop|new|collections|c|sets|scene\/(sports|streetwear|womens|pistola))(\/|\?|$)/;
+function hash(){var h=location.hash;if(!h.replace(/^#\/?/,'')&&AT)h='#/'+AT;return GONE.test(h)?'#/':h}
 /* Sign-ups only send on a host that is known to take them: Netlify's own address, or a domain listed in the
    sog-live-hosts meta tag in index.html. Everywhere else the store is a preview and sends nothing. */
 var HOST=(location.hostname||'').toLowerCase();
@@ -325,15 +328,14 @@ function home(){
  if(ps&&scenePieces(ps).length)designs+='<a href="#/scene/pistola">'+lno(LNO.pistola)+'Pistola<em>'+scenePieces(ps).length+'</em></a>';
  if(0)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO.pistola)+'<span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
  var szAll=PRODUCTS.filter(function(p){return p.line==='sz'}),clubP=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),restP=szAll.filter(function(p){return clubP.indexOf(p)<0});
- var bk=byKind(szAll);
+ var bk=byKind(PRODUCTS),nAll=0;PRODUCTS.forEach(function(p){nAll+=(GRP[p.id]||[p.id]).length});
  var grid=function(l,first){return '<div class="grid">'+l.map(function(p,n){return card(p,true,undefined,first&&n<4)}).join('')+'</div>'};
  var others=designs.replace(/<a href="#\/silenzio">.*?<\/a>/,'')+'<a href="#/shop">Shop all<em>'+PRODUCTS.length+'</em></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home short" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span></p></div></section>'+
-  '<section class="sec hx-club" id="pieces"><div class="hx-head rv"><span class="kicker">The store</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>'+szAll.length+' pieces. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece.</p></div>'+
-   '<div class="hx-jump rv">'+bk.seps.map(function(x){return '<button type="button" data-act="kind" data-k="'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></button>'}).join('')+'</div>'+
+  '<section class="sec hx-club" id="pieces"><div class="hx-head rv"><span class="kicker">The store</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>'+PRODUCTS.length+' pieces, Silenzio and Angel. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece.</p></div>'+
    bk.seps.map(function(x,i){return '<h3 class="hx-kind" id="k-'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></h3>'+grid(bk.list.slice(x.at,x.at+x.n),i===0)}).join('')+'</section>'+
-  '<section class="sec hx-lines">'+shead('The rest of the store')+'<div class="hx-designs rv"><span>Designs</span>'+others+'</div></section>'+join('')};
+  join('')};
 }
 var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-velour-jacket']; // the Angel pieces the first page opens with
 var HOMEBAND=['sog-outlaw-leather-p','ang-racing-jacket-p','rfs-moto-jersey-p','sog-dress-blues-varsity-p']; // the first thing on the store: four pieces, one from each line and one more of the house, each on its line's backdrop
@@ -356,15 +358,15 @@ function endTiles(n,k,items){ // items = the page shows these pieces only, so on
 function closeRow(res,n,k,items){return res.replace('<!--end-->','')} // after everything on the page that needs a certain picture has taken it
 var COLS=4;
 // v4.34, his word: "organize all these things by the style... if there's pants, they go together in order". Every list stands by kind of piece; inside a kind the Club Issue pieces first, then by number
-var KINDS=[['sets','Full Sets'],['hoodies','Hoodies and sweatshirts'],['jackets','Jackets'],['pants','Pants'],['shorts','Shorts'],['tees','Tees and tops'],['womens','Women\u2019s'],['hats','Hats and balaclavas'],['gloves','Gloves'],['acc','Accessories']];
-var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05',jackets:'W05 W18 U02 SZ06 SZ07',pants:'W11 W06 W28 SZ04',shorts:'U09 SZ01 SZ02 SZ03 U15 S09',sets:'W15 W12 W13 W19 W14 W09 W10 W16',tees:'S01 S02 S05 S06 S10 S13 U01 U04',womens:'S11 S12 U10 U11',hats:'W27 W29 W30 W32 W07 W31 W34',gloves:'W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
+var KINDS=[['sets','Full Sets'],['hoodies','Hoodies'],['jackets','Jackets'],['pants','Pants and shorts'],['tees','Tops'],['womens','Women\u2019s'],['hats','Hats and gloves'],['acc','Accessories']]; // v4.44: few headings; a kind with one piece joins its neighbour
+var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05 AN10',jackets:'W05 W18 U02 SZ06 SZ07 AN12 AN05',pants:'W11 W06 W28 SZ04 U09 SZ01 SZ02 SZ03 U15 S09 AN06 AN09 AN11 AN14 AN21',sets:'W15 W12 W13 W19 W14 W09 W10 W16 AN23 AN25',tees:'S01 S02 S05 S06 S10 S13 U01 U04 AN03 AN04 AN22 AN24',womens:'S11 S12 U10 U11 AN13',hats:'W27 W29 W30 W32 W07 W31 W34 W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
 var KOF={};Object.keys(KIND_NO).forEach(function(k){KIND_NO[k].split(' ').forEach(function(n){KOF[n]=k})});
 function kindOf(p){if(KOF[p.no])return KOF[p.no];var n=p.name.toLowerCase(),c=p.cat;
  if(p.line==='angel')return 'womens';
- if(c===CATS[1])return 'hoodies';if(c===CATS[2])return 'jackets';if(c===CATS[3])return /short/.test(n)?'shorts':'pants';if(c===CATS[4])return 'sets';if(c===CATS[0])return 'tees';
- return /glove/.test(n)?'gloves':/\b(cap|beanie|balaclava|hat)\b/.test(n)?'hats':'acc'}
+ if(c===CATS[1])return 'hoodies';if(c===CATS[2])return 'jackets';if(c===CATS[3])return 'pants';if(c===CATS[4])return 'sets';if(c===CATS[0])return 'tees';
+ return /glove|\b(cap|beanie|balaclava|hat)\b/.test(n)?'hats':'acc'}
 function noKey(p){var m=/^([A-Z]+)(\d+)/.exec(p.no||'');return m?[m[1],+m[2]]:['ZZ',0]}
-function byKind(list){var o=[],seps=[];KINDS.forEach(function(k){var l=list.filter(function(p){return kindOf(p)===k[0]}).sort(function(a,b){if(!!a.club!==!!b.club)return a.club?-1:1;if(a.club&&b.club)return a.club-b.club;var x=noKey(a),y=noKey(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
+function byKind(list){var o=[],seps=[];KINDS.forEach(function(k){var l=list.filter(function(p){return kindOf(p)===k[0]}).sort(function(a,b){var la=a.line==='angel',lb=b.line==='angel';if(la!==lb)return la?1:-1;if(!!a.club!==!!b.club)return a.club?-1:1;if(a.club&&b.club)return a.club-b.club;var x=noKey(a),y=noKey(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
  if(l.length){seps.push({at:o.length,label:k[1],n:l.length,id:k[0]});o=o.concat(l)}});return{list:o,seps:seps}}
 function results(list,mixed,bannerLine,top,sep){ // top = the listing opens the page, so its first row is asked for at once. sep = {at,label}: the list comes in its own order, with a divider before piece number at
  var out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<4)});
@@ -690,6 +692,7 @@ function drawerBody(done){
 function fillMenu(){
  var m=document.getElementById('sh-lines');if(!m||m.innerHTML)return;
  // v4.27: the menu opens on the kinds of clothes
+ m.hidden=true;if(1)return; // v4.44: no category tiles in the menu
  m.innerHTML=SCENES.filter(function(x){return x.sec}).map(function(x){return '<a class="big sec" href="#/scene/'+x.id+'"><img class="bgi" src="'+x.pic+'" alt="">'+lno(LNO[x.id]||'')+'<b class="mn">'+esc(x.name)+'</b><small>'+scenePieces(x).length+' pieces</small></a>'}).join('')+
   '<a class="big sec" href="#/shop/all/'+slug(CATS[5])+'"><img class="bgi" src="assets/sz/forum.webp" alt="">'+lno(LNO.acc)+'<b class="mn">Accessories</b><small>'+PRODUCTS.filter(function(p){return p.cat===CATS[5]}).length+' pieces</small></a>';
 }
