@@ -298,3 +298,13 @@ name or piece changed. The "small things" row is off the line pages.
 ## v4.46 (December 28, 2026, evening)
 - U09 Cargo Short redone from one heavy master (his words: "These need to look more like the Pro Club. Cargo shorts." "they should have the little logo on one of the pockets."): black U09, oxblood SZ01, cream SZ02, heather gray SZ03, one item, four colors. Small locked crown on the wearer's left pocket flap: gold on black, oxblood and cream, oxblood on heather. Tool: brand/make-cargo-shorts-v2.py. Earlier pictures kept in assets/img/backup-2026-12-29/.
 - Piece pages: the trail reads Back / All pieces. Page description reads "Silenzio and Angel, in one look."
+
+## v4.47 (December 29, 2026): one item, its styles inside it; new pieces
+
+- His words (December 29): "I like to have them simplified, like the snowsuit. We should just have the one simplified and then like different logos and stuff... When you click on it, it has all the pictures and all the different styles. You could select from there."
+  One item now holds: Women's Snow Suit W10 W16 AN23 AN25; Women's Crop Tank U10 AN22 AN24; Women's Baby Tee S11 AN03; Angel Sweatpant AN09 AN21; Angel Flare Pant AN06 AN11; Watch Cap W07 W31; Club Jacket W05 W18.
+  No piece was removed and every number stands. `groups` and `styles` in catalog.js hold it; the item page shows each style as a small picture.
+- W16 stands on the gray plate like the rest, front and back.
+- Each kind of piece on the first page opens on a painted scene that was already in assets/sz.
+- New, designs only: SZ08 Batting Gloves, black and oxblood, SZ09 Batting Gloves, oxblood, SZ10 Batting Gloves, black on black, SZ11 Batting Gloves, ivory, SZ12 Winged Crown Tee, Silenzio, black, SZ13 Winged Crown Tee, Silenzio, ivory, SZ14 Winged Crown Tee, Son of God, black, SZ15 Winged Crown Tee, Son of God, ivory, SZ16 Women’s Winged Crop, black, SZ17 Women’s Winged Crop, ivory, SZ18 Women’s Boy Short, white, SZ19 Women’s Boy Short, black, SZ20 Women’s Boy Short, oxblood, SZ21 Women’s Boy Short, forest green, SZ22 Women’s Triangle Brief, white, SZ23 Women’s Triangle Brief, black, SZ24 Women’s Triangle Brief, oxblood, SZ25 Women’s Triangle Brief, forest green, SZ26 Grip Sock, black, SZ27 Grip Sock, ivory, SZ28 Grip Sock, oxblood, SZ29 Grip Sock, forest green, SZ30 Grip Sock, crown and rose.
+  Each is one light master photo in every color (one cut, one light), with the locked crown, the Silenzio cursive and a new winged-crown emblem drawn for the house. No other brand's name, logo or pattern is on any of them.

@@ -1236,7 +1236,7 @@ body.t-store .join.plain :focus-visible,body.t-store .join.plain .picks input:fo
 body.t-store .foot{background-color:#0e0b0b;background-image:linear-gradient(rgba(14,11,11,.88),rgba(14,11,11,.88)),url(assets/logo/sz/pattern.webp);background-size:auto,210px;background-repeat:no-repeat,repeat}
 body.t-store .ft-mark{display:none!important}
 body.t-store .ft-top:before{content:"";display:block;width:250px;height:215px;margin:-30px 0 -26px;background:url(assets/logo/sz/crown.webp) center calc(50% - 30px)/50px auto no-repeat,url(assets/logo/sz/sog-script-small.svg) center calc(50% + 16px)/218px auto no-repeat,radial-gradient(closest-side,#0e0b0b 0,#0e0b0b 58%,rgba(14,11,11,0) 100%)}
-body.t-store .legal.note:after{content:" · v4.46"}
+body.t-store .legal.note:after{content:" · v4.47"}
 /* the opening, where it plays: the mark alone */
 body.t-store .op .opm .lk{display:none}
 body.t-store .op .opm:after{content:"";width:min(330px,76vw);aspect-ratio:1000/348;background:url(assets/logo/sz/crown.webp) center top/16% auto no-repeat,url(assets/logo/sz/sog-script.svg) center bottom/100% auto no-repeat;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s var(--ease)}
@@ -1516,3 +1516,23 @@ body.t-store .card .meta p i{flex:none}
 body.t-store .card .meta p .nos{letter-spacing:.08em;overflow:hidden;text-overflow:ellipsis}
 body.t-store .card .meta p:has(.nos){gap:4px}
 body.t-store .card .meta p:has(.nos) .nos{margin-left:3px}
+
+/* v4.47: one item, its styles as small pictures; each kind of piece opens on a painted scene */
+.stys{margin:4px 0 24px}
+body.t-store .info .stys .sth,body.t-store .info .stys .stp,body.t-store .info .stys .stl{border:0;padding:0;margin:0;background:none;border-radius:0;letter-spacing:0;text-transform:none;min-height:0}
+body.t-store .info .stys .sth{display:block;font:400 14px/1.4 var(--sans);color:var(--dim);margin-bottom:12px}body.t-store .info .stys .sth b{font-weight:500;color:var(--ink);letter-spacing:0;text-transform:none;margin-left:8px}
+.str{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+body.t-store .info .stys a{display:block;border:0;padding:0;border-radius:0;background:none;color:var(--dim);min-width:0;min-height:0}
+body.t-store .info .stys .stp{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line);margin-bottom:8px}
+.stys .stp img{width:100%;height:100%;object-fit:cover;display:block}
+body.t-store .info .stys .stl{display:block;font:400 13px/1.3 var(--sans)}
+body.t-store .info .stys a.on{color:var(--ink)}body.t-store .info .stys a.on .stp{box-shadow:0 0 0 2px var(--acc)}body.t-store .info .stys a:hover .stp{box-shadow:0 0 0 2px var(--acc)}
+body.t-store .hx-band{position:relative;margin:clamp(40px,5vw,72px) calc(var(--pad)*-1) 20px;height:clamp(190px,27vw,390px);overflow:hidden;display:flex;align-items:flex-end}
+body.t-store .hx-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.t-store .hx-band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,11,14,.9) 0,rgba(14,11,11,.16) 30%,rgba(14,11,11,.22) 52%,rgba(22,11,15,.96) 100%)}
+body.t-store .hx-band .hx-kind{position:relative;z-index:1;width:100%;margin:0;padding:0 var(--pad) 20px;border:0;text-align:center;font-size:clamp(27px,3.3vw,44px)}
+body.t-store .hx-band .hx-kind i{display:block;width:44px;height:34px;margin:0 auto 10px;background:url(assets/logo/sz/crown.webp) center/contain no-repeat}
+body.t-store .hx-band .hx-kind em{font-size:.42em;vertical-align:.5em}
+
+/* v4.47: a list with kind headings keeps each piece under its own heading on a phone */
+.grid:has(>.gsep){grid-auto-flow:row}
