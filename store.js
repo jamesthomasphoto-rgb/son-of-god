@@ -9,6 +9,7 @@
 (function(){
 'use strict';
 var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
+/* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
    and shared pieces are written from one record (brand/sync-pieces.py). */
@@ -208,7 +209,7 @@ function card(p,mixed,view,now){
  var none=a?'':'<span class="none"><span>'+esc(ln.name)+'</span><span>Picture coming</span></span>';
  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>';
 }
-function meta(p){return '<div class="meta"><h3>'+esc(p.name)+'</h3><p><i style="background:'+esc(p.colour[1])+'"></i>'+esc(p.colour[0])+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
+function meta(p){return '<div class="meta"><h3>'+esc(p.name)+'</h3><p><i style="background:'+esc(p.colour[1])+'"></i>'+esc(p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
 function photoFirst(l){return l.filter(own).concat(l.filter(function(p){return !own(p)}))}
 // pictures of the life without a posed face in them: from behind, hands, helmets, the thing itself
@@ -271,7 +272,7 @@ var sportOf={};SPORT.forEach(function(i){sportOf[i]=1});
 SCENES.push(
  {id:'sports',kick:'Shop by',name:'Sports',text:'Snow, training and swim, in the same look as the rest.',pic:'assets/sz/snowrider.webp',aim:'58% 50%',door:1,sec:1,items:SPORT},
  {id:'streetwear',kick:'Shop by',name:'Streetwear',text:'Hoodies, tees, sweats, cargos and coats in black, oxblood and gold.',pic:'assets/sz/battle.webp',aim:'60% 50%',door:1,sec:1,
-  items:PRODUCTS.filter(function(p){return !isW(p)&&!sportOf[p.id]&&p.cat!=='Accessories'}).map(function(p){return p.id})},
+  items:PRODUCTS.filter(function(p){return (!isW(p)||p.unisex)&&!sportOf[p.id]&&p.cat!=='Accessories'}).map(function(p){return p.id})},
  {id:'womens',kick:'Shop by',name:'Women\u2019s',text:'A small run of pieces, designed with one woman in mind.',pic:'assets/sz/ballroom.webp',aim:'50% 55%',door:1,sec:1,
   items:PRODUCTS.filter(isW).map(function(p){return p.id})});
 function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i];return null}
@@ -429,7 +430,7 @@ function product(id){
   '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/shop/all/'+slug(p.cat)+'" data-back>Back</a><span>/</span><a href="#/">Home</a><span>/</span><a href="#/shop">Shop all</a><span>/</span><a href="#/shop/all/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
   '<section class="pdp"><div class="gl"><div class="gal'+(figs.length===1?' one':'')+'">'+figs.join('')+'</div>'+(C.maker?'':'<p class="gnote">Pictures are design previews of Drop 01.</p>')+'</div>'+
   '<div class="info"><span class="kicker">Son of God'+(k==='sog'?'':' · '+esc(ln.name))+'</span><h1>'+esc(p.name)+'</h1>'+
-   '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span>'+(p.club?'<span class="pclub">'+clb(p,1)+'Club Issue</span>':'')+'<span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
+   '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span>'+(p.club?'<span class="pclub">'+clb(p,1)+'Club Issue</span>':'')+(p.unisex?'<span class="pclub">Unisex</span>':'')+'<span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
    (OPEN?'<p class="price" id="price">'+esc(priceLine(p,sel[id]))+'</p>':'')+
    '<p class="story">'+esc(p.story)+'</p>'+
    (twins.length?'<div class="twins"><span>Also in</span>'+twins.map(function(x){return '<a href="#/p/'+x.id+'"><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+' '+ni(x)+'</a>'}).join('')+'</div>':'')+
