@@ -199,3 +199,14 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 - His word: "if it's just like the same thing in different colors, you should just group it all in as one item. And I can just change the color when I click on it." `groups` in catalog.js: each list is one item, the first id leads and is the card in every list; the piece page offers the colours; **each colour keeps its own number**, pictures and Club Issue crown.
 - Groups: Balaclava W27 with W29, W30, W32 (his word). Cargo Short U09 with SZ01, SZ02, SZ03. Club Tracksuit W15 with W12. Women's Ski Suit W10 with W16. Swim Short U03 with U13. Angel Crop Tank AN22 with AN24. Angel Snow Set AN23 with AN25. Pistola Long Sleeve SG22 with SG23.
 - Counts on the store now count items, not colours (101 numbered pieces, 90 items).
+
+## v4.33 (December 29, 2026): one gray behind every Silenzio piece
+
+Every Silenzio picture on the store, fronts and backs, now stands on the full W35 gray plate (102 pictures). Each was rebuilt
+by `brand/gray-backdrop.py`: pictures already on gray were carried onto the full plate (`replate`), dark pieces were cut from
+their white-ground cut-outs, ivory and gray pieces with a smoothed outline, drawings from their dark ground. No picture is
+padded by stretching its own background any more. Cards of these pieces show the photo, not the pale cut-out.
+Checked with the contrast pushed five times: no box or seam. The old pictures, enlargements and cut-outs are in
+`assets/img/backup-2026-12-29/`. No number changed.
+
+Held, still as before: W16 (white fur trim does not cut cleanly), W34 (cap set, to be redrawn as skull caps).
