@@ -86,7 +86,7 @@ def run(src, out):
     Ls = np.where(w2 > .45, Ls, nd.gaussian_filter(np.where(fab, L, 0), 14.0) / w3)   # under wide strokes: the tone from further out                 # the cloth under lettering and marks
     Lf = np.where(fab, L, Ls)
     ref = np.percentile(L[fab], 80)
-    shade = np.clip((np.maximum(Lf, 4) / ref) ** 0.24, 0.62, 1.05)
+    shade = np.clip((np.maximum(Lf, 4) / ref) ** 0.30, 0.58, 1.04) * 0.975
     new = IVORY[None, None] * shade[..., None]
     f = ink[..., None]
     new = new * (1 - f) + OX[None, None] * (0.92 + 0.12 * shade[..., None]) * f
@@ -94,11 +94,12 @@ def run(src, out):
     new = new * (1 - gold[..., None]) + GOLD[None, None] * (0.75 + 0.5 * np.clip(L / 190, 0, 1))[..., None] * gold[..., None]
     new = new * (1 - lab[..., None]) + a * lab[..., None]
     # the thin dark rim the black cloth left on the ground goes; the ground and its soft shadow stay
-    out3 = nd.binary_dilation(m, iterations=3)
-    wo = nd.gaussian_filter((~out3).astype(np.float32), 3.0) + 1e-4
-    ground = np.stack([nd.gaussian_filter(np.where(~out3, a[..., c], 0), 3.0) / wo for c in range(3)], -1)
-    base = np.where((out3 & ~m)[..., None], ground, a)
-    A = nd.gaussian_filter(m.astype(np.float32), 0.8)[..., None]
+    far = nd.binary_dilation(m, iterations=12)
+    wo = nd.gaussian_filter((~far).astype(np.float32), 8.0) + 1e-4
+    ground = np.stack([nd.gaussian_filter(np.where(~far, a[..., c], 0), 8.0) / wo for c in range(3)], -1)
+    ring = nd.binary_dilation(m, iterations=3) & ~m
+    base = np.where(ring[..., None], np.maximum(a, ground * 0.70), a)     # a shadow may stay, the black cloth's edge may not
+    A = np.clip((nd.gaussian_filter(m.astype(np.float32), 1.4) - 0.5) * 2.2 + 0.5, 0, 1)[..., None]   # one smooth outline
     Image.fromarray((base * (1 - A) + new * A).clip(0, 255).astype(np.uint8)).save(out)
 
 if __name__ == '__main__':

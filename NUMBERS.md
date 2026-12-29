@@ -228,3 +228,13 @@ name or piece changed. The "small things" row is off the line pages.
   are scrolled to, a failed picture is asked for once more, and a card waiting for its picture is the plain W35 gray.
 - W09, S11 and S12 stand larger in their frames (the empty band between the two pieces is cut down).
 - Nine Silenzio pieces (U09, U15, SZ01 to SZ07) showed their design drawing on the opening page; they show their photo now.
+
+## v4.36 (December 29, 2026): W14 from W13, W31 without a cuff, five more off
+
+- W14 is W13's own picture in ivory, front and back (`brand/recolour-ivory.py`): same zip hoodie and wide open leg, the
+  cursive set again from the real font in oxblood, gold zip and gold crown kept. W13 is untouched. W13 and W14 are one item
+  with two colours. The old W14 pictures are in `assets/img/backup-2026-12-29/`.
+- W31 is a skull cap now: no cuff, no band at the bottom, the crown and rose pattern to the edge (`brand/make-skull-cap.py`,
+  the crown and rose come from the locked pattern tile).
+- Off the store on Jay's word (December 28 call, 7:43 to 7:44 PM), nothing deleted, numbers not reused: W17, U02, SZ06, W03,
+  SZ05 (heard as "SC05").
