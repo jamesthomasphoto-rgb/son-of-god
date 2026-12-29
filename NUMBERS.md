@@ -175,3 +175,8 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 - **Club Issue marker:** the 15 pieces in the Club Issue on the Silenzio site carry a small gold crown top left of their picture: W35, W27, W24, W25, W26, W05, W01, W15, W12, W13, W19, W11, G07, U07, W07. The list is `club` on each piece in catalog.js, written from the shared record.
 - **One record:** `/mnt/project-files/silenzio/pieces.json` (private, never copied into a repo). An edit to a shared piece goes into the record, then both sites are written from it in the same pass: `python3 brand/sync-pieces.py --write && python3 brand/make-piece-pages.py --write` here, `tools-sync-pieces.py` on the Silenzio side.
 - W24 stands ahead of W36 in every list. W36 is out of the Club Issue and stays on the store.
+
+## December 28, 2026, v4.29: nine Angel pieces off the store
+
+- His word on the call, about 7:00 PM: **AN01, AN02, AN07, AN08, AN15, AN16, AN17, AN18, AN19 are off the store** (Angel Baby Tee, Rhinestone Baby Tee, Wings Zip Hoodie, Angel Sweat Hoodie, Pistola Long Sleeve, Halo Cardigan, Angel Nameplate Necklace, Wing Shoulder Bag, Halo Shades). Out of view, not deleted: they are in `off` in catalog.js with every picture still in the repo, and the store as it stood is the branch `backups-2026-12-28-before-angel-five`. Their numbers are not used again.
+- The two collections that were built on them (Baby Tees, After Dark) are parked in `collectionsOff` in catalog.js. 123 pieces on the store.

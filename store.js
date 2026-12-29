@@ -9,6 +9,7 @@
 (function(){
 'use strict';
 var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
+/* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
    and shared pieces are written from one record (brand/sync-pieces.py). */
 /* v4.27, 12/28, James: one brand, Son of God. "We just kinda remove Rich Fit Sick altogether." The pieces listed in catalog.js under "off" are out of
@@ -285,8 +286,8 @@ function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePi
   '<section class="hx-scenes">'+shead('More of the life')+others.map(sceneDoor).join('')+'</section>'+join('')}}
 function home(){
  var seen={};
- var tiles=[['New in','new','sog-script-hoodie-d'],['Hoodies','shop/all/'+slug(CATS[1]),'sog-crest-hoodie-d'],['Outerwear','shop/all/'+slug(CATS[2]),'sog-outlaw-leather-d'],['Tees','shop/all/'+slug(CATS[0]),'ang-baby-tee-white-d'],
-  ['Accessories','shop/all/'+slug(CATS[5]),'sog-signet-p'],['Bags and caps','angel/'+slug(CATS[5]),'ang-shoulder-bag-a'],['Sports','scene/sports','rfs-sz-balaclava-p']].map(function(t){
+ var tiles=[['New in','new','sog-script-hoodie-d'],['Hoodies','shop/all/'+slug(CATS[1]),'sog-crest-hoodie-d'],['Outerwear','shop/all/'+slug(CATS[2]),'sog-outlaw-leather-d'],['Tees','shop/all/'+slug(CATS[0]),'sog-official-tee-cream-p'],
+  ['Accessories','shop/all/'+slug(CATS[5]),'sog-signet-p'],['Women\u2019s','scene/womens','ang-racing-jacket-p'],['Sports','scene/sports','rfs-sz-balaclava-p']].map(function(t){
   return '<a href="#/'+t[1]+'">'+pic(t[2],{sizes:'(max-width:760px) 50vw,33vw'})+'<span>'+t[0]+'</span></a>'}).join('');
  var pick=FRONT.map(function(i){return BY[i]}).filter(Boolean);pick.forEach(function(p){seen[p.id]=1});
  // the rare ones first: a few Angel pieces, shown large
@@ -311,9 +312,9 @@ function home(){
   '<section class="sec hx-lines">'+shead('Shop by','#/shop','Shop all')+'<div class="hx-doors">'+doors+'</div><div class="hx-designs rv"><span>Designs</span>'+designs+'</div></section>'+
   '<section class="sec">'+shead('Shop by category','#/shop','Shop all')+'<div class="tiles">'+tiles+'</div></section>'+
   '<section class="sec">'+shead('Drop 01','#/shop','All '+PRODUCTS.length+' pieces')+'<div class="grid">'+pick.map(function(p,n){return card(p,true)}).join('')+'</div></section>'+
-  '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','sog-pistola-balaclava-p','rfs-sz-ski-gloves-p','sog-bandana-a','ang-shades-a','sz-six-panel-cap-p'])+'</section>'+join('')};
+  '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','sog-pistola-balaclava-p','rfs-sz-ski-gloves-p','sog-bandana-a','sz-driving-gloves-p','sz-six-panel-cap-p'])+'</section>'+join('')};
 }
-var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-shoulder-bag']; // the Angel pieces the first page opens with
+var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-velour-jacket']; // the Angel pieces the first page opens with
 var HOMEBAND=['sog-outlaw-leather-p','ang-racing-jacket-p','rfs-moto-jersey-p','sog-dress-blues-varsity-p']; // the first thing on the store: four pieces, one from each line and one more of the house, each on its line's backdrop
 var FRONT=['sog-crest-hoodie','sog-dress-blues-varsity','ang-racing-jacket','sog-official-tee-cream','rfs-shell','sog-outlaw-leather','ang-cloud-hoodie','rfs-moto-jersey','sog-script-sweatpant','ang-heaven-ringer'];
 
@@ -376,7 +377,7 @@ function linePage(k,catSlug){
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
   '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
   '<section class="sec tight" id="pieces">'+shead(cur||(k==='sz'?'Club Issue':'The pieces'))+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
-  '<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>'+
+  ((LIFE[k]||[]).some(function(i){return HAVE[i]})?'<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>':'')+
   join(k)};
 }
 
