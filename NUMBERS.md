@@ -263,3 +263,7 @@ name or piece changed. The "small things" row is off the line pages.
 
 - SZ07 Club Raincoat off the store on Jay's word (December 28 call, 8:00 PM). A new athletic jacket takes its place under a new number once its picture passes.
 - W19 is locked as it looks now (his words: "I love W19.").
+
+## v4.41 (December 29, 2026)
+
+- SG28 and W34 off the store on Jay's word (December 28 call, 8:01 PM). W31, the skull cap with no cuff, is the one skull cap.
