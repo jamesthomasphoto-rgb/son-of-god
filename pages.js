@@ -87,7 +87,7 @@ var ALSO={tshirt:'tee',shirt:'tee shirt jersey rugby',pants:'pant trouser jean j
 var KIND={'Hoodies & knits':'','Tees & tops':'top tops','Dresses & sets':''}; // a type that joins two things does not make a knit a hoodie
 var INDEX=PRODUCTS.map(function(q){var cs=COLLS.filter(function(c){return c.items.indexOf(q.id)>-1}).map(function(c){return c.name}).join(' ');
  var hers=q.line==='angel'||/^rfs-w-/.test(q.id)||/^Women/.test(q.name),both=q.line==='rfs'&&q.cat==='Accessories',who=(hers||both?' women womens girls ladies':'')+(!hers||both?' men mens guys':''),flatten=function(t){return ' '+t.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' '};
- return{p:q,name:flatten(q.name+' '+LINES[q.line].name),rest:flatten([q.code,LINES[q.line].tag.replace(/'s\b/,''),q.cat in KIND?KIND[q.cat]:q.cat,q.colour[0],q.fit,q.fabric,q.art,q.details.join(' '),cs,who].join(' '))}});
+ return{p:q,name:flatten(q.name+' '+LINES[q.line].name),rest:flatten([q.code,LINES[q.line].tag.replace(/'s\b/,''),q.cat in KIND?KIND[q.cat]:q.cat,q.colour[0],q.fit,q.fabric,q.art,q.details.join(' '),cs,who,(S.GRP[q.id]||[q.id]).map(function(i){return BY[i].no+' '+BY[i].colour[0]}).join(' ')].join(' '))}});
 function find(q){
  var ws=String(q).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).slice(0,8);if(!ws.length)return [];
  return INDEX.map(function(x){var n=0;for(var i=0;i<ws.length;i++){var w=ws[i],s=x.name.indexOf(' '+w)>-1?9:x.rest.indexOf(' '+w+(w.length<4?' ':''))>-1?3:0; // a short word must be the whole word: tee is not teeth

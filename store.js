@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.31';
+var VERSION='4.32';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -35,6 +35,11 @@ var FLAT=C.flat||{}; // design drawings: piece id -> the side it shows
 var CUT={};(C.cut||[]).forEach(function(i){CUT[i]=1}); // each piece alone on white (backend/cut-white.py)
 var VKEY='sog-view',VIEW='alone';/* no worn pictures on the store (12/27): the switch is gone, the view is always the piece alone */ // the clothes lead (James, 12/27); Worn is a choice
 PRODUCTS.forEach(function(p){BY[p.id]=p});
+/* v4.32, 12/28, his word: "if it's just like the same thing in different colors, you should just group it all in as one item. And I can just change the color when I click on it."
+   catalog.js "groups": each list is one item in its colours, the first one leads. Lists show the leader only; its page offers the colours, and each colour keeps its own number and pictures. */
+var GRP={},ALLP=PRODUCTS;(C.groups||[]).forEach(function(g){g=g.filter(function(i){return BY[i]});if(g.length>1)g.forEach(function(i){GRP[i]=g})});
+function lead(p){var g=GRP[p.id];return !g||g[0]===p.id}
+PRODUCTS=PRODUCTS.filter(lead);
 if(VIEW==='alone'&&!PRODUCTS.some(function(p){var ph=own(p);return ph&&ph!==p.img[0]}))VIEW='worn'; // a kept choice means nothing in a store with no product photos: it would leave no way back
 var ORDER=['sog','angel','sz'].filter(function(k){return LINES[k]}); // v4.27: Rich Fit Sick is off the store; these are designs of one brand, not brands of their own
 var ROUTE=Object.create(null);ORDER.forEach(function(k){ROUTE[LINES[k].route]=k});
@@ -214,7 +219,7 @@ function card(p,mixed,view,now){
  var none=a?'':'<span class="none"><span>'+esc(ln.name)+'</span><span>Picture coming</span></span>';
  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>';
 }
-function meta(p){return '<div class="meta"><h3>'+esc(p.name)+'</h3><p><i style="background:'+esc(p.colour[1])+'"></i>'+esc(p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
+function meta(p){return '<div class="meta"><h3>'+esc(GRP[p.id]?p.name.replace(/,.*$/,''):p.name)+'</h3><p>'+(GRP[p.id]||[p.id]).map(function(i){return '<i style="background:'+esc(BY[i].colour[1])+'"></i>'}).join('')+esc(GRP[p.id]?GRP[p.id].length+' colours':p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
 function photoFirst(l){return l.filter(own).concat(l.filter(function(p){return !own(p)}))}
 // pictures of the life without a posed face in them: from behind, hands, helmets, the thing itself
@@ -429,7 +434,7 @@ function product(id){
  others.forEach(function(x){if(pick.length<4&&!seen[x.cat]&&half.indexOf(x)<0){seen[x.cat]=1;pick.push(x)}});
  others.forEach(function(x){if(pick.length<4&&pick.indexOf(x)<0&&half.indexOf(x)<0)pick.push(x)});
  // the same piece in another colour, the other half of a set, the collections it stands in, how to look after it, and what was opened before it
- var twins=others.filter(function(x){return x.name===p.name}),mates=(p.mates||[]).map(function(i){return BY[i]}).filter(function(x){return x&&x.id!==id});
+ var twins=GRP[id]?[]:others.filter(function(x){return x.name===p.name}),mates=(p.mates||[]).map(function(i){return BY[i]}).filter(function(x){return x&&x.id!==id});
  var inc=(P.colls||[]).filter(function(c){return c.items.indexOf(id)>-1}),wash=P.careText?P.careText(p):'',before=seenBefore(id).filter(function(x){return x.line===k&&pick.indexOf(x)<0&&half.indexOf(x)<0});
  return {key:'p:'+id,theme:k,title:p.name+', '+p.colour[0],html:
   '<nav class="crumbs" aria-label="You are here"><a class="bk" href="#/shop/all/'+slug(p.cat)+'" data-back>Back</a><span>/</span><a href="#/">Home</a><span>/</span><a href="#/shop">Shop all</a><span>/</span><a href="#/shop/all/'+slug(p.cat)+'">'+esc(p.cat)+'</a></nav>'+
@@ -438,7 +443,8 @@ function product(id){
    '<div class="row"><span class="code">'+(p.no?'<b class="pno">'+esc(p.no)+'</b>':'')+(/^RFS-/.test(p.code)?'':esc(p.code))+'</span>'+(p.club?'<span class="pclub">'+clb(p,1)+'Club Issue</span>':'')+(p.unisex?'<span class="pclub">Unisex</span>':'')+'<span><i class="sw" style="background:'+esc(p.colour[1])+'"></i> '+esc(p.colour[0])+'</span></div>'+
    (OPEN?'<p class="price" id="price">'+esc(priceLine(p,sel[id]))+'</p>':'')+
    '<p class="story">'+esc(p.story)+'</p>'+
-   (twins.length?'<div class="twins"><span>Also in</span>'+twins.map(function(x){return '<a href="#/p/'+x.id+'"><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+' '+ni(x)+'</a>'}).join('')+'</div>':'')+
+   (GRP[id]?'<div class="twins grp"><span>Colour</span>'+GRP[id].map(function(i){var x=BY[i];return '<a href="#/p/'+x.id+'"'+(x===p?' class="on" aria-current="true"':'')+'><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+' '+ni(x)+'</a>'}).join('')+'</div>':
+   twins.length?'<div class="twins"><span>Also in</span>'+twins.map(function(x){return '<a href="#/p/'+x.id+'"><i class="sw" style="background:'+esc(x.colour[1])+'"></i> '+esc(x.colour[0])+' '+ni(x)+'</a>'}).join('')+'</div>':'')+
    '<div class="lab"><span>'+sizeLab+'</span><a href="#/size">Size guide</a></div>'+
    '<div class="sizes" role="group" aria-label="'+sizeLab+'">'+p.sizes.map(function(s){return sizeBtn(p,s)}).join('')+'</div>'+
    (OPEN?'<p class="msg sizemsg" id="sizemsg" role="status" aria-live="polite"></p>':'')+
@@ -540,7 +546,7 @@ function onward(){var L=FIRST.map(function(i){return BY[i]}).filter(function(x){
 function missing(){return {key:'missing',theme:'sog',title:'Not found',html:'<section class="sec" style="min-height:46vh;display:flex;flex-direction:column;justify-content:center">'+head('Nothing here','Lost','That page is not in the store.','h1')+'<div class="btns" style="justify-content:center"><a class="btn solid" href="#/shop">Shop all</a></div></section>'+onward()}}
 
 /* ---------- the other pages (pages.js) ---------- */
-var kit={ni:ni,num:num,pof:pof,C:C,LINES:LINES,PRODUCTS:PRODUCTS,BY:BY,ORDER:ORDER,ROUTE:ROUTE,HAVE:HAVE,CATS:CATS,COPY:COPY,T:T,OPEN:OPEN,SHOP:SHOP,PREVIEW:PREVIEW,CONTACT:CONTACT,sel:sel,esc:esc,slug:slug,pic:pic,flat:flat,card:card,head:head,lockup:lockup,crest:crest,cv:cv,
+var kit={ni:ni,num:num,pof:pof,GRP:GRP,ALLP:ALLP,C:C,LINES:LINES,PRODUCTS:PRODUCTS,BY:BY,ORDER:ORDER,ROUTE:ROUTE,HAVE:HAVE,CATS:CATS,COPY:COPY,T:T,OPEN:OPEN,SHOP:SHOP,PREVIEW:PREVIEW,CONTACT:CONTACT,sel:sel,esc:esc,slug:slug,pic:pic,flat:flat,card:card,head:head,lockup:lockup,crest:crest,cv:cv,
  chips:chips,results:results,closeRow:closeRow,closeUps:closeUps,join:join,joinForm:joinForm,firstHave:firstHave,once:once,left:left,wideOf:wideOf,side:side,FULL:FULL,full:full,sizeBtn:sizeBtn,priceLine:priceLine,policies:policies,missing:missing,onward:onward};
 var P=typeof window.SOG_PAGES==='function'?window.SOG_PAGES(kit):{pages:{}}; // without pages.js the shop itself still works
 var DOORS=window.SOG_DOORS==='closed'&&P.pages.doors,INSIDE={lookbook:1,privacy:1,terms:1,accessibility:1,contact:1,notify:1}; // closed doors: these can still be read

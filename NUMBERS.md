@@ -193,3 +193,9 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 - Club Issue pieces stand first in every list of the shop (Accessories: W27, W24, W25, W26, G07, U07, W07 lead).
 - A number now also stands on every picture of a piece on its own page, on the four pictures at the top of a design's page, on each piece in a set picture and on collection tiles; lifestyle pictures in the menu and at the top of a section carry their L number.
 - `version.json` names the live version. The store reads it when it opens and when it comes back to the front, and loads the newest files by itself. Bump it with every release (`v` = the version, `q` = the ?v= number).
+
+## December 28, 2026, v4.32: one item in its colours
+
+- His word: "if it's just like the same thing in different colors, you should just group it all in as one item. And I can just change the color when I click on it." `groups` in catalog.js: each list is one item, the first id leads and is the card in every list; the piece page offers the colours; **each colour keeps its own number**, pictures and Club Issue crown.
+- Groups: Balaclava W27 with W29, W30, W32 (his word). Cargo Short U09 with SZ01, SZ02, SZ03. Club Tracksuit W15 with W12. Women's Ski Suit W10 with W16. Swim Short U03 with U13. Angel Crop Tank AN22 with AN24. Angel Snow Set AN23 with AN25. Pistola Long Sleeve SG22 with SG23.
+- Counts on the store now count items, not colours (101 numbered pieces, 90 items).
