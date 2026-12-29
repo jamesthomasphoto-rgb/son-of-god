@@ -180,3 +180,8 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 
 - His word on the call, about 7:00 PM: **AN01, AN02, AN07, AN08, AN15, AN16, AN17, AN18, AN19 are off the store** (Angel Baby Tee, Rhinestone Baby Tee, Wings Zip Hoodie, Angel Sweat Hoodie, Pistola Long Sleeve, Halo Cardigan, Angel Nameplate Necklace, Wing Shoulder Bag, Halo Shades). Out of view, not deleted: they are in `off` in catalog.js with every picture still in the repo, and the store as it stood is the branch `backups-2026-12-28-before-angel-five`. Their numbers are not used again.
 - The two collections that were built on them (Baby Tees, After Dark) are parked in `collectionsOff` in catalog.js. 123 pieces on the store.
+
+## December 28, 2026, v4.30: AN20 off, W19 unisex
+
+- **AN20 Sweetheart Crew is off the store** on his word, same handling as the nine before it (in `off`, nothing deleted, number not reused). Its collection (Sweetheart) is parked in `collectionsOff`. 122 pieces on the store.
+- **W19 is unisex** (his word: "some of these things would be unisex, like W19"): its name is Lounge Set, it stands in Women's and in Streetwear, one item, one number. Set in the shared record (`unisex`), so both sites carry it.

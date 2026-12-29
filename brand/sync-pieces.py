@@ -112,19 +112,24 @@ def main(argv):
             C['products'].insert(last + 1, p); by[no] = p
             added.append(no + ' ' + r['name'])
         else:
-            was = (p['name'], list(p['details']), p.get('club'))
+            was = (p['name'], list(p['details']), p.get('club'), p.get('unisex'))
             p['name'] = r['name']
             keep = [d for d in p['details'] if not re.match(r'Club Issue [A-Z]\d+$', d)]
             if no not in KEEP_DETAILS and det and [d.lower() for d in det] != [d.lower() for d in keep]:
                 p['details'] = det
             else:
                 p['details'] = keep
-            now = (p['name'], list(p['details']), r.get('clubIssueOrder') if r.get('clubIssue') else None)
+            now = (p['name'], list(p['details']), r.get('clubIssueOrder') if r.get('clubIssue') else None, 1 if r.get('unisex') else None)
             if was != now:
                 changed.append('%s %s: %s' % (no, p['id'], '; '.join(x for x in [
                     ('name "%s" -> "%s"' % (was[0], now[0])) if was[0] != now[0] else '',
                     ('details %s -> %s' % (was[1], now[1])) if was[1] != now[1] else '',
-                    ('club %s -> %s' % (was[2], now[2])) if was[2] != now[2] else ''] if x)))
+                    ('club %s -> %s' % (was[2], now[2])) if was[2] != now[2] else '',
+                    ('unisex %s -> %s' % (was[3], now[3])) if was[3] != now[3] else ''] if x)))
+        if r.get('unisex'):
+            p['unisex'] = 1                      # worn by anyone: shown in Women's and in Streetwear, one item, one number
+        else:
+            p.pop('unisex', None)
         if r.get('clubIssue'):
             p['club'] = r.get('clubIssueOrder') or 99
         else:
