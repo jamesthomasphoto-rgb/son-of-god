@@ -11,7 +11,7 @@ def mod(n, f):
     sp = importlib.util.spec_from_file_location(n, os.path.join(HERE, f)); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 gb = mod('gb', 'gray-backdrop.py'); ri = mod('ri', 'recolour-ivory.py')
 SRC = {'SZ01': 'sz-cargo-short-oxblood-p', 'SZ02': 'sz-cargo-short-cream-p', 'SZ03': 'sz-cargo-short-heather-p'}
-CROWN_W = 46
+CROWN_W = 40
 
 def garment(a):
     plate = gb.plate()
@@ -20,10 +20,9 @@ def garment(a):
     lab, n = nd.label(m); sizes = nd.sum(m, lab, range(1, n + 1))
     return lab == (1 + int(np.argmax(sizes)))
 
-def flap(m):
-    """where the crown sits: on the flap of the pocket at the viewer's right (the wearer's left)"""
-    ys, xs = np.where(m); x1 = xs.max(); y0, y1 = ys.min(), ys.max()
-    return int(x1 - 0.062 * (x1 - xs.min())), int(y0 + 0.455 * (y1 - y0))
+FLAP = {'SZ01': (905, 671), 'SZ02': (902, 791), 'SZ03': (900, 786), 'U09': (902, 791)}   # the middle of the wearer's left pocket flap, by eye on each picture
+def flap(m, k=None):
+    return FLAP[k]
 
 def crown(img, m, at, tone=1.0):
     c = Image.open(os.path.join(ROOT, 'assets/logo/sz/crown.webp')).convert('RGBA')
@@ -58,8 +57,8 @@ def run(outdir):
     for k, a in list(pics.items()):
         m = garment(a)
         if k == 'SZ02': pics['U09'] = black_from(a.copy(), m); mU = m
-        pics[k] = crown(a, m, flap(m))
-    pics['U09'] = crown(pics['U09'], mU, flap(mU))
+        pics[k] = crown(a, m, flap(m, k), 1.0 if k == 'SZ01' else 0.74)   # on light cloth the gold thread is a shade deeper, so it reads
+    pics['U09'] = crown(pics['U09'], mU, flap(mU, 'U09'))
     for k, a in pics.items(): Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(os.path.join(outdir, k + '.png'))
 
 if __name__ == '__main__':

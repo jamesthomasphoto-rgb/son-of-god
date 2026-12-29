@@ -245,3 +245,10 @@ name or piece changed. The "small things" row is off the line pages.
   the locked crown). W14 shows its earlier picture on the W35 gray again and stands as its own item until the redo passes.
 - The small version note in the footer had stayed at v4.34 in v4.35 and v4.36 (the CSS part of v4.35 was not applied). It is
   right again, and the gray card placeholder of v4.35 is in.
+
+## v4.38 (December 29, 2026): W02 is the ivory of W35, three more off
+
+- W02 (ivory zip hoodie) is a colour of W35 on Jay's word ("That should just be a part of the dark hoodie"); it keeps its number.
+- Off the store on Jay's word (December 28 call, 7:57 to 7:58 PM), nothing deleted, numbers not reused: S09, W06, S10.
+- A colour of another piece no longer stands alone anywhere (scene pages, "Wear it with", "Seen before"): W16 only shows inside W10.
+- Locked as they look now, no redraws (his words: "I love W15. I love W12." "all the balaclavas are so ... sick"): W15, W12, W27, W29, W30, W32.

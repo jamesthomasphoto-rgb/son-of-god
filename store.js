@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.37';
+var VERSION='4.38';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -39,6 +39,7 @@ PRODUCTS.forEach(function(p){BY[p.id]=p});
    catalog.js "groups": each list is one item in its colours, the first one leads. Lists show the leader only; its page offers the colours, and each colour keeps its own number and pictures. */
 var GRP={},ALLP=PRODUCTS;(C.groups||[]).forEach(function(g){g=g.filter(function(i){return BY[i]});if(g.length>1)g.forEach(function(i){GRP[i]=g})});
 function lead(p){var g=GRP[p.id];return !g||g[0]===p.id}
+var GRP_LEAD=lead;
 PRODUCTS=PRODUCTS.filter(lead);
 if(VIEW==='alone'&&!PRODUCTS.some(function(p){var ph=own(p);return ph&&ph!==p.img[0]}))VIEW='worn'; // a kept choice means nothing in a store with no product photos: it would leave no way back
 var ORDER=['sog','angel','sz'].filter(function(k){return LINES[k]}); // v4.27: Rich Fit Sick is off the store; these are designs of one brand, not brands of their own
@@ -286,7 +287,7 @@ SCENES.push(
  {id:'womens',kick:'Shop by',name:'Women\u2019s',text:'A small run of pieces, designed with one woman in mind.',pic:'assets/sz/ballroom.webp',aim:'50% 55%',door:1,sec:1,
   items:PRODUCTS.filter(isW).map(function(p){return p.id})});
 function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i].id===id)return SCENES[i];return null}
-function scenePieces(s){return s.items.map(function(i){return BY[i]}).filter(Boolean)}
+function scenePieces(s){return s.items.map(function(i){return BY[i]}).filter(function(p){return p&&lead(p)})} // a colour of another piece never stands alone
 var LNO={snow:'L01','after-dark':'L02',coast:'L03',pistola:'L04',sz:'L05',sog:'L06',angel:'L08',sports:'L09',streetwear:'L10',womens:'L11',acc:'L12'}; // L07 was Rich Fit Sick: not used again
 function sceneDoor(s){var n=scenePieces(s).length;
  return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO[s.id]||'')+'<span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
@@ -396,7 +397,7 @@ function linePage(k,catSlug){
  
  var items=[{label:'All',n:list.length,href:'#/'+ln.route,on:!cur}].concat(cats.map(function(x){return{label:x,n:list.filter(function(p){return p.cat===x}).length,href:'#/'+ln.route+'/'+slug(x),on:x===cur}}));
  var sep=null;if(k==='sz'&&!cur){var cl=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),other=list.filter(function(p){return cl.indexOf(p)<0});var bk=byKind(list);shown=bk.list;sep=bk.seps}
- if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
+ if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'&&GRP_LEAD(p)}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
  var res=results(shown,false,cur?'':k,0,sep),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
   '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].filter(function(i){return HAVE[i]}).map(function(i,n){var q=pof(i);return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})+(q&&q.no?'<span class="no q'+n+'">'+esc(q.no)+'</span>':'')}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
@@ -474,8 +475,8 @@ function product(id){
    '<div class="pend">'+(inc.length?'<p class="inc"><span>In</span>'+inc.map(function(c){return '<a href="#/c/'+c.id+'">'+esc(c.name)+'</a>'}).join('')+'</p>':'')+'<span class="pa"><a class="plain" href="#/contact/'+esc(id)+'">Ask about this piece</a><button type="button" class="plain" data-copy>Copy link</button></span></div>'+
   '</div></section>'+
   '<div class="buy" id="buy" aria-hidden="true"><span><b>'+esc(p.name)+'</b><i>'+esc(p.colour[0])+'</i></span><button class="btn solid" type="button" tabindex="-1" data-buy="'+esc(id)+'">'+addLabel(id)+'</button></div>'+
-  '<section class="sec">'+head(ln.name,k==='rfs'?'Run it with':'Wear it with','')+'<div class="grid">'+pick.map(function(x){return card(x,false)}).join('')+'</div></section>'+
-  (before.length>1?'<section class="sec tight seen">'+head('You looked at','Seen before','')+'<div class="grid">'+before.slice(0,4).map(function(x){return card(x,true)}).join('')+'</div></section>':'')+
+  '<section class="sec">'+head(ln.name,k==='rfs'?'Run it with':'Wear it with','')+'<div class="grid">'+pick.filter(lead).map(function(x){return card(x,false)}).join('')+'</div></section>'+
+  (before.length>1?'<section class="sec tight seen">'+head('You looked at','Seen before','')+'<div class="grid">'+before.filter(lead).slice(0,4).map(function(x){return card(x,true)}).join('')+'</div></section>':'')+
   join(k)};
 }
 

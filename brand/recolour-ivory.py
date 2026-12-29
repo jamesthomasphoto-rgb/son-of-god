@@ -64,7 +64,8 @@ def relay(ink):
 
 def run(src, out):
     a = np.asarray(Image.open(src).convert('RGB'), np.float32)
-    m = gb.matte_dark(a, gap=56)                                           # the cloth only, not its shadow
+    m = gb.matte_dark(a, gap=56)
+    m = nd.gaussian_filter(nd.binary_fill_holes(m).astype(np.float32), 2.6) > 0.5   # one calm outline, no torn edge                                           # the cloth only, not its shadow
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
     L = a.mean(2)
     red = np.clip(R - G - 6, 0, None) * ((G - B) < 12) * m
@@ -73,6 +74,13 @@ def run(src, out):
     yel = np.clip(np.minimum(R - B - 14, (G - B - 6) * 2), 0, None) * nd.binary_erosion(m, iterations=3)
     gold = np.clip(yel / max(np.percentile(yel[yel > 20], 85), 30), 0, 1) if (yel > 20).any() else yel * 0          # gold thread and metal
     old = nd.binary_dilation(photo_ink > .04, iterations=2) if RELAY and 'photo_ink' in dir() else np.zeros_like(m)
+    # a gold crown (wide, and big enough) is not kept as pixels: the cloth is closed under it and the locked crown file is laid fresh
+    crown_at = None
+    gl, gn = nd.label(nd.binary_dilation(gold > .25, iterations=4))
+    for i in range(1, gn + 1):
+        ys, xs = np.where(gl == i)
+        if xs.max() - xs.min() > 70 and (xs.max() - xs.min()) > 1.05 * (ys.max() - ys.min()) and len(xs) > 2500:
+            crown_at = (xs.min() + 4, ys.min() + 4, xs.max() - 4, ys.max() - 4); old = old | nd.binary_dilation(gl == i, iterations=3); gold = np.where(gl == i, 0, gold)
     plain = m & (ink < .04) & (gold < .04) & ~old
     w = nd.gaussian_filter(plain.astype(np.float32), 6) + 1e-4
     Lloc = nd.gaussian_filter(np.where(plain, np.minimum(L, 95), 0), 6) / w   # the cloth's own tone round each spot
@@ -86,20 +94,29 @@ def run(src, out):
     Ls = np.where(w2 > .45, Ls, nd.gaussian_filter(np.where(fab, L, 0), 14.0) / w3)   # under wide strokes: the tone from further out                 # the cloth under lettering and marks
     Lf = np.where(fab, L, Ls)
     ref = np.percentile(L[fab], 80)
-    shade = np.clip((np.maximum(Lf, 4) / ref) ** 0.30, 0.58, 1.04) * 0.975
+    shade = (np.maximum(Lf, 4) / ref) ** 0.42
+    shade = shade + 0.9 * (shade - nd.gaussian_filter(shade, 7)) + 0.5 * (shade - nd.gaussian_filter(shade, 1.6))   # seams, ribs and folds read as they do on W13
+    shade = np.clip(shade, 0.50, 1.07) * 0.965
     new = IVORY[None, None] * shade[..., None]
     f = ink[..., None]
     new = new * (1 - f) + OX[None, None] * (0.92 + 0.12 * shade[..., None]) * f
     GOLD = np.array([176, 138, 66], np.float32)
     new = new * (1 - gold[..., None]) + GOLD[None, None] * (0.75 + 0.5 * np.clip(L / 190, 0, 1))[..., None] * gold[..., None]
     new = new * (1 - lab[..., None]) + a * lab[..., None]
+    if crown_at:
+        x0, y0, x1, y1 = crown_at
+        cr = Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets/logo/sz/crown.webp')).convert('RGBA')
+        cw = x1 - x0; ch = int(round(cw * cr.height / cr.width)); cy = (y0 + y1) // 2 - ch // 2
+        ca = np.asarray(cr.resize((cw, ch), Image.LANCZOS), np.float32); al = ca[..., 3:] / 255
+        reg = new[cy:cy + ch, x0:x0 + cw]
+        new[cy:cy + ch, x0:x0 + cw] = reg * (1 - al) + ca[..., :3] * 0.80 * al
     # the thin dark rim the black cloth left on the ground goes; the ground and its soft shadow stay
     far = nd.binary_dilation(m, iterations=12)
     wo = nd.gaussian_filter((~far).astype(np.float32), 8.0) + 1e-4
     ground = np.stack([nd.gaussian_filter(np.where(~far, a[..., c], 0), 8.0) / wo for c in range(3)], -1)
     ring = nd.binary_dilation(m, iterations=3) & ~m
     base = np.where(ring[..., None], np.maximum(a, ground * 0.70), a)     # a shadow may stay, the black cloth's edge may not
-    A = np.clip((nd.gaussian_filter(m.astype(np.float32), 1.4) - 0.5) * 2.2 + 0.5, 0, 1)[..., None]   # one smooth outline
+    A = np.clip((nd.gaussian_filter(m.astype(np.float32), 1.1) - 0.5) * 1.8 + 0.5, 0, 1)[..., None]   # one smooth outline
     Image.fromarray((base * (1 - A) + new * A).clip(0, 255).astype(np.uint8)).save(out)
 
 if __name__ == '__main__':
