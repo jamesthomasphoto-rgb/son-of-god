@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.33';
+var VERSION='4.34';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -316,12 +316,14 @@ function home(){
  if(ps&&scenePieces(ps).length)designs+='<a href="#/scene/pistola">'+lno(LNO.pistola)+'Pistola<em>'+scenePieces(ps).length+'</em></a>';
  if(0)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO.pistola)+'<span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
  var szAll=PRODUCTS.filter(function(p){return p.line==='sz'}),clubP=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),restP=szAll.filter(function(p){return clubP.indexOf(p)<0});
+ var bk=byKind(szAll);
  var grid=function(l,first){return '<div class="grid">'+l.map(function(p,n){return card(p,true,undefined,first&&n<4)}).join('')+'</div>'};
  var others=designs.replace(/<a href="#\/silenzio">.*?<\/a>/,'')+'<a href="#/shop">Shop all<em>'+PRODUCTS.length+'</em></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home short" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span></p></div></section>'+
   '<section class="sec hx-club" id="pieces"><div class="hx-head rv"><span class="kicker">The store</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>'+szAll.length+' pieces. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece.</p></div>'+
-   shead('Club Issue')+grid(clubP,1)+'<div class="hx-more">'+shead('More from Silenzio')+'</div>'+grid(restP)+'</section>'+
+   '<div class="hx-jump rv">'+bk.seps.map(function(x){return '<button type="button" data-act="kind" data-k="'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></button>'}).join('')+'</div>'+
+   bk.seps.map(function(x,i){return '<h3 class="hx-kind" id="k-'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></h3>'+grid(bk.list.slice(x.at,x.at+x.n),i===0)}).join('')+'</section>'+
   '<section class="sec hx-lines">'+shead('The rest of the store')+'<div class="hx-designs rv"><span>Designs</span>'+others+'</div></section>'+join('')};
 }
 var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-velour-jacket']; // the Angel pieces the first page opens with
@@ -344,10 +346,22 @@ function endTiles(n,k,items){ // items = the page shows these pieces only, so on
 }
 function closeRow(res,n,k,items){return res.replace('<!--end-->','')} // after everything on the page that needs a certain picture has taken it
 var COLS=4;
+// v4.34, his word: "organize all these things by the style... if there's pants, they go together in order". Every list stands by kind of piece; inside a kind the Club Issue pieces first, then by number
+var KINDS=[['hoodies','Hoodies and sweatshirts'],['jackets','Jackets'],['pants','Pants'],['shorts','Shorts'],['sets','Sets'],['tees','Tees and tops'],['womens','Women\u2019s'],['hats','Hats and balaclavas'],['gloves','Gloves'],['acc','Accessories']];
+var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05',jackets:'W05 W18 U02 SZ06 SZ07',pants:'W11 W06 W28 SZ04',shorts:'U09 SZ01 SZ02 SZ03 U15 S09 U14 U03 U13',sets:'W15 W12 W13 W19 W14',tees:'S01 S02 S03 S04 S05 S06 S10 S13 S14 U01 U04',womens:'W09 W10 W16 S11 S12 U10 U11',hats:'W27 W29 W30 W32 W07 W31 W34',gloves:'W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
+var KOF={};Object.keys(KIND_NO).forEach(function(k){KIND_NO[k].split(' ').forEach(function(n){KOF[n]=k})});
+function kindOf(p){if(KOF[p.no])return KOF[p.no];var n=p.name.toLowerCase(),c=p.cat;
+ if(p.line==='angel')return 'womens';
+ if(c===CATS[1])return 'hoodies';if(c===CATS[2])return 'jackets';if(c===CATS[3])return /short/.test(n)?'shorts':'pants';if(c===CATS[4])return 'sets';if(c===CATS[0])return 'tees';
+ return /glove/.test(n)?'gloves':/\b(cap|beanie|balaclava|hat)\b/.test(n)?'hats':'acc'}
+function noKey(p){var m=/^([A-Z]+)(\d+)/.exec(p.no||'');return m?[m[1],+m[2]]:['ZZ',0]}
+function byKind(list){var o=[],seps=[];KINDS.forEach(function(k){var l=list.filter(function(p){return kindOf(p)===k[0]}).sort(function(a,b){if(!!a.club!==!!b.club)return a.club?-1:1;if(a.club&&b.club)return a.club-b.club;var x=noKey(a),y=noKey(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
+ if(l.length){seps.push({at:o.length,label:k[1],n:l.length,id:k[0]});o=o.concat(l)}});return{list:o,seps:seps}}
 function results(list,mixed,bannerLine,top,sep){ // top = the listing opens the page, so its first row is asked for at once. sep = {at,label}: the list comes in its own order, with a divider before piece number at
  var out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<4)});
  if(!sep)list=photoFirst(list);out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<5)});
- if(sep&&sep.at>0&&sep.at<out.length)out.splice(sep.at,0,'<p class="gsep">'+esc(sep.label)+'</p>');
+ if(sep&&sep.length!==undefined){sep.slice().reverse().forEach(function(x){out.splice(x.at,0,'<p class="gsep kd'+(x.at?'':' k0')+'" id="k-'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></p>')})}
+ else if(sep&&sep.at>0&&sep.at<out.length)out.splice(sep.at,0,'<p class="gsep">'+esc(sep.label)+'</p>');
  if(0){
   var im=left(WIDE.banner[bannerLine]||[])[0]; // only a picture that does not stand on the page yet
   if(im)out.splice(8,0,'<div class="banner rv">'+pic(im,{sizes:'100vw',alt:LINES[bannerLine].name+' campaign'})+'<div class="in"><span class="q">'+esc(COPY[bannerLine].quote)+'</span></div></div>');
@@ -381,13 +395,13 @@ function linePage(k,catSlug){
  var shown=cur?list.filter(function(p){return p.cat===cur}):list;
  
  var items=[{label:'All',n:list.length,href:'#/'+ln.route,on:!cur}].concat(cats.map(function(x){return{label:x,n:list.filter(function(p){return p.cat===x}).length,href:'#/'+ln.route+'/'+slug(x),on:x===cur}}));
- var sep=null;if(k==='sz'&&!cur){var cl=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),other=list.filter(function(p){return cl.indexOf(p)<0});shown=cl.concat(other);sep={at:cl.length,label:'More from Silenzio'}}
+ var sep=null;if(k==='sz'&&!cur){var cl=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),other=list.filter(function(p){return cl.indexOf(p)<0});var bk=byKind(list);shown=bk.list;sep=bk.seps}
  if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
  var res=results(shown,false,cur?'':k,0,sep),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
   '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].filter(function(i){return HAVE[i]}).map(function(i,n){var q=pof(i);return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})+(q&&q.no?'<span class="no q'+n+'">'+esc(q.no)+'</span>':'')}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
-  '<section class="sec tight" id="pieces">'+shead(cur||(k==='sz'?'Club Issue':'The pieces'))+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
-  ((LIFE[k]||[]).some(function(i){return HAVE[i]})?'<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>':'')+
+  '<section class="sec tight" id="pieces">'+shead(cur||'The pieces')+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
+  (0&&(LIFE[k]||[]).some(function(i){return HAVE[i]})?'<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>':'')+
   join(k)};
 }
 
@@ -397,7 +411,7 @@ function shop(a,b){
  var cats=CATS.filter(function(x){return base.some(function(p){return p.cat===x})});
  var cur=cats.filter(function(x){return slug(x)===cat})[0]||'';
  var shown=cur?base.filter(function(p){return p.cat===cur}):base;
- shown=shown.filter(function(p){return p.club}).sort(function(x,y){return x.club-y.club}).concat(shown.filter(function(p){return !p.club})); // v4.31: the Club Issue pieces stand first in every list of the shop
+ var bkS=byKind(shown);shown=bkS.list; // v4.34: by kind of piece, Club Issue first inside each kind
  var pre='#/shop/'+(k?LINES[k].route:'all');
  // each row counts inside the other row's choice, so a chip's number is what its page shows; a line with none of the chosen type is shown but is not a link
  var within=function(x){return PRODUCTS.filter(function(p){return(!x||p.line===x)&&(!cur||p.cat===cur)}).length};
@@ -406,7 +420,7 @@ function shop(a,b){
  var r2=[{label:'Everything',n:base.length,href:k?pre:'#/shop',on:!cur}].concat(cats.map(function(x){return{label:x,n:base.filter(function(p){return p.cat===x}).length,href:pre+'/'+slug(x),on:x===cur}}));
  return {key:'shop',theme:'sog',title:[k?LINES[k].name:'',cur,'Shop all'].filter(Boolean).join(' · '),html:
   '<section class="sec tight shoptop">'+head('Drop 01','Shop all',PRODUCTS.length+T.shopLede,'h1')+
-  '<div class="shopl"><div id="chipwrap">'+chips(r1,'Filter by design')+chips(r2,'Filter by type')+'</div>'+closeRow(results(shown,true,'',1),shown.length,k)+'</div></section>'+join('')};
+  '<div class="shopl"><div id="chipwrap">'+chips(r1,'Filter by design')+chips(r2,'Filter by type')+'</div>'+closeRow(results(shown,true,'',1,bkS.seps),shown.length,k)+'</div></section>'+join('')};
 }
 
 var SEEN='sog-seen';
@@ -800,6 +814,7 @@ function onClick(e){
   if(act==='menu'){fillMenu();openPanel('sheet')}
   else if(act==='list'){openDrawer()}
   else if(act==='film'){playFilm(a)}
+  else if(act==='kind'){toPart('k-'+a.getAttribute('data-k'))}
   else if(act==='pieces'||act==='filter'){toPart(act==='pieces'?'pieces':'chipwrap',act==='filter')}
   else{closeAll()}
   if(a.tagName!=='A')return}

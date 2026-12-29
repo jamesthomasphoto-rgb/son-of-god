@@ -210,3 +210,11 @@ Checked with the contrast pushed five times: no box or seam. The old pictures, e
 `assets/img/backup-2026-12-29/`. No number changed.
 
 Held, still as before: W16 (white fur trim does not cut cleanly), W34 (cap set, to be redrawn as skull caps).
+
+## v4.34 (December 29, 2026): the store by kind of piece
+
+The opening page, the Silenzio page and Shop all list the pieces by kind, in this order: Hoodies and sweatshirts, Jackets,
+Pants, Shorts, Sets, Tees and tops, Women's, Hats and balaclavas, Gloves, Accessories. A heading with the count stands over
+each kind and the opening page has a jump row. Inside a kind the Club Issue pieces come first with their crown, then the
+rest by number. Each piece shows once (W19 under Sets). The kinds are set in `store.js` (`KIND_NO`, `kindOf`). No number,
+name or piece changed. The "small things" row is off the line pages.
