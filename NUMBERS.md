@@ -218,3 +218,13 @@ Pants, Shorts, Sets, Tees and tops, Women's, Hats and balaclavas, Gloves, Access
 each kind and the opening page has a jump row. Inside a kind the Club Issue pieces come first with their crown, then the
 rest by number. Each piece shows once (W19 under Sets). The kinds are set in `store.js` (`KIND_NO`, `kindOf`). No number,
 name or piece changed. The "small things" row is off the line pages.
+
+## v4.35 (December 29, 2026): Full Sets first, quicker pictures, seven pieces off
+
+- Full Sets is the first kind on every list: W15 (with W12), W13, W19, W09, W10 (with W16), W14. They no longer stand under Women's.
+- Off the store on Jay's word (December 28 call, 7:41 to 7:42 PM), nothing deleted, numbers not reused: U14, U03 with its
+  black colour U13, S14, S03, S04, S02, S01. Taken off with `brand/take-off.py`.
+- Lists use card-size WebP pictures (`assets/img/s/<id>.webp`), the pictures further down are fetched in order before they
+  are scrolled to, a failed picture is asked for once more, and a card waiting for its picture is the plain W35 gray.
+- W09, S11 and S12 stand larger in their frames (the empty band between the two pieces is cut down).
+- Nine Silenzio pieces (U09, U15, SZ01 to SZ07) showed their design drawing on the opening page; they show their photo now.

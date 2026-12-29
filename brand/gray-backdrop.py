@@ -187,6 +187,16 @@ def matte_light(a, lum=226, warm=8):
     sizes = nd.sum(m, lab, range(1, n + 1))
     return np.isin(lab, [i + 1 for i, z in enumerate(sizes) if z >= 0.004 * sizes.max()])
 
+def tighten(rgb, m, gap=0.06):
+    """two pieces laid side by side with a wide empty band between them: the band is cut down, so both stand larger in the frame"""
+    cols = m.any(0); xs = np.where(cols)[0]; x0, x1 = xs.min(), xs.max()
+    want = int(gap * (x1 - x0)); keep = np.ones(m.shape[1], bool); run = []
+    for x in range(x0, x1 + 1):
+        if not cols[x]: run.append(x); continue
+        if len(run) > want: keep[run[want // 2: len(run) - (want - want // 2)]] = False
+        run = []
+    return rgb[:, keep], m[:, keep]
+
 def save(im, pid):
     for sub, size, q in (('', (W, H), 90), ('s/', (640, 853), 86)):
         dst = os.path.join(ROOT, 'assets/img', sub + pid + '.jpg')

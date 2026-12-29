@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.34';
+var VERSION='4.35';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -103,7 +103,7 @@ var OPENING=['look-sog-10','look-angel-3','look-rfs-2','look-sog-2','look-angel-
 /* ---------- small helpers ---------- */
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function src(id,small){return 'assets/img/'+(small?'s/':'')+id+'.jpg'}
+function src(id,small){return 'assets/img/'+(small?'s/'+id+'.webp':id+'.jpg')} // v4.35: lists take the card-size WebP, the piece page the full picture
 // no picture stands twice on one page (12/26): a page notes what it shows (the picture under a pointer does not count), and every place that has a choice takes the first of its pictures that is not on the page yet
 var SHOWN={};
 function once(a){return firstHave(a.filter(function(i){return !SHOWN[i]}))||firstHave(a)}
@@ -347,8 +347,8 @@ function endTiles(n,k,items){ // items = the page shows these pieces only, so on
 function closeRow(res,n,k,items){return res.replace('<!--end-->','')} // after everything on the page that needs a certain picture has taken it
 var COLS=4;
 // v4.34, his word: "organize all these things by the style... if there's pants, they go together in order". Every list stands by kind of piece; inside a kind the Club Issue pieces first, then by number
-var KINDS=[['hoodies','Hoodies and sweatshirts'],['jackets','Jackets'],['pants','Pants'],['shorts','Shorts'],['sets','Sets'],['tees','Tees and tops'],['womens','Women\u2019s'],['hats','Hats and balaclavas'],['gloves','Gloves'],['acc','Accessories']];
-var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05',jackets:'W05 W18 U02 SZ06 SZ07',pants:'W11 W06 W28 SZ04',shorts:'U09 SZ01 SZ02 SZ03 U15 S09 U14 U03 U13',sets:'W15 W12 W13 W19 W14',tees:'S01 S02 S03 S04 S05 S06 S10 S13 S14 U01 U04',womens:'W09 W10 W16 S11 S12 U10 U11',hats:'W27 W29 W30 W32 W07 W31 W34',gloves:'W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
+var KINDS=[['sets','Full Sets'],['hoodies','Hoodies and sweatshirts'],['jackets','Jackets'],['pants','Pants'],['shorts','Shorts'],['tees','Tees and tops'],['womens','Women\u2019s'],['hats','Hats and balaclavas'],['gloves','Gloves'],['acc','Accessories']];
+var KIND_NO={hoodies:'W35 W01 W02 W17 W04 W03 SZ05',jackets:'W05 W18 U02 SZ06 SZ07',pants:'W11 W06 W28 SZ04',shorts:'U09 SZ01 SZ02 SZ03 U15 S09',sets:'W15 W12 W13 W19 W14 W09 W10 W16',tees:'S01 S02 S05 S06 S10 S13 U01 U04',womens:'S11 S12 U10 U11',hats:'W27 W29 W30 W32 W07 W31 W34',gloves:'W24 W25 W26',acc:'U07 G07 W08 S08 S15 G02 G03 G04 G05'};
 var KOF={};Object.keys(KIND_NO).forEach(function(k){KIND_NO[k].split(' ').forEach(function(n){KOF[n]=k})});
 function kindOf(p){if(KOF[p.no])return KOF[p.no];var n=p.name.toLowerCase(),c=p.cat;
  if(p.line==='angel')return 'womens';
@@ -935,6 +935,8 @@ function after(){
  var ab=document.querySelector('#app [data-add]'),bar=document.getElementById('buy');if(barIo){barIo.disconnect();if(ab&&bar)barIo.observe(ab);else document.documentElement.classList.remove('buying')}
  var inf=app.querySelector('.info');if(infoRo){infoRo.disconnect();if(inf)infoRo.observe(inf)}stick();
  setTimeout(unhold,document.readyState==='complete'?900:2500);
+ // v4.35, his word: "Make sure all these things are loading." The pictures further down are fetched in order, a few at a time, long before they are scrolled to
+ (function(){var l=[].slice.call(app.querySelectorAll('img[loading="lazy"]')),i=0;setTimeout(function step(){var n=0;while(i<l.length&&n<6){if(l[i].isConnected)l[i].loading='eager';i++;n++}if(i<l.length)setTimeout(step,300)},500)})();
  [].forEach.call(app.querySelectorAll('.rv'),function(el,n){if(io){el.style.transitionDelay=Math.min(n%4,3)*70+'ms';io.observe(el)}else el.classList.add('in')});
  var ft=document.querySelector('.foot');if(ft)ft.classList.toggle('nof',!!app.querySelector('#join')); // the page has its own sign-up: the footer does not ask again
  startHero();foil();
