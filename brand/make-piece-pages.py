@@ -58,7 +58,7 @@ for p in C['products']:
 print('%d shared-link pictures %s:' % (len(made), 'made' if WRITE else 'to make')); print('  ' + '\n  '.join(made) if made else '  none')
 
 # ---------------------------------------------------------------- the pages
-FRAME = open('p/sog-official-hoodie/index.html', encoding='utf-8').read(); FID = 'sog-official-hoodie'
+FRAME = open('p/sz-club-full-zip/index.html', encoding='utf-8').read(); FID = 'sz-club-full-zip'
 def page(p):
     """The page of a piece, from the frame every page shares: its own words and picture in the head, the piece itself drawn by the store's code."""
     t = FRAME; d = words(p); img = '../../' + share.get(p['id'], 'assets/og.jpg' + (re.search(r'assets/og\.jpg(\?v=\d+)', open('index.html').read()) or [0, ''])[1])

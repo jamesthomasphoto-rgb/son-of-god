@@ -35,7 +35,7 @@ function fresh(seg){
 
 /* ---------- collections ---------- */
 function cpic(c){var a=[c.img].concat(c.more||[]),w=S.left(a.filter(function(i){return !/-p$/.test(i)}));return w[0]||S.once(a)} // a collection's picture: its first one, or the next when the page shows that one already; clothes on people before a photo of the piece alone
-function collCard(c,w,odd){return '<a class="cc rv '+c.line+' s'+(w||2)+(odd&&(w||2)<4?' odd':'')+'" href="#/c/'+c.id+'">'+pic(cpic(c),{small:!(w>2),alt:''})+'<span class="ct"><b>'+esc(c.name)+'</b><i>'+esc(c.text)+'</i></span></a>'}
+function collCard(c,w,odd){return '<a class="cc rv '+c.line+' s'+(w||2)+(odd&&(w||2)<4?' odd':'')+'" href="#/c/'+c.id+'">'+(function(i){var q=S.pof(i);return pic(i,{small:!(w>2),alt:''})+(q?S.num(q):'')})(cpic(c))+'<span class="ct"><b>'+esc(c.name)+'</b><i>'+esc(c.text)+'</i></span></a>'}
 function ofLine(k){return COLLS.filter(function(c){return c.line===k})}
 // how many sixths of a row each card takes: every row is full, whatever the number of cards
 var ROWS={1:[6],2:[3,3],3:[2,2,2],4:[4,2,2,4],5:[4,2,2,2,2],6:[4,2,2,4,3,3],7:[4,2,2,2,2,3,3]};
@@ -72,7 +72,7 @@ function sets(seg){
   '<div id="chipwrap">'+S.chips(items,'Filter by design')+'</div><div id="results"><h2 class="vh">Sets</h2><p class="count">'+list.length+(list.length===1?' set':' sets')+'</p><div class="sets">'+
   list.map(function(g){var ln=LINES[g[0].line],sp=S.firstHave(g.reduce(function(a,q){return a.concat(SETPIC[q.id]||[])},[])),
     // v4.26: a set that has no picture of its own shows its pieces side by side, each as its card shows it (up to four)
-    duo=sp?'':g.slice(0,4).map(function(q){return (S.C.cut||[]).indexOf(q.id)>-1?'<img class="lz ct" src="assets/cut/'+q.id+'.webp" width="900" height="1125" alt="" loading="lazy" decoding="async">':pic(q.photo&&S.HAVE[q.photo]?q.photo:'',{sizes:'(max-width:760px) 46vw,20vw',alt:''})||S.flat(q,{small:1,alt:''})}).join('');
+    duo=sp?'':g.slice(0,4).map(function(q){return '<span class="dq">'+((S.C.cut||[]).indexOf(q.id)>-1?'<img class="lz ct" src="assets/cut/'+q.id+'.webp" width="900" height="1125" alt="" loading="lazy" decoding="async">':pic(q.photo&&S.HAVE[q.photo]?q.photo:'',{sizes:'(max-width:760px) 46vw,20vw',alt:''})||S.flat(q,{small:1,alt:''}))+S.num(q)+'</span>'}).join('');
    return '<article class="set rv t-'+g[0].line+(duo?' duo':'')+'"><a class="im'+(duo?' n'+Math.min(g.length,4):'')+'" href="#/p/'+g[0].id+'" tabindex="-1" aria-hidden="true">'+(duo||pic(sp||g[0].img[0],{sizes:'(max-width:760px) 92vw,40vw',alt:''}))+'</a><div class="tx"><span class="kicker">'+esc(ln.name)+'</span><h3>'+esc(setName(g))+' set</h3>'+
     g.map(function(q){return '<div class="sp"><a class="th" href="#/p/'+q.id+'" tabindex="-1" aria-hidden="true">'+(pic(q.photo&&S.HAVE[q.photo]?q.photo:q===g[0]?'':q.img[0],{small:1,alt:''})||S.flat(q,{small:1,alt:''})||pic(q.img[0],{small:1,alt:''}))+'</a><div><h4><a href="#/p/'+q.id+'">'+S.ni(q)+esc(q.name)+'</a></h4><p>'+esc(q.colour[0])+(OPEN?' · <span data-price="'+q.id+'">'+esc(S.priceLine(q,S.sel[q.id]))+'</span>':'')+'</p>'+
      '<div class="sizes'+(q.sizes.length>5?' many':'')+'" role="group" aria-label="Size, '+esc(q.name)+'">'+q.sizes.map(function(s){return S.sizeBtn(q,s,1)}).join('')+'</div></div></div>'}).join('')+

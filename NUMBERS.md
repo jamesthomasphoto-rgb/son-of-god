@@ -185,3 +185,11 @@ Locked 12/28/2026 (store v4.17; W36 and U07 added in v4.20, 146 pieces). His wor
 
 - **AN20 Sweetheart Crew is off the store** on his word, same handling as the nine before it (in `off`, nothing deleted, number not reused). Its collection (Sweetheart) is parked in `collectionsOff`. 122 pieces on the store.
 - **W19 is unisex** (his word: "some of these things would be unisex, like W19"): its name is Lounge Set, it stands in Women's and in Streetwear, one item, one number. Set in the shared record (`unisex`), so both sites carry it.
+
+## December 28, 2026, v4.31: the store opens on Silenzio; 21 more pieces off
+
+- **Off the store on his word, about 7:07 to 7:11 PM:** SG01 to SG12, and SG27, SG29, SG31, W36, U05, U06, U08, S07, G01. Same handling as before: in `off` in catalog.js, every picture kept, numbers not used again. The store as it stood is the branch `backups-2026-12-28-before-sg-twelve`. Collections Official and The Ride are parked in `collectionsOff`. **101 pieces on the store.**
+- **The first page is the Silenzio pieces only** (his word: "make this so I can see... the Silencio store. Like only. So I can edit the Silencio stuff"): the Club Issue pieces first, with the crown, then the rest of Silenzio. Angel, Son of God, Pistola and Shop all are one tap away under the pieces and in the menu. The scenes and the shop-by doors are still on their own pages.
+- Club Issue pieces stand first in every list of the shop (Accessories: W27, W24, W25, W26, G07, U07, W07 lead).
+- A number now also stands on every picture of a piece on its own page, on the four pictures at the top of a design's page, on each piece in a set picture and on collection tiles; lifestyle pictures in the menu and at the top of a section carry their L number.
+- `version.json` names the live version. The store reads it when it opens and when it comes back to the front, and loads the newest files by itself. Bump it with every release (`v` = the version, `q` = the ?v= number).

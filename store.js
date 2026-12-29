@@ -9,6 +9,10 @@
 (function(){
 'use strict';
 var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
+/* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
+   the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
+   L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
+var VERSION='4.31';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -192,6 +196,7 @@ function tag(k){return ''} // v4.27: one brand, so a card carries no brand label
 // 12/28 v4.17, his word: every piece shows its item number, in the same corner of every picture, so he can name it out loud (NUMBERS.md)
 // 12/28 v4.28, his word: "Like the club issue. They should have, like, a little marker... That way I know what's there." A piece that is in the Club Issue on the
 // Silenzio site carries the small gold crown (the locked crown file) wherever its number shows; the list comes from "club" in catalog.js, written from the shared record
+function pof(i){i=String(i||'');return BY[i.replace(/-(o-p|a|b|p|p2|d)$/,'')]||BY[WEARS[i]]||null} // the piece a picture shows
 function clb(p,inl){return p&&p.club?'<span class="clb'+(inl?' ni':'')+'" title="Club Issue"><img src="assets/logo/sz/crown.webp" width="240" height="183" alt="Club Issue" decoding="async"></span>'+(inl?' ':''):''}
 function num(p){return p&&p.no?'<span class="no">'+esc(p.no)+'</span>'+clb(p):''}
 function lno(t){return '<span class="no">'+t+'</span>'}
@@ -282,7 +287,7 @@ function sceneDoor(s){var n=scenePieces(s).length;
  return '<a class="hx-scene rv" href="#/scene/'+s.id+'"><img class="lz" src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO[s.id]||'')+'<span class="in"><span class="kicker">'+esc(s.kick)+'</span><b>'+esc(s.name)+'</b><i>'+esc(s.text)+'</i><span class="cue">Shop this<em>'+n+' pieces</em><span aria-hidden="true">&#8594;</span></span></span></a>'}
 function scenePage(id){var s=sceneOf(id);if(!s)return missing();var list=scenePieces(s),others=SCENES.filter(function(x){return x!==s&&!x.door});
  return {key:'scene:'+id,theme:'sog',title:s.name,html:
-  '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async"><div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>'+
+  '<section class="hx-top"><img src="'+s.pic+'" style="--aim:'+s.aim+'" alt="" fetchpriority="high" decoding="async">'+lno(LNO[s.id]||'')+'<div class="in"><span class="kicker">'+esc(s.door?s.kick:'Shop the scene')+'</span><h1>'+esc(s.name)+'</h1><p>'+esc(s.text)+'</p></div></section>'+
   '<section class="sec hx-pieces">'+shead(list.length+' pieces','#/shop','Shop all')+'<div class="grid">'+list.map(function(p,n){return card(p,true,VIEW,n<4)}).join('')+'</div></section>'+
   '<section class="hx-scenes">'+shead('More of the life')+others.map(sceneDoor).join('')+'</section>'+join('')}}
 function home(){
@@ -305,15 +310,14 @@ function home(){
  var ps=sceneOf('pistola');
  if(ps&&scenePieces(ps).length)designs+='<a href="#/scene/pistola">'+lno(LNO.pistola)+'Pistola<em>'+scenePieces(ps).length+'</em></a>';
  if(0)doors+='<a class="hx-door rv d-pistola" href="#/scene/pistola"><img class="lz" src="'+ps.pic+'" style="--aim:'+ps.aim+'" alt="" loading="lazy" decoding="async">'+lno(LNO.pistola)+'<span class="in"><small>Capsule \u00b7 '+scenePieces(ps).length+' pieces</small><b>Pistola</b><i>'+esc(ps.text)+'</i><span class="cue">Enter<span aria-hidden="true">&#8594;</span></span></span></a>';
+ var szAll=PRODUCTS.filter(function(p){return p.line==='sz'}),clubP=CLUB_ISSUE.map(function(i){return BY[i]}).filter(Boolean),restP=szAll.filter(function(p){return clubP.indexOf(p)<0});
+ var grid=function(l,first){return '<div class="grid">'+l.map(function(p,n){return card(p,true,undefined,first&&n<4)}).join('')+'</div>'};
+ var others=designs.replace(/<a href="#\/silenzio">.*?<\/a>/,'')+'<a href="#/shop">Shop all<em>'+PRODUCTS.length+'</em></a>';
  return {key:'home',theme:'sog',title:'',html:
-  '<section class="trio home" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span>Drop 01. '+PRODUCTS.length+' pieces.</p><div class="btns"><a class="btn solid" href="#/shop">Shop all</a><a class="btn" href="#/new">New in</a></div></div></section>'+
-  (club?'<section class="sec hx-club"><div class="hx-head rv"><span class="kicker">Club Issue</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>What the club wears. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece, here and across the store.</p></div><div class="hx-rail">'+club+'</div><div class="btns"><a class="btn" href="#/'+LINES.sz.route+'">Shop Silenzio<em> '+count('sz')+' pieces</em></a></div></section>':'')+
-  (ang?'<section class="sec hx-angel"><div class="hx-head rv"><span class="kicker">Women\u2019s</span><h2><span class="vh">Angel</span><i class="hx-sig" aria-hidden="true"></i></h2><p>A small run of pieces, designed with one woman in mind.</p></div><div class="hx-ang">'+ang+'</div><div class="btns"><a class="btn" href="#/scene/womens">Shop women\u2019s</a></div></section>':'')+
-  '<section class="hx-scenes">'+shead('Shop the scene')+SCENES.filter(function(s){return !s.door}).map(sceneDoor).join('')+'</section>'+
-  '<section class="sec hx-lines">'+shead('Shop by','#/shop','Shop all')+'<div class="hx-doors">'+doors+'</div><div class="hx-designs rv"><span>Designs</span>'+designs+'</div></section>'+
-  '<section class="sec">'+shead('Shop by category','#/shop','Shop all')+'<div class="tiles">'+tiles+'</div></section>'+
-  '<section class="sec">'+shead('Drop 01','#/shop','All '+PRODUCTS.length+' pieces')+'<div class="grid">'+pick.map(function(p,n){return card(p,true)}).join('')+'</div></section>'+
-  '<section class="sec wide">'+shead('The small things','#/shop/all/'+slug(CATS[5]),'Accessories')+strip(['sog-beanie-a','sog-pistola-balaclava-p','rfs-sz-ski-gloves-p','sog-bandana-a','sz-driving-gloves-p','sz-six-panel-cap-p'])+'</section>'+join('')};
+  '<section class="trio home short" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span></p></div></section>'+
+  '<section class="sec hx-club" id="pieces"><div class="hx-head rv"><span class="kicker">The store</span><h2><span class="vh">Silenzio</span><i class="hx-szw" aria-hidden="true"></i></h2><p>'+szAll.length+' pieces. <span class="clbk">'+clb({club:1},1)+'</span>marks a Club Issue piece.</p></div>'+
+   shead('Club Issue')+grid(clubP,1)+'<div class="hx-more">'+shead('More from Silenzio')+'</div>'+grid(restP)+'</section>'+
+  '<section class="sec hx-lines">'+shead('The rest of the store')+'<div class="hx-designs rv"><span>Designs</span>'+others+'</div></section>'+join('')};
 }
 var ANGELX=['ang-racing-jacket','ang-cloud-hoodie','ang-snow-set','ang-velour-jacket']; // the Angel pieces the first page opens with
 var HOMEBAND=['sog-outlaw-leather-p','ang-racing-jacket-p','rfs-moto-jersey-p','sog-dress-blues-varsity-p']; // the first thing on the store: four pieces, one from each line and one more of the house, each on its line's backdrop
@@ -360,7 +364,7 @@ function playFilm(b){var s=b.closest('.film');if(!s)return;var k=s.getAttribute(
  // a server that hands the file out only whole (some browsers will not play that): fetch it first, then play it from here
  v.onerror=function(){if(again||!window.fetch){done();return}again=true;fetch(url).then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(x){if(filmOff!==off)return;made=URL.createObjectURL(new Blob([x],{type:'video/mp4'}));v.src=made;var q=v.play();if(q&&q.catch)q.catch(function(){})}).catch(function(){if(filmOff===off)done()})};
  v.src=url;s.appendChild(v);s.classList.add('on');var q=v.play();if(q&&q.catch)q.catch(function(){});v.focus({preventScroll:true})}
-var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-crest-hoodie-p','sog-dress-blues-varsity-p','sog-official-tee-cream-p','sog-outlaw-leather-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
+var BAND={sz:['sz-club-hoodie-p','sz-club-jacket-p','sz-zip-hoodie-p','sz-cargo-pant-p'],sog:['sog-sermon-coat-p','sog-cathedral-knit-p','sog-script-crew-p','sog-official-sweatpant-p'],angel:['ang-racing-jacket-p','ang-cloud-hoodie-p','ang-heaven-ringer-p','ang-velour-jacket-p'],rfs:['rfs-shell-p','rfs-moto-jersey-p','rfs-stringer-p','rfs-tech-hoodie-p']}; // the product photos of a line side by side on its own backdrop
 // 12/28 v4.15, his word on Rich Fit Sick: snow jackets, white camo, athletic wear, balaclavas and camo, and the house pattern lead; the pieces he did not want up front stay on the page under "Earlier pieces". Nothing is taken off.
 // 12/28 v4.16, his word: "all the stuff that's on the club issue obviously is in the store". v4.20, again: "Make sure all the things that are on the Silencio member stuff, all of that is in the store." The sixteen pieces on the Silenzio site's store page (v5.56), in its own order; they open the Silenzio line here.
 var CLUB_ISSUE=PRODUCTS.filter(function(p){return p.club}).sort(function(a,b){return a.club-b.club}).map(function(p){return p.id}); // v4.28: read from the shared record (brand/sync-pieces.py), no longer a list kept here by hand
@@ -376,7 +380,7 @@ function linePage(k,catSlug){
  if(k==='rfs'&&!cur){var lead=RFS_LEAD.map(function(i){return BY[i]}).filter(function(p){return p&&p.line==='rfs'}),rest=list.filter(function(p){return lead.indexOf(p)<0});shown=lead.concat(rest);sep={at:lead.length,label:'Earlier pieces'}}
  var res=results(shown,false,cur?'':k,0,sep),res=closeRow(res,shown.length,k); // a page opened on one type goes straight to its pieces. The pieces are drawn first: their pictures are fixed, the others can choose
  return {key:'line:'+k,theme:k,title:ln.name+' · '+(cur||ln.long||ln.tag),html:
-  '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].map(function(i,n){return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
+  '<section class="trio '+k+'"><div class="ts" aria-hidden="true">'+(k==='rfs'?'<img class="lz" src="assets/sz/snowrider.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">':BAND[k].filter(function(i){return HAVE[i]}).map(function(i,n){var q=pof(i);return pic(i,{eager:n===0,now:1,sizes:'(max-width:760px) 50vw,25vw'})+(q&&q.no?'<span class="no q'+n+'">'+esc(q.no)+'</span>':'')}).join(''))+'</div><div class="in"><h1>'+esc(ln.name)+'</h1><p>'+esc(ln.line)+'</p><button class="btn solid" type="button" data-act="pieces">Shop '+list.length+' pieces</button></div></section>'+
   '<section class="sec tight" id="pieces">'+shead(cur||(k==='sz'?'Club Issue':'The pieces'))+'<div class="shopl"><div id="chipwrap">'+chips(items,'Filter by type')+'</div>'+res+'</div></section>'+
   ((LIFE[k]||[]).some(function(i){return HAVE[i]})?'<section class="sec wide">'+shead('The small things','#/'+ln.route+'/'+slug(CATS[5]),'Accessories')+strip(LIFE[k])+'</section>':'')+
   join(k)};
@@ -388,6 +392,7 @@ function shop(a,b){
  var cats=CATS.filter(function(x){return base.some(function(p){return p.cat===x})});
  var cur=cats.filter(function(x){return slug(x)===cat})[0]||'';
  var shown=cur?base.filter(function(p){return p.cat===cur}):base;
+ shown=shown.filter(function(p){return p.club}).sort(function(x,y){return x.club-y.club}).concat(shown.filter(function(p){return !p.club})); // v4.31: the Club Issue pieces stand first in every list of the shop
  var pre='#/shop/'+(k?LINES[k].route:'all');
  // each row counts inside the other row's choice, so a chip's number is what its page shows; a line with none of the chosen type is shown but is not a link
  var within=function(x){return PRODUCTS.filter(function(p){return(!x||p.line===x)&&(!cur||p.cat===cur)}).length};
@@ -409,7 +414,7 @@ function product(id){
  if(!sel[id]&&p.sizes.length===1)sel[id]=p.sizes[0];
  var sizeLab=p.cat==='Accessories'&&p.sizes.length>1&&p.sizes.every(function(s){return /^\d+(\.5)?$/.test(s)})?'US ring size':'Size'; // the ring is sized in US ring sizes
  var ph=own(p),ph2=own2(p),side=FLAT[p.id]||'front',figs=shots(p).map(function(i,n){var alone=(i===ph||i===ph2)&&i!==p.img[0];var of=ph2&&(alone||i===ph||i===ph2)?', '+(i===ph?side:side==='back'?'front':'back'):'',drawn=i===ph2&&p.photo2Drawn,what=drawn?'Design drawing':'Product photo',alt=full(p)+', '+p.colour[0]+(drawn?': design drawing'+of:alone||of?': product photo'+of:n?', second view':'');
-  return '<figure'+(alone||of?' class="pp"':'')+'>'+closer(pic(i,{eager:n===0,sizes:'(max-width:980px) 86vw,33vw',alt:alt}),alt,what+of)+(drawn?'<figcaption>Design drawing · back</figcaption>':'')+'</figure>'});
+  return '<figure'+(alone||of?' class="pp"':'')+'>'+closer(pic(i,{eager:n===0,sizes:'(max-width:980px) 86vw,33vw',alt:alt}),alt,what+of)+num(p)+(drawn?'<figcaption>Design drawing · back</figcaption>':'')+'</figure>'});
  if(p.close&&HAVE[p.id+'-d'])figs.push('<figure class="cu">'+closer(pic(p.id+'-d',{sizes:'(max-width:980px) 86vw,33vw',alt:full(p)+' up close: '+p.close}),full(p)+' up close: '+p.close,'Up close')+'<figcaption>'+esc(p.close)+'</figcaption></figure>');
  var fl=figs.length?'':flat(p,{eager:1}); // the drawing stands in only for a piece without a picture
  if(fl){
@@ -535,7 +540,7 @@ function onward(){var L=FIRST.map(function(i){return BY[i]}).filter(function(x){
 function missing(){return {key:'missing',theme:'sog',title:'Not found',html:'<section class="sec" style="min-height:46vh;display:flex;flex-direction:column;justify-content:center">'+head('Nothing here','Lost','That page is not in the store.','h1')+'<div class="btns" style="justify-content:center"><a class="btn solid" href="#/shop">Shop all</a></div></section>'+onward()}}
 
 /* ---------- the other pages (pages.js) ---------- */
-var kit={ni:ni,num:num,C:C,LINES:LINES,PRODUCTS:PRODUCTS,BY:BY,ORDER:ORDER,ROUTE:ROUTE,HAVE:HAVE,CATS:CATS,COPY:COPY,T:T,OPEN:OPEN,SHOP:SHOP,PREVIEW:PREVIEW,CONTACT:CONTACT,sel:sel,esc:esc,slug:slug,pic:pic,flat:flat,card:card,head:head,lockup:lockup,crest:crest,cv:cv,
+var kit={ni:ni,num:num,pof:pof,C:C,LINES:LINES,PRODUCTS:PRODUCTS,BY:BY,ORDER:ORDER,ROUTE:ROUTE,HAVE:HAVE,CATS:CATS,COPY:COPY,T:T,OPEN:OPEN,SHOP:SHOP,PREVIEW:PREVIEW,CONTACT:CONTACT,sel:sel,esc:esc,slug:slug,pic:pic,flat:flat,card:card,head:head,lockup:lockup,crest:crest,cv:cv,
  chips:chips,results:results,closeRow:closeRow,closeUps:closeUps,join:join,joinForm:joinForm,firstHave:firstHave,once:once,left:left,wideOf:wideOf,side:side,FULL:FULL,full:full,sizeBtn:sizeBtn,priceLine:priceLine,policies:policies,missing:missing,onward:onward};
 var P=typeof window.SOG_PAGES==='function'?window.SOG_PAGES(kit):{pages:{}}; // without pages.js the shop itself still works
 var DOORS=window.SOG_DOORS==='closed'&&P.pages.doors,INSIDE={lookbook:1,privacy:1,terms:1,accessibility:1,contact:1,notify:1}; // closed doors: these can still be read
@@ -656,8 +661,8 @@ function drawerBody(done){
 function fillMenu(){
  var m=document.getElementById('sh-lines');if(!m||m.innerHTML)return;
  // v4.27: the menu opens on the kinds of clothes
- m.innerHTML=SCENES.filter(function(x){return x.sec}).map(function(x){return '<a class="big sec" href="#/scene/'+x.id+'"><img class="bgi" src="'+x.pic+'" alt=""><b class="mn">'+esc(x.name)+'</b><small>'+scenePieces(x).length+' pieces</small></a>'}).join('')+
-  '<a class="big sec" href="#/shop/all/'+slug(CATS[5])+'"><img class="bgi" src="assets/sz/forum.webp" alt=""><b class="mn">Accessories</b><small>'+PRODUCTS.filter(function(p){return p.cat===CATS[5]}).length+' pieces</small></a>';
+ m.innerHTML=SCENES.filter(function(x){return x.sec}).map(function(x){return '<a class="big sec" href="#/scene/'+x.id+'"><img class="bgi" src="'+x.pic+'" alt="">'+lno(LNO[x.id]||'')+'<b class="mn">'+esc(x.name)+'</b><small>'+scenePieces(x).length+' pieces</small></a>'}).join('')+
+  '<a class="big sec" href="#/shop/all/'+slug(CATS[5])+'"><img class="bgi" src="assets/sz/forum.webp" alt="">'+lno(LNO.acc)+'<b class="mn">Accessories</b><small>'+PRODUCTS.filter(function(p){return p.cat===CATS[5]}).length+' pieces</small></a>';
 }
 /* panels: the list drawer and the phone menu. Closed panels are inert, so the keyboard cannot land inside them. */
 var opener=null,PANELS='#drawer.on,#sheet.on,#view.on';
@@ -998,6 +1003,24 @@ window.addEventListener('load',function(){setTimeout(unhold,300)});
 paintCount();route();opening();
 })();
 
+/* v4.31: a normal open picks up the newest version by itself. When the store opens and each time it comes back to the front it asks for version.json past every
+   cache; if that names another version than the one running, the page's own files are fetched fresh and the page loads again, once for that version. */
+(function(){
+ if(!window.fetch)return;var busy=false,last=0;
+ function check(){
+  var now=Date.now();if(busy||now-last<20000)return;last=now;
+  fetch('version.json?t='+now,{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+   if(!j||!j.v||j.v===VERSION)return;
+   try{if(sessionStorage.getItem('sog-upd')===j.v)return;sessionStorage.setItem('sog-upd',j.v)}catch(e){return}
+   busy=true;var urls=[location.pathname+location.search,'index.html','catalog.js','store.js?v='+j.q,'pages.js?v='+j.q,'store.css?v='+j.q];
+   try{[].forEach.call(document.querySelectorAll('link[rel="stylesheet"][href],script[src]'),function(n){var u=n.href||n.src;if(u&&u.indexOf(location.origin)===0)urls.push(u)})}catch(e){}
+   var done=false,go=function(){if(done)return;done=true;try{location.reload()}catch(e){location.href=location.href}};
+   Promise.all(urls.map(function(u){return fetch(u,{cache:'reload',credentials:'same-origin'}).then(function(r){return r&&r.text&&r.text()}).catch(function(){})})).then(go,go);setTimeout(go,5000)}).catch(function(){})}
+ check();
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+ window.addEventListener('pageshow',function(e){if(e.persisted)check()});
+ window.addEventListener('focus',check);
+})();
 /* 12/28: pull down from the very top of a page and the store loads again with its newest files. His word: "I wanna be able to pull down on the Son of God store and it loads it."
    For the home-screen app, which has no pull-to-refresh of its own; a browser tab gets the same one. Only from the very top, never on a sideways swipe, and not while the menu, the list or a picture viewer is open. */
 (function(){
