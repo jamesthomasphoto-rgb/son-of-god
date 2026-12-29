@@ -267,3 +267,7 @@ name or piece changed. The "small things" row is off the line pages.
 ## v4.41 (December 29, 2026)
 
 - SG28 and W34 off the store on Jay's word (December 28 call, 8:01 PM). W31, the skull cap with no cuff, is the one skull cap.
+
+## v4.42 (December 29, 2026)
+
+- S08 Canvas Tote off the store on Jay's word (December 28 call, 8:02 PM: "Delete the tote bag.").
