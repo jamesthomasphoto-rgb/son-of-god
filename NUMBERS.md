@@ -271,3 +271,10 @@ name or piece changed. The "small things" row is off the line pages.
 ## v4.42 (December 29, 2026)
 
 - S08 Canvas Tote off the store on Jay's word (December 28 call, 8:02 PM: "Delete the tote bag.").
+
+## v4.43 (December 29, 2026): the edit view
+
+- Jay's word (December 28 call, 8:00 PM): "I need like a delete button. On here." A long press on the version line in the footer turns an edit view on and off on that device.
+  When on, every card and piece page has Delete and Change. Delete hides the piece on that device at once, with Undo; an item with several colours asks for one colour or the whole item.
+  A bar counts what is marked and offers Copy list (numbers and names) and Clear. Nothing on the store changes until the list is sent and the pieces are taken off here.
+- Grouped cards name every number inside them (2 colours · W15 / W12).

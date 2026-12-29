@@ -12,7 +12,7 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.42';
+var VERSION='4.43';
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -20,6 +20,13 @@ var VERSION='4.42';
 /* v4.27, 12/28, James: one brand, Son of God. "We just kinda remove Rich Fit Sick altogether." The pieces listed in catalog.js under "off" are out of
    view everywhere (lists, pages, pictures, search); nothing is deleted, and taking an id out of that list brings the piece back. */
 var OFF={};(C.off||[]).forEach(function(i){OFF[i]=1});
+/* v4.43, 12/28, his word: "I need like a delete button. On here." The edit view is for James on his own phone: a long press on the version line in the footer turns it on and off.
+   It marks pieces on that device only and writes a list he can copy and send; the store itself changes when a piece is added to "off" in catalog.js. */
+var OWK='sog_edit_v1',OWL='sog_edit_list_v1',OWT='sog_edit_note_v1',OWN_ON=false,OWN_AT={};
+try{OWN_ON=localStorage.getItem(OWK)==='1'}catch(e){}
+function owList(){try{var l=JSON.parse(localStorage.getItem(OWL)||'[]');return Array.isArray(l)?l.filter(function(e){return e&&typeof e.id==='string'}):[]}catch(e){return []}}
+function owSave(l){try{localStorage.setItem(OWL,JSON.stringify(l))}catch(e){}}
+if(OWN_ON)owList().forEach(function(e){if(e.k==='del'){OFF[e.id]=1;OWN_AT[e.id]=1}});
 var LINES=C.lines,PRODUCTS=(C.products||[]).filter(function(p){return !OFF[p.id]}),HAVE={},BY=Object.create(null);
 (C.have||[]).forEach(function(i){if(!OFF[i.replace(/-(a|b|p|p2|d)$/,'')]&&!/^(hero|look|set|table|box|label)-rfs/.test(i))HAVE[i]=1});
 /* 12/27, James: "remove all the models". No picture with a person in it stands anywhere on the store: campaign, lookbook and set pictures, and every worn picture.
@@ -220,7 +227,7 @@ function card(p,mixed,view,now){
  var none=a?'':'<span class="none"><span>'+esc(ln.name)+'</span><span>Picture coming</span></span>';
  return '<a class="card rv" href="#/p/'+p.id+'"><div class="ph">'+a+b+none+dd+(mixed?tag(p.line):'')+num(p)+'</div>'+meta(p)+'</a>';
 }
-function meta(p){return '<div class="meta"><h3>'+esc(GRP[p.id]?p.name.replace(/,.*$/,''):p.name)+'</h3><p>'+(GRP[p.id]||[p.id]).map(function(i){return '<i style="background:'+esc(BY[i].colour[1])+'"></i>'}).join('')+esc(GRP[p.id]?GRP[p.id].length+' colours':p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
+function meta(p){return '<div class="meta"><h3>'+esc(GRP[p.id]?p.name.replace(/,.*$/,''):p.name)+'</h3><p>'+(GRP[p.id]||[p.id]).map(function(i){return '<i style="background:'+esc(BY[i].colour[1])+'"></i>'}).join('')+esc(GRP[p.id]?GRP[p.id].length+' colours \u00b7 '+GRP[p.id].map(function(i){return BY[i].no}).join(' / '):p.colour[0])+(p.unisex?' \u00b7 Unisex':'')+'</p>'+(OPEN?'<p class="pr">'+esc(cardPrice(p))+'</p>':'')+'</div>'}
 // what stands first on a listing: the pieces with a product photo, then the ones still drawn
 function photoFirst(l){return l.filter(own).concat(l.filter(function(p){return !own(p)}))}
 // pictures of the life without a posed face in them: from behind, hands, helmets, the thing itself
@@ -931,8 +938,80 @@ function foil(){
   var g=e.nextElementSibling,m,l;if(!(g&&g.classList.contains('foil'))){m=litMask(e);if(!m||m==='none')return;g=document.createElement('i');g.className='foil';g.setAttribute('aria-hidden','true');g.style.webkitMaskImage=m;g.style.maskImage=m;e.parentNode.insertBefore(g,e.nextSibling)}
   l={of:e,g:g,box:e.parentNode,on:false};LIT.push(l);litPlace(l);litIo.observe(e)});
 }
+
+/* ---- the edit view (v4.43) ---- */
+function owEl(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+function owNote(t,undo){var n=document.getElementById('ownote');if(n)n.remove();n=owEl('div','ownote','<span>'+esc(t)+'</span>'+(undo?'<button type="button" data-ow="undo">Undo</button>':''));n.id='ownote';n.owUndo=undo||null;document.body.appendChild(n);clearTimeout(owNote.t);owNote.t=setTimeout(function(){if(n.parentNode)n.remove()},undo?9000:3200)}
+function owSheet(html){owShut();var w=owEl('div','owsheet','<div class="in" role="dialog" aria-modal="true">'+html+'</div>');w.id='owsheet';document.body.appendChild(w);var f=w.querySelector('textarea');if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}
+function owShut(){var w=document.getElementById('owsheet');if(w)w.remove()}
+function owAll(i){for(var n=0;n<(C.products||[]).length;n++)if(C.products[n].id===i)return C.products[n];return null}
+function owHas(i,k){return owList().some(function(e){return e.id===i&&e.k===k})}
+function owMark(ids,k,t){var l=owList().filter(function(e){return !(e.k===k&&ids.indexOf(e.id)>-1)});ids.forEach(function(i){var q=owAll(i);if(q)l.push({id:i,no:q.no||'',name:q.name,k:k,t:t||''})});owSave(l)}
+function owDrop(ids,k){owSave(owList().filter(function(e){return !(e.k===k&&ids.indexOf(e.id)>-1)}))}
+function owNos(ids){return ids.map(function(i){var q=owAll(i);return q?q.no:i}).join(', ')}
+function owHere(){var m=/^#\/p\/([\w-]+)/.exec(hash());return m?m[1]:''}
+function owGone(ids,whole){ // the marked pieces leave the page at once
+ var here=owHere(),g=here&&GRP[here],left;
+ try{sessionStorage.setItem(OWT,JSON.stringify({t:owNos(ids)+' hidden',ids:ids}))}catch(e){}
+ if(here&&ids.indexOf(here)>-1){left=(g||[]).filter(function(i){return ids.indexOf(i)<0})[0];if(left){location.replace('#/p/'+left);setTimeout(function(){location.reload()},60)}else{if(fromOf())history.back();else location.hash='#/';setTimeout(owDraw,400);owNote(owNos(ids)+' hidden',ids);try{sessionStorage.removeItem(OWT)}catch(e){}}return}
+ if(!whole){location.reload();return} // one colour of an item: the item is drawn again without it
+ try{sessionStorage.removeItem(OWT)}catch(e){}owDraw();owNote(owNos(ids)+' hidden',ids)}
+function owBack(ids){owDrop(ids,'del');if(ids.some(function(i){return OWN_AT[i]}))location.reload();else{[].forEach.call(document.querySelectorAll('a.card[data-owh]'),function(a){a.style.display='';a.removeAttribute('data-owh')});owDraw();owNote(owNos(ids)+' is back')}}
+function owText(){var l=owList(),d=l.filter(function(e){return e.k==='del'}),c=l.filter(function(e){return e.k==='chg'}),o=['Store edits (v'+VERSION+')'];
+ if(d.length){o.push('','Delete:');d.forEach(function(e){o.push(e.no+' '+e.name)})}
+ if(c.length){o.push('','Change:');c.forEach(function(e){o.push(e.no+' '+e.name+': '+e.t)})}
+ return o.join('\n')}
+function owCopy(){var t=owText(),done=function(){owNote('List copied. Paste it to Claude.')},fall=function(){owSheet('<h4>Copy this list</h4><textarea readonly rows="10">'+esc(t)+'</textarea><div class="row"><button type="button" data-ow="shut">Close</button></div>');var f=document.querySelector('#owsheet textarea');if(f){f.focus();f.select();try{if(document.execCommand('copy')){owShut();done()}}catch(e){}}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fall);else fall()}
+function owBar(){var b=document.getElementById('owbar'),l=owList(),d=l.filter(function(e){return e.k==='del'}).length,c=l.filter(function(e){return e.k==='chg'}).length;
+ if(!b){b=owEl('div','owbar');b.id='owbar';document.body.appendChild(b)}
+ b.innerHTML='<button type="button" class="n" data-ow="list">'+(d||c?(d?d+' to delete':'')+(d&&c?' \u00b7 ':'')+(c?c+' to change':''):'Edit view \u00b7 nothing marked')+'</button>'+(d||c?'<button type="button" class="g" data-ow="copy">Copy list</button><button type="button" data-ow="clear">Clear</button>':'<button type="button" data-ow="off">Turn off</button>')}
+function owDraw(){
+ if(!OWN_ON)return;document.documentElement.classList.add('ow-on');
+ var del={},chg={};owList().forEach(function(e){(e.k==='del'?del:chg)[e.id]=1});
+ [].forEach.call(document.querySelectorAll('#app a.card[href^="#/p/"]'),function(a){
+  var id=a.getAttribute('href').slice(4),s=a.querySelector('.ow');
+  if(del[id]){a.style.display='none';a.setAttribute('data-owh','1');return}
+  if(!BY[id])return;
+  if(!s){s=owEl('span','ow');a.appendChild(s)}
+  s.innerHTML='<button type="button" data-ow="del" data-id="'+esc(id)+'">Delete</button><button type="button" class="'+(chg[id]?'on':'')+'" data-ow="chg" data-id="'+esc(id)+'">'+(chg[id]?'Change \u2713':'Change')+'</button>'});
+ var here=owHere(),h=here&&BY[here]&&app.querySelector('.info h1'),o;
+ if(h){o=app.querySelector('.info .ow');if(!o){o=owEl('div','ow pg');h.parentNode.insertBefore(o,h.nextSibling)}
+  o.innerHTML=del[here]?'<span>Marked to delete</span><button type="button" data-ow="back" data-id="'+esc(here)+'">Undo</button>':'<button type="button" data-ow="del" data-id="'+esc(here)+'">Delete '+esc(BY[here].no||'')+'</button><button type="button" class="'+(chg[here]?'on':'')+'" data-ow="chg" data-id="'+esc(here)+'">'+(chg[here]?'Change \u2713':'Change')+'</button>'}
+ owBar()}
+function owAct(b){
+ var a=b.getAttribute('data-ow'),id=b.getAttribute('data-id')||'',p=id&&(BY[id]||owAll(id)),g=id&&GRP[id],l,e,n;
+ if(a==='del'&&p){
+  if(g&&g.length>1)owSheet('<h4>Delete '+esc(p.name.replace(/,.*$/,''))+'</h4><p>This item has '+g.length+' colors.</p><div class="col">'+
+   '<button type="button" data-ow="del1" data-id="'+esc(id)+'">This color only: '+esc(p.no+' '+p.colour[0])+'</button>'+
+   '<button type="button" data-ow="delall" data-id="'+esc(id)+'">Whole item: '+esc(owNos(g))+'</button><button type="button" class="q" data-ow="shut">Cancel</button></div>');
+  else{owMark([id],'del');owGone([id],true)}}
+ else if(a==='del1'&&p){owShut();owMark([id],'del');owGone([id],false)}
+ else if(a==='delall'&&g){owShut();owMark(g.slice(),'del');owGone(g.slice(),true)}
+ else if(a==='chg'&&p){e=owList().filter(function(x){return x.id===id&&x.k==='chg'})[0];
+  owSheet('<h4>Change '+esc((p.no?p.no+' ':'')+p.name)+'</h4><textarea rows="4" placeholder="What should change on this piece?">'+esc(e?e.t:'')+'</textarea><div class="row"><button type="button" class="g" data-ow="chgsave" data-id="'+esc(id)+'">Save</button>'+(e?'<button type="button" data-ow="chgdrop" data-id="'+esc(id)+'">Remove note</button>':'')+'<button type="button" class="q" data-ow="shut">Cancel</button></div>')}
+ else if(a==='chgsave'&&p){n=(document.querySelector('#owsheet textarea')||{}).value||'';n=n.replace(/\s+/g,' ').trim().slice(0,400);owShut();if(n){owMark([id],'chg',n);owNote((p.no||'Piece')+' noted')}else owDrop([id],'chg');owDraw()}
+ else if(a==='chgdrop'){owShut();owDrop([id],'chg');owDraw()}
+ else if(a==='back'){owBack([id])}
+ else if(a==='undo'){n=document.getElementById('ownote');l=n&&n.owUndo;if(n)n.remove();if(l)owBack(l)}
+ else if(a==='copy')owCopy();
+ else if(a==='clear')owSheet('<h4>Clear the list?</h4><p>Every hidden piece comes back on this phone.</p><div class="row"><button type="button" class="g" data-ow="clearyes">Clear</button><button type="button" class="q" data-ow="shut">Cancel</button></div>');
+ else if(a==='clearyes'){owSave([]);location.reload()}
+ else if(a==='list'){l=owList();owSheet('<h4>Marked on this phone</h4>'+(l.length?'<ul>'+l.map(function(x){return '<li><span><b>'+esc(x.no)+'</b> '+esc(x.name)+(x.k==='chg'?'<i>'+esc(x.t)+'</i>':'<i>Delete</i>')+'</span><button type="button" data-ow="'+(x.k==='chg'?'chgdrop':'back')+'" data-id="'+esc(x.id)+'">Undo</button></li>'}).join('')+'</ul>':'<p>Nothing is marked yet. Tap Delete or Change on a piece.</p>')+'<div class="row">'+(l.length?'<button type="button" class="g" data-ow="copy">Copy list</button>':'')+'<button type="button" data-ow="off">Turn the edit view off</button><button type="button" class="q" data-ow="shut">Close</button></div>')}
+ else if(a==='off')owFlip();
+ else if(a==='shut')owShut();
+ if(a==='copy'||a==='chgdrop'||a==='back')owShut()}
+function owFlip(){try{localStorage.setItem(OWK,OWN_ON?'0':'1');sessionStorage.setItem(OWT,JSON.stringify({t:OWN_ON?'Edit view off':'Edit view on: Delete and Change are on every piece'}))}catch(e){}location.reload()}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-ow]');if(b){e.preventDefault();e.stopPropagation();owAct(b);return}if(e.target&&e.target.id==='owsheet')owShut()},true);
+(function(){var t=0,x=0,y=0,hit=function(e){return e.target&&e.target.closest&&e.target.closest('.legal.note')},stop=function(){clearTimeout(t);t=0};
+ var down=function(e){if(!hit(e))return;var p=e.touches?e.touches[0]:e;x=p.clientX;y=p.clientY;stop();t=setTimeout(function(){t=0;owFlip()},700)};
+ var move=function(e){if(!t)return;var p=e.touches?e.touches[0]:e;if(Math.abs(p.clientX-x)>12||Math.abs(p.clientY-y)>12)stop()};
+ document.addEventListener('touchstart',down,{passive:true});document.addEventListener('touchmove',move,{passive:true});document.addEventListener('touchend',stop);document.addEventListener('touchcancel',stop);
+ document.addEventListener('mousedown',down);document.addEventListener('mousemove',move);document.addEventListener('mouseup',stop);
+ document.addEventListener('contextmenu',function(e){if(hit(e))e.preventDefault()});
+ try{var n=JSON.parse(sessionStorage.getItem(OWT)||'null');sessionStorage.removeItem(OWT);if(n&&n.t)setTimeout(function(){owNote(n.t,OWN_ON&&n.ids?n.ids:null)},500)}catch(e){}})();
 function after(){
- marks(document);
+ marks(document);owDraw();
  // the phone's own Add bar shows while the piece's button is out of sight
  var ab=document.querySelector('#app [data-add]'),bar=document.getElementById('buy');if(barIo){barIo.disconnect();if(ab&&bar)barIo.observe(ab);else document.documentElement.classList.remove('buying')}
  var inf=app.querySelector('.info');if(infoRo){infoRo.disconnect();if(inf)infoRo.observe(inf)}stick();
