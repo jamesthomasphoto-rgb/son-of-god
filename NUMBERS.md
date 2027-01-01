@@ -313,3 +313,6 @@ name or piece changed. The "small things" row is off the line pages.
 
 - His words (December 31): "I want a like a baggy silk black uh full suit shorts and shirt. with dragons on it." "This goes on the Son of God store, not on Silencio. yet."
   One item, four versions: SG35 set in black and gold, SG36 set in black and ivory, SG37 shirt only, SG38 shorts only. Design previews; not priced.
+
+## v4.49 (January 1, 2027): the dragon silk shirt is long sleeve
+His words: "The silk dragon should be long sleeve." SG35, SG36 and SG37 have new pictures (front, back, set, gold and ivory) with long satin sleeves and a button cuff, and new listing words. Numbers and codes stay the same. The shorts (SG38) did not change.
