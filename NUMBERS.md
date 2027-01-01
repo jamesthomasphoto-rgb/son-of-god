@@ -319,3 +319,6 @@ His words: "The silk dragon should be long sleeve." SG35, SG36 and SG37 have new
 
 ## v4.50 (January 1, 2027): the dragon silk shirt is almost cropped
 His word: "Almost crop." SG35, SG36 and SG37: the body ends one button higher, the back dragon is a little smaller so it sits clear of the hem, new pictures and listing words. Numbers and codes stay the same.
+
+## v4.51 (January 1, 2027): the dragon silk shirt with a tie
+His word: a version at normal length, or just under the waist, with a tie. SG39 (SOG-SH-102) in black and gold, SG40 (SOG-SH-103) in black and ivory. Both sit inside the one Dragon Silk Set item as styles. No price.
