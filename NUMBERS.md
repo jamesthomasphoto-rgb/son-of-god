@@ -308,3 +308,8 @@ name or piece changed. The "small things" row is off the line pages.
 - Each kind of piece on the first page opens on a painted scene that was already in assets/sz.
 - New, designs only: SZ08 Batting Gloves, black and oxblood, SZ09 Batting Gloves, oxblood, SZ10 Batting Gloves, black on black, SZ11 Batting Gloves, ivory, SZ12 Winged Crown Tee, Silenzio, black, SZ13 Winged Crown Tee, Silenzio, ivory, SZ14 Winged Crown Tee, Son of God, black, SZ15 Winged Crown Tee, Son of God, ivory, SZ16 Women’s Winged Crop, black, SZ17 Women’s Winged Crop, ivory, SZ18 Women’s Boy Short, white, SZ19 Women’s Boy Short, black, SZ20 Women’s Boy Short, oxblood, SZ21 Women’s Boy Short, forest green, SZ22 Women’s Triangle Brief, white, SZ23 Women’s Triangle Brief, black, SZ24 Women’s Triangle Brief, oxblood, SZ25 Women’s Triangle Brief, forest green, SZ26 Grip Sock, black, SZ27 Grip Sock, ivory, SZ28 Grip Sock, oxblood, SZ29 Grip Sock, forest green, SZ30 Grip Sock, crown and rose.
   Each is one light master photo in every color (one cut, one light), with the locked crown, the Silenzio cursive and a new winged-crown emblem drawn for the house. No other brand's name, logo or pattern is on any of them.
+
+## v4.48 (December 31, 2026): the Dragon Silk Set, Son of God
+
+- His words (December 31): "I want a like a baggy silk black uh full suit shorts and shirt. with dragons on it." "This goes on the Son of God store, not on Silencio. yet."
+  One item, four versions: SG35 set in black and gold, SG36 set in black and ivory, SG37 shirt only, SG38 shorts only. Design previews; not priced.

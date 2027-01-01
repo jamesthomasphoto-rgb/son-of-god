@@ -12,7 +12,8 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.47';
+var VERSION='4.48';
+/* v4.48, 12/31, his word: a baggy black silk set with dragons, on the Son of God store and not on Silenzio. SG35 to SG38, one item; "top" in catalog.js stands a new piece first. */
 /* v4.30, 12/28, his word: "some of these things would be unisex, like W19": a piece marked unisex in the shared record stands in Women's and in Streetwear, one item, one number. AN20 off too. */
 /* v4.29, 12/28, his word on the call: AN01, AN02, AN07, AN08 and AN15 to AN19 come off the store (catalog.js off; nothing deleted, numbers not reused). */
 /* v4.28, 12/28: the full Silenzio store is on the store (12 pieces added, numbered), a Silenzio section opens the first page, Club Issue pieces carry a small crown,
@@ -339,7 +340,7 @@ function home(){
  var others=designs.replace(/<a href="#\/silenzio">.*?<\/a>/,'')+'<a href="#/shop">Shop all<em>'+PRODUCTS.length+'</em></a>';
  return {key:'home',theme:'sog',title:'',html:
   '<section class="trio home short" id="hero"><div class="in"><h1>Son of God</h1><p><span class="by">by James Thomas</span></p></div></section>'+
-  '<section class="sec hx-club" id="pieces"><h2 class="vh">Every piece</h2><p class="hx-line rv">'+PRODUCTS.length+' pieces \u00b7 Silenzio and Angel \u00b7 <span class="clbk">'+clb({club:1},1)+'</span>Club Issue</p>'+ // v4.45: one quiet line, so the clothes show on the first screen
+  '<section class="sec hx-club" id="pieces"><h2 class="vh">Every piece</h2><p class="hx-line rv">'+PRODUCTS.length+' pieces \u00b7 Silenzio, Angel and Son of God \u00b7 <span class="clbk">'+clb({club:1},1)+'</span>Club Issue</p>'+ // v4.45: one quiet line, so the clothes show on the first screen
    bk.seps.map(function(x,i){var kp=KPIC[x.id];return (kp?'<div class="hx-band rv"><img class="lz" src="assets/sz/'+kp[0]+'.webp" style="object-position:'+kp[1]+'" alt="" loading="lazy" decoding="async"><h3 class="hx-kind" id="k-'+x.id+'"><i aria-hidden="true"></i>'+esc(x.label)+'<em>'+x.n+'</em></h3></div>':'<h3 class="hx-kind" id="k-'+x.id+'">'+esc(x.label)+'<em>'+x.n+'</em></h3>')+grid(bk.list.slice(x.at,x.at+x.n),i===0)}).join('')+'</section>'+
   join('')};
 }
@@ -372,7 +373,7 @@ function kindOf(p){if(KOF[p.no])return KOF[p.no];var n=p.name.toLowerCase(),c=p.
  if(c===CATS[1])return 'hoodies';if(c===CATS[2])return 'jackets';if(c===CATS[3])return 'pants';if(c===CATS[4])return 'sets';if(c===CATS[0])return 'tees';
  return /glove|\b(cap|beanie|balaclava|hat)\b/.test(n)?'hats':'acc'}
 function noKey(p){var m=/^([A-Z]+)(\d+)/.exec(p.no||'');return m?[m[1],+m[2]]:['ZZ',0]}
-function byKind(list){var o=[],seps=[];KINDS.forEach(function(k){var l=list.filter(function(p){return kindOf(p)===k[0]}).sort(function(a,b){var la=a.line==='angel',lb=b.line==='angel';if(la!==lb)return la?1:-1;if(!!a.club!==!!b.club)return a.club?-1:1;if(a.club&&b.club)return a.club-b.club;var x=noKey(a),y=noKey(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
+function byKind(list){var o=[],seps=[];KINDS.forEach(function(k){var l=list.filter(function(p){return kindOf(p)===k[0]}).sort(function(a,b){if(!a.top!==!b.top)return a.top?-1:1;var la=a.line==='angel',lb=b.line==='angel';if(la!==lb)return la?1:-1;if(!!a.club!==!!b.club)return a.club?-1:1;if(a.club&&b.club)return a.club-b.club;var x=noKey(a),y=noKey(b);return x[0]<y[0]?-1:x[0]>y[0]?1:x[1]-y[1]});
  if(l.length){seps.push({at:o.length,label:k[1],n:l.length,id:k[0]});o=o.concat(l)}});return{list:o,seps:seps}}
 function results(list,mixed,bannerLine,top,sep){ // top = the listing opens the page, so its first row is asked for at once. sep = {at,label}: the list comes in its own order, with a divider before piece number at
  var out=list.map(function(p,n){return card(p,mixed,VIEW,top&&n<4)});
@@ -464,6 +465,7 @@ function product(id){
  (P.colls||[]).forEach(function(c){if(c.items.indexOf(id)>-1)c.items.forEach(function(i){var x=BY[i];if(x&&x!==p&&pick.length<4&&!seen[x.cat]&&half.indexOf(x)<0){seen[x.cat]=1;pick.push(x)}})}); // first what stands in the same collection
  others.forEach(function(x){if(pick.length<4&&!seen[x.cat]&&half.indexOf(x)<0){seen[x.cat]=1;pick.push(x)}});
  others.forEach(function(x){if(pick.length<4&&pick.indexOf(x)<0&&half.indexOf(x)<0)pick.push(x)});
+ pick=pick.filter(function(x){return lead(x)&&(!GRP[id]||GRP[id].indexOf(x.id)<0)});
  // the same piece in another colour, the other half of a set, the collections it stands in, how to look after it, and what was opened before it
  var twins=GRP[id]?[]:others.filter(function(x){return x.name===p.name}),mates=(p.mates||[]).map(function(i){return BY[i]}).filter(function(x){return x&&x.id!==id});
  var inc=(P.colls||[]).filter(function(c){return c.items.indexOf(id)>-1}),wash=P.careText?P.careText(p):'',before=seenBefore(id).filter(function(x){return x.line===k&&pick.indexOf(x)<0&&half.indexOf(x)<0});
@@ -491,7 +493,7 @@ function product(id){
    '<div class="pend">'+(inc.length?'<p class="inc"><span>In</span>'+inc.map(function(c){return '<a href="#/c/'+c.id+'">'+esc(c.name)+'</a>'}).join('')+'</p>':'')+'<span class="pa"><a class="plain" href="#/contact/'+esc(id)+'">Ask about this piece</a><button type="button" class="plain" data-copy>Copy link</button></span></div>'+
   '</div></section>'+
   '<div class="buy" id="buy" aria-hidden="true"><span><b>'+esc(GRP[id]?gname(p):p.name)+'</b><i>'+esc(GRP[id]?pickLab(p):p.colour[0])+'</i></span><button class="btn solid" type="button" tabindex="-1" data-buy="'+esc(id)+'">'+addLabel(id)+'</button></div>'+
-  '<section class="sec">'+head(ln.name,k==='rfs'?'Run it with':'Wear it with','')+'<div class="grid">'+pick.filter(lead).map(function(x){return card(x,false)}).join('')+'</div></section>'+
+  (pick.length?'<section class="sec">'+head(ln.name,k==='rfs'?'Run it with':'Wear it with','')+'<div class="grid">'+pick.map(function(x){return card(x,false)}).join('')+'</div></section>':'')+
   (before.length>1?'<section class="sec tight seen">'+head('You looked at','Seen before','')+'<div class="grid">'+before.filter(lead).slice(0,4).map(function(x){return card(x,true)}).join('')+'</div></section>':'')+
   join(k)};
 }
