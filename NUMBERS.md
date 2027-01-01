@@ -322,3 +322,6 @@ His word: "Almost crop." SG35, SG36 and SG37: the body ends one button higher, t
 
 ## v4.51 (January 1, 2027): the dragon silk shirt with a tie
 His word: a version at normal length, or just under the waist, with a tie. SG39 (SOG-SH-102) in black and gold, SG40 (SOG-SH-103) in black and ivory. Both sit inside the one Dragon Silk Set item as styles. No price.
+
+## v4.52 (January 1, 2027): the tie version is a full set
+His word: "With the shorts as well." SG39 and SG40 are now the shirt with the tie and the shorts with the same silk tie. Codes are SOG-ST-003 and SOG-ST-004; SOG-SH-102 and SOG-SH-103 stood for one hour on the shirt alone and are not used again. No price.
