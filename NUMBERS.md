@@ -316,3 +316,6 @@ name or piece changed. The "small things" row is off the line pages.
 
 ## v4.49 (January 1, 2027): the dragon silk shirt is long sleeve
 His words: "The silk dragon should be long sleeve." SG35, SG36 and SG37 have new pictures (front, back, set, gold and ivory) with long satin sleeves and a button cuff, and new listing words. Numbers and codes stay the same. The shorts (SG38) did not change.
+
+## v4.50 (January 1, 2027): the dragon silk shirt is almost cropped
+His word: "Almost crop." SG35, SG36 and SG37: the body ends one button higher, the back dragon is a little smaller so it sits clear of the hem, new pictures and listing words. Numbers and codes stay the same.
