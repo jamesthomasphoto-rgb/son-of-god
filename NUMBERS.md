@@ -325,3 +325,6 @@ His word: a version at normal length, or just under the waist, with a tie. SG39 
 
 ## v4.52 (January 1, 2027): the tie version is a full set
 His word: "With the shorts as well." SG39 and SG40 are now the shirt with the tie and the shorts with the same silk tie. Codes are SOG-ST-003 and SOG-ST-004; SOG-SH-102 and SOG-SH-103 stood for one hour on the shirt alone and are not used again. No price.
+
+## v4.53 (January 1, 2027): the tie is built in
+His word: "Like a built-in tie." SG39 and SG40: the silk tie runs inside a sewn channel at the waist and comes out of two buttonholes, on the shirt and on the shorts. New pictures, same numbers and codes.

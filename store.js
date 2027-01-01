@@ -12,7 +12,8 @@ var C=window.SOG_CATALOG||{lines:{},products:[],campaign:[],have:[]};
 /* v4.31, 12/28: SG01 to SG12 off the store on his word. The store opens on the Silenzio pieces only ("make this so I can see... the Silencio store. Like only. So I can edit
    the Silencio stuff"); the rest is one tap away in the menu and under the pieces. A number on every picture of a piece (piece page, page tops, sets, collections) and an
    L number on every lifestyle picture. The store checks for a newer version when it opens and when it comes back to the front, and loads it by itself. */
-var VERSION='4.52';
+var VERSION='4.53';
+/* v4.53, 1/1, his word: "Like a built-in tie." On SG39 and SG40 the tie runs inside the waist seam and comes out of two buttonholes, on the shirt and the shorts. */
 /* v4.52, 1/1, his word: "With the shorts as well." The tie version is a full set: the shorts have the same silk tie. SG39 and SG40 keep their numbers. */
 /* v4.51, 1/1, his word: a version at normal length, just under the waist, with a tie. SG39 in gold and SG40 in ivory, two more styles on the Dragon Silk Set. */
 /* v4.50, 1/1, his word: "Almost crop." The dragon silk shirt is cut shorter, one button less; SG35, SG36 and SG37 have new pictures and words. */
